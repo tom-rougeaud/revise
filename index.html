@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D2240">
+<!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IXIg3+8Hs0RLCyZj3lY0E+TtcygsCoohWzibwd+55sk='; style-src 'sha256-Bx2o9aKeV3ZaVHIqWc4MHTx960I4uP8LHDF1Mtb4PiM='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Réviser en maths</title>
+<!--
+  Projet : Réviser  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+-->
+<style>/*
+  Projet : Réviser (feuille de style commune)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Style des manuels : pastilles, cartes arrondies, exemples jaunes en pointillés, astuces vertes. Palette sobre, sans couleur vive.
+*/
+
+/* ===== SECTION : Polices du manuel (fichiers locaux ; «  » = chemin vers la racine du site, remplacé à la fabrication) ===== */
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("polices/NunitoSans-400.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("polices/NunitoSans-400i.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("polices/NunitoSans-600.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("polices/NunitoSans-700.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("polices/NunitoSans-800.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 800; font-display: swap; src: url("polices/Outfit-800.woff2") format("woff2"); }
+
+/* ===== SECTION : Variables ===== */
+:root {
+  --fond: #F5F6FA; --carte: #ffffff; --encre: #1D2240; --doux: #545B7A; --trait: #CDD2E3;
+  --marine: #1D2240; --bleu: #1D5FC2; --bleu-clair: #E0EBFD; --formule: #EEF3FF; --formule-trait: #7d9fe3;
+  --jaune: #fff7e0; --jaune-trait: #d9a93c; --jaune-pastille: #f2c14e; --jaune-encre: #4a3500;
+  --vert: #1E7F45; --vert-clair: #DCF4E4; --orange: #B05200; --orange-clair: #FFE7D1;
+  --rouge: #C2332A; --rouge-clair: #FDE3E0; --accent: #1D5FC2; --accent-clair: #E0EBFD;
+  --rayon: 16px; --taille: 17px;
+}
+.p-fiche { --accent: #1D5FC2; --accent-clair: #E0EBFD; }
+.p-qcm { --accent: #08767C; --accent-clair: #D6F2F2; }
+.p-cours { --accent: #2B2D7C; --accent-clair: #E2E3F6; }
+.p-methodes { --accent: #B05200; --accent-clair: #FFE7D1; }
+.p-exemples { --accent: #1E7F45; --accent-clair: #DCF4E4; }
+.p-types { --accent: #AA2272; --accent-clair: #FBE0EF; }
+
+/* ===== SECTION : Mise en page générale ===== */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--encre); font-family: "Nunito Sans", "Segoe UI", system-ui, Arial, sans-serif; font-size: var(--taille); line-height: 1.5; padding-bottom: env(safe-area-inset-bottom); }
+main { max-width: 960px; margin: 0 auto; padding: 14px 14px 40px; }
+h1, h2, h3 { font-family: "Outfit", "Nunito Sans", sans-serif; font-weight: 800; line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: 1.7em; letter-spacing: -.01em; }
+h2 { font-size: 1.25em; } h3 { font-size: 1.05em; }
+p { margin: 0 0 .7em; }
+a { color: var(--bleu); }
+.doux { color: var(--doux); font-size: .92em; }
+:focus-visible { outline: 3px solid #1d2240; outline-offset: 2px; border-radius: 6px; }
+.cache { position: absolute; left: -9999px; }
+
+/* ===== SECTION : Barre du haut et navigation ===== */
+.barre { position: sticky; top: 0; z-index: 20; background: var(--marine); color: #fff; padding: 8px 12px 0; padding-top: calc(8px + env(safe-area-inset-top)); }
+.barre .haut { display: flex; align-items: center; gap: 8px; }
+.barre a, .barre button { color: #fff; text-decoration: none; }
+.barre .retour { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 12px; background: rgba(255,255,255,.12); font-weight: 700; }
+.barre .titre-barre { flex: 1; font-weight: 700; font-size: .95em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barre .taille { display: flex; gap: 6px; }
+.barre .taille button { min-width: 44px; min-height: 44px; border-radius: 12px; border: 0; background: rgba(255,255,255,.12); font-size: 1em; font-weight: 700; cursor: pointer; }
+.onglets { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.onglet { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; text-decoration: none; font-weight: 700; font-size: .9em; white-space: nowrap; }
+.onglet svg { width: 20px; height: 20px; }
+.onglet[aria-current="page"] { background: #fff; color: var(--accent); }
+.aller { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.aller .puce { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--trait); color: var(--encre); text-decoration: none; font-weight: 700; font-size: .92em; }
+.aller .puce svg { width: 20px; height: 20px; }
+.aller .puce[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ===== SECTION : Composants ===== */
+.carte { background: var(--carte); border: 1.5px solid var(--trait); border-radius: var(--rayon); padding: 16px; margin: 0 0 14px; }
+.pastille { display: inline-block; background: var(--bleu); color: #fff; border-radius: 999px; padding: 3px 12px; font-size: .78em; font-weight: 700; font-style: italic; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn.clair { background: #fff; color: var(--encre); border: 1.5px solid var(--trait); }
+.btn[disabled] { opacity: .45; cursor: default; }
+.ligne { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+.entete-page { background: var(--accent-clair); border-radius: 22px; padding: 18px 18px 8px; margin: 0 0 16px; }
+.entete-page h1 { color: var(--encre); margin: 8px 0 4px; }
+.entete-page p { color: var(--doux); }
+mark.hl { background: #ffe9a8; color: inherit; padding: 0 3px; border-radius: 4px; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .15em; line-height: 1.15; font-size: .95em; }
+.frac > span:first-child { border-bottom: 1.6px solid currentColor; padding: 0 .3em; }
+.frac > span:last-child { padding: 0 .3em; }
+.formule { background: var(--formule); border: 1.5px solid var(--formule-trait); border-radius: 12px; padding: 10px 14px; font-size: 1.12em; font-weight: 600; display: inline-block; max-width: 100%; }
+.numero { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: .85em; flex: none; }
+
+/* exemples jaunes en pointillés */
+.exemples { background: var(--jaune); border: 2px dashed var(--jaune-trait); border-radius: 14px; padding: 10px 14px 6px; }
+.exemples .etiquette { display: inline-block; background: var(--jaune-pastille); color: var(--jaune-encre); border-radius: 999px; padding: 1px 10px; font-size: .7em; font-weight: 800; letter-spacing: .06em; margin-bottom: 6px; }
+.exemples .ex { display: flex; gap: 10px; margin: 0 0 8px; }
+.exemples .ex > div { flex: 1; min-width: 0; }
+.exemples .numero { background: var(--jaune-pastille); color: var(--jaune-encre); width: 24px; height: 24px; font-size: .78em; }
+
+/* astuce verte et attention orange */
+.astuce { background: var(--vert-clair); border: 1.5px solid var(--vert); border-radius: 14px; padding: 12px 14px; }
+.astuce h3 { color: #1b5a40; }
+.attention { background: var(--orange-clair); border: 1.5px solid var(--orange); border-radius: 14px; padding: 10px 14px; margin: 0 0 12px; }
+.attention b:first-child { color: var(--orange); }
+.retiens { background: var(--accent-clair); border-left: 6px solid var(--accent); border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; }
+
+/* tableaux */
+.tableau-defile { overflow-x: auto; margin: 0 0 12px; }
+table.tab { border-collapse: collapse; width: 100%; background: #fff; }
+table.tab th, table.tab td { border: 1.5px solid #9bc9b0; padding: 8px 10px; text-align: center; }
+table.tab th { background: var(--vert); color: #fff; font-weight: 700; }
+table.tab td.g, table.tab th.g { text-align: left; }
+
+/* étapes numérotées */
+.etapes { list-style: none; margin: 0 0 12px; padding: 0; counter-reset: e; }
+.etapes li { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 8px; background: #fff; border: 1.5px solid var(--trait); border-radius: 12px; padding: 10px 12px; }
+.etapes li > div { flex: 1; min-width: 0; }
+.etapes .t { font-weight: 700; margin: 0; }
+.etapes .c { margin: 2px 0 0; color: var(--encre); overflow-wrap: anywhere; }
+
+/* tuiles de l’accueil */
+.tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 0 0 18px; }
+.tuile { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 168px; padding: 18px; border-radius: 22px; background: #fff; border: 2px solid var(--trait); color: var(--encre); text-decoration: none; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+.tuile::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 8px; background: var(--accent); }
+.tuile:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(30, 40, 90, .16); }
+.tuile .icone { width: 52px; height: 52px; border-radius: 16px; background: var(--accent-clair); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-top: 4px; }
+.tuile .icone svg { width: 30px; height: 30px; }
+.tuile h2 { margin: 6px 0 0; font-size: 1.2em; }
+.tuile p { margin: 0; color: var(--doux); font-size: .93em; }
+.tuile .pied { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: .85em; font-weight: 700; color: var(--accent); }
+.tuile .etat { background: var(--accent-clair); border-radius: 999px; padding: 2px 10px; }
+.bientot { opacity: .6; pointer-events: none; }
+
+/* QCM */
+.progression { height: 10px; background: #dfe4f3; border-radius: 999px; overflow: hidden; margin: 0 0 12px; }
+.progression > div { height: 100%; background: var(--accent); transition: width .25s; }
+.choix { display: grid; gap: 10px; margin: 12px 0; }
+.choix button { text-align: left; min-height: 52px; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--trait); background: #fff; font: inherit; color: var(--encre); cursor: pointer; display: flex; gap: 10px; align-items: center; }
+.choix button .lettre { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-clair); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+.choix button.juste { border-color: var(--vert); background: var(--vert-clair); }
+.choix button.faux { border-color: var(--rouge); background: var(--rouge-clair); }
+.choix button[disabled] { cursor: default; }
+.retour-qcm { border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; font-weight: 600; }
+.retour-qcm.juste { background: var(--vert-clair); border: 1.5px solid var(--vert); }
+.retour-qcm.faux { background: var(--rouge-clair); border: 1.5px solid var(--rouge); }
+.gros { font-size: 2.4em; font-weight: 800; color: var(--accent); margin: 0; }
+.barre-theme { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.barre-theme button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--trait); background: #fff; font: inherit; font-weight: 700; color: var(--encre); cursor: pointer; }
+.barre-theme button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* champs */
+input[type="number"], input[type="text"] { min-height: 48px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--trait); font: inherit; max-width: 100%; }
+.mini { width: 7.5em; }
+
+/* arbre de décomposition (SVG) */
+.arbre { max-width: 100%; height: auto; }
+.arbre .noeud { fill: var(--accent-clair); stroke: var(--accent); stroke-width: 1.5; }
+.arbre .premier { fill: var(--accent); }
+.arbre text { font-family: inherit; font-weight: 700; font-size: 15px; text-anchor: middle; fill: var(--encre); }
+.arbre .premier-t { fill: #fff; }
+.arbre line { stroke: var(--accent); stroke-width: 1.8; }
+
+/* sommaire du cours */
+.sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.sommaire a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: #fff; border: 1.5px solid var(--trait); color: var(--encre); text-decoration: none; font-weight: 700; font-size: .9em; }
+
+/* détails pliables */
+details.solution { margin: 0 0 12px; }
+details.solution > summary { cursor: pointer; list-style: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 14px; background: #fff; border: 1.5px solid var(--trait); font-weight: 700; }
+details.solution[open] > summary { background: var(--accent); color: #fff; border-color: var(--accent); }
+details.solution > .contenu { margin-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 520px) { h1 { font-size: 1.45em; } .barre .titre-barre { display: none; } .barre .haut { justify-content: space-between; } }
+
+/* ===== SECTION : Impression (fiche A4) ===== */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; font-size: 11pt; }
+  .barre, .aller, .sans-impression { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .carte, .exemples, .astuce, .attention { break-inside: avoid; }
+  .saut { break-before: page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ===== SECTION : Fiche de révision (modèle « pourcentages ») ===== */
+.fiche-tete { display: flex; flex-wrap: wrap; gap: 14px; background: var(--bleu-clair); border-radius: 24px; padding: 18px; margin: 0 0 16px; align-items: flex-start; }
+.fiche-tete > div:first-child { flex: 1 1 320px; }
+.fiche-tete h1 { margin: 8px 0 4px; }
+.legende { background: #fff; border: 1.5px solid var(--formule-trait); border-radius: 14px; padding: 8px 12px; font-size: .85em; }
+.legende b { color: var(--bleu); text-transform: uppercase; font-size: .78em; letter-spacing: .06em; display: block; }
+.fiche-section { background: #fff; border: 1.5px solid var(--trait); border-left: 10px solid var(--bleu); border-radius: 20px; padding: 14px; margin: 0 0 18px; }
+.fiche-section.orange { border-left-color: var(--orange); }
+.fiche-titre { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
+.fiche-titre .lettre { width: 32px; height: 32px; border-radius: 50%; background: var(--bleu); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+.orange .fiche-titre .lettre { background: var(--orange); }
+.fiche-titre h2 { margin: 0; font-style: italic; }
+.fiche-titre .doux { margin-left: 4px; }
+.fiche-carte { background: #f4f6fc; border-radius: 16px; padding: 12px; margin: 0 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fiche-carte h3 { grid-column: 1 / -1; margin: 0; font-style: italic; display: flex; align-items: center; gap: 8px; }
+.fiche-carte .formules { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.orange .fiche-carte .numero { background: var(--orange); }
+.fiche-section .numero { background: var(--bleu); }
+.etapes-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 12px; }
+.etapes-4 > div { display: flex; gap: 8px; background: #fff; border: 1.5px solid #e6b98a; border-radius: 12px; padding: 8px; font-size: .88em; }
+.etapes-4 .numero { background: var(--orange); width: 24px; height: 24px; font-size: .78em; }
+.verifie { background: var(--orange-clair); border: 1.5px solid #e6b98a; border-radius: 12px; padding: 8px 12px; margin: 0 0 12px; }
+.pied-fiche { display: flex; justify-content: space-between; color: var(--doux); font-size: .82em; margin-top: 8px; }
+@media (max-width: 640px) { .fiche-carte { grid-template-columns: 1fr; } .etapes-4 { grid-template-columns: 1fr 1fr; } }
+@media print { .fiche-carte { grid-template-columns: 1fr 1fr; } .etapes-4 { grid-template-columns: repeat(4, 1fr); } .fiche-section { border-width: 1.5px; border-left-width: 8px; } }
+
+/* ===== SECTION : Cours (grille des nombres premiers, mots) ===== */
+.crible { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 460px; margin: 0 0 6px; }
+.crible span { text-align: center; padding: 6px 0; border-radius: 8px; background: #fff; border: 1.5px solid var(--trait); font-weight: 600; font-size: .9em; }
+.crible .pr { background: var(--accent); border-color: var(--accent); color: #fff; }
+.crible .un { text-decoration: line-through; color: var(--doux); background: #eee; }
+dl.mots dt { font-weight: 800; margin-top: 10px; color: var(--accent); }
+dl.mots dd { margin: 2px 0 0; }
+
+/* ===== SECTION : Accueil du site, fenêtres et niveaux ===== */
+dialog { border: 3px solid var(--encre); border-radius: 18px; max-width: 92vw; width: 460px; padding: 18px; color: var(--encre); }
+dialog::backdrop { background: rgba(29, 34, 64, .6); }
+svg.schema { max-width: 100%; height: auto; }
+.niveau { border-left: 8px solid var(--nv, var(--accent)); }
+.niveau h2 { color: var(--nv, var(--accent)); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.niveau .etiquette-n { font-size: .75em; font-weight: 800; padding: 1px 10px; border: 2px solid currentColor; border-radius: 999px; }
+.niveau { --nv: #9A5B00; }
+.niveau.bientot-n { --nv: var(--doux); }
+.visionneuse { margin: 12px 0 0; }
+.essai { background: var(--accent-clair); border-radius: 16px; padding: 12px 14px; margin: 12px 0 0; }
+.essai label { display: inline-flex; align-items: center; gap: 8px; margin: 0 8px 8px 0; font-weight: 700; }
+.recette li { margin: 0 0 6px; }
+.redaction li { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<main id="app"><noscript><p>Cette page a besoin de JavaScript.</p></noscript></main>
+<!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
+<script type="application/json" id="donnees">{}</script>
+<script>"use strict";
+/*
+  Projet : Réviser (outils communs aux pages)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Rôle : stockage protégé, création d’éléments sans innerHTML, texte enrichi, icônes, barre du haut et navigation.
+*/
+"use strict";
+
+/* ===== SECTION : Constantes ===== */
+const PREFIXE = "revise-v1:";            /* préfixe de toutes les clés : application + version du schéma */
+const CLE_PREFS = PREFIXE + "prefs";     /* réglages (taille du texte) */
+const CLE_QCM = PREFIXE + "qcm";         /* résultats du QCM */
+const CLE_SUIVI = PREFIXE + "suivi";     /* pages ouvertes, réponses cochées */
+/* Les 6 pages du chapitre : clé, titre, texte court, dossier relatif au chapitre */
+const PAGES = [
+  { cle: "fiche", titre: "Fiche de révision", court: "Fiche", dossier: "fiche/", icone: "fiche", texte: "L’essentiel du chapitre en 2 pages à imprimer : formules, exemples, astuces." },
+  { cle: "qcm", titre: "QCM interactif", court: "QCM", dossier: "qcm/", icone: "qcm", texte: "Des séries de 10 questions : les nombres changent à chaque fois, chaque erreur est expliquée." },
+  { cle: "cours", titre: "Le cours complet", court: "Cours", dossier: "cours/", icone: "cours", texte: "Les 5 notions du chapitre, du problème de départ à ce qu’il faut retenir." },
+  { cle: "methodes", titre: "Méthodes pas à pas", court: "Méthodes", dossier: "methodes/", icone: "methodes", texte: "Une recette en étapes pour chaque type de calcul, à essayer avec tes nombres." },
+  { cle: "exemples", titre: "Exemples", court: "Exemples", dossier: "exemples/", icone: "exemples", texte: "Des exemples rédigés en entier, avec d’autres nombres quand tu veux." },
+  { cle: "types", titre: "Questions types", court: "Questions types", dossier: "types/", icone: "types", texte: "Les questions du brevet : comment les lire, comment répondre, et 3 problèmes complets." }
+];
+
+/* ===== SECTION : Stockage protégé (try/catch + repli en mémoire) ===== */
+const memoire = {};
+/* Lit une valeur JSON ; renvoie null si absente ou si le stockage est indisponible */
+function lire(cle) {
+  try { const v = localStorage.getItem(cle); return v == null ? null : JSON.parse(v); }
+  catch (e) { return memoire[cle] === undefined ? null : memoire[cle]; }
+}
+/* Écrit une valeur JSON ; en cas d’échec (navigation privée, quota), la valeur reste en mémoire */
+function ecrire(cle, valeur) {
+  memoire[cle] = valeur;
+  try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) { /* stockage indisponible : on garde la mémoire */ }
+}
+
+/* ===== SECTION : Création d’éléments (jamais d’innerHTML) ===== */
+const NS = "http://www.w3.org/2000/svg";
+/* Crée un élément avec une classe et un texte facultatifs */
+function el(tag, classe, texte) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texte != null) e.textContent = texte;
+  return e;
+}
+/* Crée un élément SVG avec ses attributs */
+function sv(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k]));
+  return e;
+}
+/* Texte enrichi → fragment : **gras**, ==surligné==, {{numérateur/dénominateur}} */
+function riche(texte) {
+  const f = document.createDocumentFragment();
+  String(texte).split(/(\*\*[^*]+\*\*|==[^=]+==|\{\{[^}]+\}\})/).forEach(part => {
+    if (!part) return;
+    if (part.startsWith("**")) f.appendChild(el("b", null, part.slice(2, -2)));
+    else if (part.startsWith("==")) f.appendChild(el("mark", "hl", part.slice(2, -2)));
+    else if (part.startsWith("{{")) {
+      const i = part.indexOf("/"), fr = el("span", "frac");
+      fr.appendChild(el("span", null, part.slice(2, i))); fr.appendChild(el("span", null, part.slice(i + 1, -2)));
+      f.appendChild(fr);
+    } else f.appendChild(document.createTextNode(part));
+  });
+  return f;
+}
+/* Élément de type tag contenant un texte enrichi */
+function rt(tag, classe, texte) { const e = el(tag, classe); e.appendChild(riche(texte)); return e; }
+
+/* ===== SECTION : Icônes (traits simples, couleur héritée) ===== */
+const ICONES = {
+  fiche: "M6 3h9l4 4v14H6z M15 3v4h4 M9 12h6 M9 16h6",
+  qcm: "M4 6l2 2 3-3 M12 7h8 M4 14l2 2 3-3 M12 15h8",
+  cours: "M5 4h13v16H7a2 2 0 0 1-2-2z M9 4v16 M12 8h4",
+  methodes: "M4 20h5v-5h5v-5h6 M16 5l4 0 0 4",
+  exemples: "M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z",
+  types: "M4 5h16v11H9l-5 4z M10 9.5a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5 M12 14.6h.01",
+  accueil: "M4 11l8-7 8 7 M6 10v10h12V10"
+};
+/* Icône SVG 24 × 24 */
+function icone(nom) {
+  const s = sv("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+  s.appendChild(sv("path", { d: ICONES[nom] || ICONES.fiche }));
+  return s;
+}
+
+/* ===== SECTION : Réglages (taille du texte) ===== */
+/* Applique une taille de texte entre 14 et 26 px et la mémorise */
+function appliquerTaille(px) {
+  const t = Math.min(26, Math.max(14, px));
+  document.documentElement.style.setProperty("--taille", t + "px");
+  ecrire(CLE_PREFS, { v: 1, taille: t });
+  return t;
+}
+function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille === "number" ? p.taille : 17; }
+
+/* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, 6 onglets) ===== */
+/* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+function monterBarre(cle, titre, racine) {
+  const b = el("header", "barre");
+  const haut = el("div", "haut");
+  const retour = el("a", "retour", cle === "hub" ? "‹ Accueil" : "‹ Diviseurs");
+  retour.href = cle === "hub" ? racine : "../";
+  const t = el("div", "titre-barre", titre);
+  const tai = el("div", "taille");
+  [["A−", -1, "Réduire le texte"], ["A+", 1, "Agrandir le texte"]].forEach(([lib, sens, nom]) => {
+    const bt = el("button", null, lib); bt.type = "button"; bt.setAttribute("aria-label", nom);
+    bt.addEventListener("click", () => { appliquerTaille(tailleSauvee() + sens); });
+    tai.appendChild(bt);
+  });
+  haut.appendChild(retour); haut.appendChild(t); haut.appendChild(tai);
+  b.appendChild(haut);
+  /* rangée des tuiles : mêmes 6 pages que sur l’accueil du chapitre, la page ouverte est marquée */
+  const nav = el("nav", "onglets"); nav.setAttribute("aria-label", "Pages du chapitre");
+  PAGES.forEach(p => {
+    const a = el("a", "onglet p-" + p.cle); a.href = (cle === "hub" ? "" : "../") + p.dossier;
+    a.appendChild(icone(p.icone)); a.appendChild(el("span", null, p.court));
+    if (p.cle === cle) a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  });
+  b.appendChild(nav);
+  document.body.insertBefore(b, document.body.firstChild);
+}
+/* Plus de navigation en bas : tout est dans l’en-tête fixe (fonction gardée vide pour les pages) */
+function monterNavigation() { /* rien */ }
+/* Lit le bloc JSON de la page */
+function donneesPage() { return JSON.parse(document.getElementById("donnees").textContent); }
+
+/* ===== SECTION : Suivi léger (pages ouvertes) ===== */
+function suivi() { const s = lire(CLE_SUIVI); return s && s.v === 1 && typeof s.pages === "object" ? s : { v: 1, pages: {}, cochees: {} }; }
+function noterPage(cle) { const s = suivi(); s.pages[cle] = Date.now(); ecrire(CLE_SUIVI, s); }
+
+/* ===== SECTION : Erreur imprévue : message clair, jamais d’écran figé ===== */
+window.addEventListener("error", () => {
+  const app = document.getElementById("app");
+  if (app && !document.getElementById("msg-erreur")) { const m = el("p", "attention", "Un problème est survenu. Recharge la page."); m.id = "msg-erreur"; app.insertBefore(m, app.firstChild); }
+});
+
+/* ===== SECTION : Service worker (mode hors ligne) ===== */
+function enregistrerHorsLigne(chemin) {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register(chemin).catch(() => { /* hors ligne indisponible : sans gravité */ });
+}
+
+/* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
+if (typeof module !== "undefined") module.exports = { PAGES };
+
+/* ===== SECTION : Figures partagées (cours et méthodes) ===== */
+/* Arbre de décomposition de n : à chaque étage, le plus petit facteur premier sort à gauche, le quotient continue à droite */
+function arbreSVG(n) {
+  const fact = []; decomp(n).forEach(([p, e]) => { for (let i = 0; i < e; i++) fact.push(p); });
+  const k = fact.length, y = i => 24 + i * 46, H = y(k - 1) + 30;
+  const s = sv("svg", { viewBox: "0 0 260 " + H, width: "260", class: "arbre", role: "img", "aria-label": "Arbre de décomposition de " + n + " : " + fact.join(" × ") });
+  /* nœud arrondi (premier = fond plein) */
+  const noeud = (x, yy, txt, premier) => {
+    const g = sv("g");
+    g.appendChild(sv("rect", { x: x - 30, y: yy - 15, width: 60, height: 30, rx: 10, class: "noeud" + (premier ? " premier" : "") }));
+    const t = sv("text", { x: x, y: yy + 5, class: premier ? "premier-t" : "" }); t.textContent = txt; g.appendChild(t); return g;
+  };
+  let reste = n;
+  for (let i = 0; i < k - 1; i++) {
+    s.appendChild(sv("line", { x1: 170, y1: y(i) + 15, x2: 90, y2: y(i + 1) - 15 }));
+    s.appendChild(sv("line", { x1: 170, y1: y(i) + 15, x2: 170, y2: y(i + 1) - 15 }));
+    s.appendChild(noeud(170, y(i), fm(reste), false));
+    s.appendChild(noeud(90, y(i + 1), String(fact[i]), true));
+    reste = reste / fact[i];
+  }
+  s.appendChild(noeud(170, y(k - 1), String(fact[k - 1]), true));
+  return s;
+}
+/* Tableau des critères de divisibilité (cours et fiche) */
+function tableauCriteres() {
+  const dv = el("div", "tableau-defile"), tb = el("table", "tab"), th = el("thead"), tr = el("tr");
+  ["Divisible par", "2", "3", "5", "9", "10"].forEach((e, i) => tr.appendChild(el("th", i ? null : "g", e))); th.appendChild(tr); tb.appendChild(th);
+  const body = el("tbody");
+  [["Il faut", "dernier chiffre pair", "somme des chiffres dans la table de 3", "dernier chiffre 0 ou 5", "somme des chiffres dans la table de 9", "dernier chiffre 0"],
+   ["Exemple", "128", "123 (1 + 2 + 3 = 6)", "245", "783 (7 + 8 + 3 = 18)", "470"]].forEach(l => { const r = el("tr"); l.forEach((x, i) => r.appendChild(el(i ? "td" : "th", i ? null : "g", x))); body.appendChild(r); });
+  tb.appendChild(body); dv.appendChild(tb); return dv;
+}
+
+/*
+  Projet : Réviser (accueil du site)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Contenu : choix du niveau, À propos, Confidentialité (export, import, effacement), fenêtre d’installation.
+*/
+
+/* ===== SECTION : Données de l’appareil (export, import validé, effacement) ===== */
+const CLES_DONNEES = [["prefs", CLE_PREFS], ["qcm", CLE_QCM], ["suivi", CLE_SUIVI]];
+const DELAI_AFFICHAGE_MS = 8000;                  /* 8 s d’usage avant de proposer l’installation */
+const DELAI_PLUS_TARD_MS = 3 * 24 * 3600 * 1000;  /* « Plus tard » : la fenêtre revient après 3 jours */
+const CLE_INSTALL = PREFIXE + "installation";
+const nb = (x, a, b) => typeof x === "number" && isFinite(x) && x >= a && x <= b;
+/* Vérifie un fichier importé : forme connue, valeurs bornées ; renvoie les données propres ou null */
+function validerImport(o) {
+  if (!o || o.app !== "revise" || o.v !== 1 || typeof o !== "object") return null;
+  const sortie = {};
+  if (o.prefs != null) { if (!nb(o.prefs.taille, 14, 26)) return null; sortie.prefs = { v: 1, taille: o.prefs.taille }; }
+  if (o.qcm != null) {
+    const q = o.qcm; if (!q || q.v !== 1 || typeof q.meilleur !== "object" || !Array.isArray(q.historique) || q.historique.length > 20 || !nb(q.series, 0, 100000)) return null;
+    const m = {};
+    for (const k of Object.keys(q.meilleur)) { const x = q.meilleur[k]; if (!/^[a-z]{2,6}$/.test(k) || !x || !nb(x.t, 1, 50) || !nb(x.s, 0, x.t)) return null; m[k] = { s: x.s, t: x.t }; }
+    const h = [];
+    for (const x of q.historique) { if (!x || !/^[a-z]{2,6}$/.test(x.theme) || !nb(x.t, 1, 50) || !nb(x.s, 0, x.t) || !nb(x.d, 0, 4e12)) return null; h.push({ d: x.d, theme: x.theme, s: x.s, t: x.t }); }
+    sortie.qcm = { v: 1, meilleur: m, series: q.series, historique: h };
+  }
+  if (o.suivi != null) {
+    const s = o.suivi; if (!s || s.v !== 1 || typeof s.pages !== "object" || typeof s.cochees !== "object") return null;
+    const p = {}, c = {};
+    for (const k of Object.keys(s.pages)) { if (!/^[a-z]{2,10}$/.test(k) || !nb(s.pages[k], 0, 4e12)) return null; p[k] = s.pages[k]; }
+    for (const k of Object.keys(s.cochees)) { if (!/^p\d+q\d+$/.test(k)) return null; c[k] = 1; }
+    sortie.suivi = { v: 1, pages: p, cochees: c };
+  }
+  return sortie;
+}
+
+/* ===== SECTION : Installation (PWA) ===== */
+let invite = null, dlg = null;
+const estIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const dejaInstallee = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+/* Schéma du bouton « Partager » (SVG sans innerHTML) */
+function schemaIOS() {
+  const s = sv("svg", { viewBox: "0 0 240 70", class: "schema", role: "img", "aria-label": "Schéma : le bouton Partager est un carré avec une flèche vers le haut." });
+  s.appendChild(sv("rect", { x: 20, y: 22, width: 36, height: 38, rx: 6, fill: "none", stroke: "#1D2240", "stroke-width": 3 }));
+  s.appendChild(sv("path", { d: "M38 40 V6 M26 18 L38 6 L50 18", fill: "none", stroke: "#1D2240", "stroke-width": 3, "stroke-linecap": "round" }));
+  const t = sv("text", { x: 72, y: 44, "font-size": 15, fill: "#1D2240" }); t.textContent = "Partager → Sur l’écran d’accueil"; s.appendChild(t); return s;
+}
+/* Crée la fenêtre d’installation une seule fois */
+function creerFenetre() {
+  if (dlg) return;
+  dlg = el("dialog"); dlg.setAttribute("aria-labelledby", "dlg-i-titre");
+  const t = el("h2", null, "Installer l’appli ?"); t.id = "dlg-i-titre"; dlg.appendChild(t);
+  dlg.appendChild(el("p", null, "Tu retrouveras les révisions sur ton écran d’accueil, même sans internet. Rien n’est envoyé à un tiers."));
+  const zi = el("div"); zi.hidden = true; zi.appendChild(rt("p", null, "**Sur iPhone ou iPad :** 1. Appuie sur « Partager ». 2. Choisis « Sur l’écran d’accueil ». 3. Appuie sur « Ajouter ».")); zi.appendChild(schemaIOS());
+  const zm = el("div"); zm.hidden = true; zm.appendChild(el("p", null, "Ton navigateur ne propose pas l’installation en un appui. Ouvre son menu, puis choisis « Installer l’appli » ou « Ajouter à l’écran d’accueil »."));
+  const l = el("p", "ligne"), bi = el("button", "btn", "Installer l’appli"), bp = el("button", "btn clair", "Plus tard"), bj = el("button", "btn clair", "Ne plus proposer");
+  [bi, bp, bj].forEach(b => { b.type = "button"; l.appendChild(b); });
+  dlg.appendChild(zi); dlg.appendChild(zm); dlg.appendChild(l); document.body.appendChild(dlg);
+  dlg._z = { zi, zm, bi };
+  bi.addEventListener("click", async () => { if (!invite) { dlg.close(); return; } invite.prompt(); try { await invite.userChoice; } catch (e) { /* annulé */ } invite = null; dlg.close(); });
+  bp.addEventListener("click", () => { ecrire(CLE_INSTALL, { etat: "plusTard", quand: Date.now() }); dlg.close(); });
+  bj.addEventListener("click", () => { ecrire(CLE_INSTALL, { etat: "jamais", quand: Date.now() }); dlg.close(); });
+}
+/* Ouvre la fenêtre d’installation (si l’appli n’est pas déjà installée) */
+function ouvrirInstallation() {
+  if (dejaInstallee()) return;
+  creerFenetre();
+  const ios = estIOS && !invite, menu = !ios && !invite;
+  dlg._z.zi.hidden = !ios; dlg._z.zm.hidden = !menu; dlg._z.bi.hidden = ios || menu;
+  if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
+}
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); invite = e; });
+window.addEventListener("appinstalled", () => { invite = null; if (dlg && dlg.open) dlg.close(); });
+
+/* ===== SECTION : Construction de l’accueil ===== */
+(function () {
+  const app = document.getElementById("app");
+  const vues = {};
+  function vue(nom, ...enfants) { const s = el("section"); s.hidden = true; enfants.forEach(e => s.appendChild(e)); app.appendChild(s); vues[nom] = s; return s; }
+  const carte = (...e) => { const c = el("div", "carte"); e.forEach(x => c.appendChild(x)); return c; };
+  const bouton = (txt, clic, classe) => { const b = el("button", "btn " + (classe || ""), txt); b.type = "button"; b.addEventListener("click", clic); return b; };
+  const lien = (txt, href, classe) => { const a = el("a", classe || "lien", txt); a.href = href; return a; };
+
+  /* --- accueil --- */
+  const tete = el("section", "entete-page"); tete.appendChild(el("span", "pastille", "Maths · voie professionnelle")); tete.appendChild(el("h1", null, "Réviser en maths"));
+  tete.appendChild(el("p", null, "Fiche, QCM, cours, méthodes, exemples et questions types : tout pour préparer le contrôle."));
+  const niveaux = [["3PM · 3e Prépa-Métiers", "var(--c-n3)", true], ["CAP", "", false], ["2de pro", "", false], ["1re pro", "", false], ["Tle pro", "", false]];
+  const cartes = niveaux.map(n => {
+    const c = el("div", "carte niveau" + (n[2] ? "" : " bientot-n")); const h = el("h2", null, n[0] + " "); h.appendChild(el("span", "etiquette-n", n[2] ? "disponible" : "bientôt")); c.appendChild(h);
+    if (n[2]) { c.appendChild(el("p", null, "Chapitre 1 · Nombres entiers et arithmétique (diviseurs, nombres premiers).")); const p = el("p", "ligne"); p.appendChild(lien("Réviser le chapitre 1", "3pm/diviseurs/", "btn")); c.appendChild(p); }
+    else c.appendChild(el("p", "doux", "Les révisions arrivent."));
+    return c;
+  });
+  const pied = el("p", "doux"); pied.appendChild(lien("À propos", "#apropos")); pied.appendChild(document.createTextNode(" · ")); pied.appendChild(lien("Confidentialité", "#confidentialite")); pied.appendChild(document.createTextNode(" · Conçu par Tom Rougeaud"));
+  vue("accueil", tete, ...cartes, bouton("Installer l’appli", ouvrirInstallation, "clair"), pied);
+
+  /* --- à propos --- */
+  vue("apropos", el("h1", null, "À propos"), carte(
+    el("p", null, "Pages de révision de mathématiques pour la voie professionnelle. Aujourd’hui : chapitre 1 de 3PM. Le contenu reprend le manuel de 3e Prépa-Métiers ; les questions du QCM s’inspirent de Flash Maths."),
+    rt("p", null, "**Version :** 1.0.0 (29/11/2026)."), rt("p", null, "**Conçu par :** Tom Rougeaud. **Réalisé avec l’aide de l’IA :** Claude Sonnet 5.5 (Anthropic)."), rt("p", null, "**Licence :** CC BY-NC 4.0."),
+    rt("p", null, "**Limites connues :** les nombres du QCM sont tirés au hasard par ton appareil ; le suivi (scores, pages vues) reste sur cet appareil et disparaît si tu vides les données du navigateur."),
+    bouton("Installer l’appli", ouvrirInstallation, "clair")), lien("← Retour", "#"));
+
+  /* --- confidentialité --- */
+  const msg = el("p", "doux"); msg.setAttribute("role", "status"); msg.setAttribute("aria-live", "polite");
+  const fichier = el("input"); fichier.type = "file"; fichier.accept = "application/json,.json"; fichier.id = "f-import"; fichier.setAttribute("aria-label", "Fichier à importer");
+  const exporter = bouton("Exporter mes données", () => {
+    const o = { app: "revise", v: 1 }; CLES_DONNEES.forEach(([k, c]) => { const x = lire(c); if (x) o[k] = x; });
+    const a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: "application/json" })); a.download = "revise-mes-donnees.json";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); msg.textContent = "Fichier créé sur ton appareil.";
+  }, "clair");
+  const importer = bouton("Importer un fichier", async () => {
+    const f = fichier.files[0]; if (!f) { msg.textContent = "Choisis d’abord un fichier."; return; }
+    if (f.size > 100000) { msg.textContent = "Fichier trop gros : import refusé."; return; }
+    let o; try { o = JSON.parse(await f.text()); } catch (e) { msg.textContent = "Ce fichier n’est pas valide : rien n’a été changé."; return; }
+    const v = validerImport(o); if (!v) { msg.textContent = "Ce fichier n’a pas le bon format : rien n’a été changé."; return; }
+    CLES_DONNEES.forEach(([k, c]) => { if (v[k]) ecrire(c, v[k]); });
+    msg.textContent = "Données importées.";
+  }, "clair");
+  const effacer = bouton("Effacer mes données", () => {
+    if (!confirm("Effacer scores, pages vues et réglages sur cet appareil ?")) return;
+    let n = 0; try { Object.keys(localStorage).filter(k => k.indexOf(PREFIXE) === 0).forEach(k => { localStorage.removeItem(k); n++; }); } catch (e) { /* indisponible */ }
+    Object.keys(memoire).forEach(k => { delete memoire[k]; });
+    msg.textContent = n ? "Données effacées." : "Aucune donnée à effacer.";
+  }, "clair");
+  const l1 = el("p", "ligne"); l1.appendChild(exporter); l1.appendChild(effacer);
+  const l2 = el("p", "ligne"); l2.appendChild(fichier); l2.appendChild(importer);
+  vue("confidentialite", el("h1", null, "Confidentialité"), carte(
+    rt("p", null, "**Rien n’est envoyé sur internet.** Tes scores, tes pages vues, tes cases « j’ai réussi » et la taille du texte restent dans ton navigateur, sur ton appareil."),
+    rt("p", null, "**Aucun nom, aucune adresse, aucun compte.** Aucun suivi : pas de compteur de visites, pas de publicité, pas de service extérieur."),
+    rt("p", null, "**Export :** le fichier est créé sur ton appareil ; tu le gardes et tu le protèges toi-même. Il ne contient pas ton nom."),
+    l1, l2, msg), lien("← Retour", "#"));
+
+  /* --- vue selon l’ancre --- */
+  function afficher() { const h = location.hash.replace("#", ""), v = (h === "apropos" || h === "confidentialite") ? h : "accueil"; Object.keys(vues).forEach(k => { vues[k].hidden = k !== v; }); window.scrollTo(0, 0); }
+  window.addEventListener("hashchange", afficher); afficher();
+  enregistrerHorsLigne("sw.js");
+  /* proposition automatique : une seule fois, sur l’accueil */
+  const c = lire(CLE_INSTALL);
+  if (!dejaInstallee() && !(c && c.etat === "jamais") && !(c && c.etat === "plusTard" && Date.now() - c.quand < DELAI_PLUS_TARD_MS))
+    setTimeout(() => { if (!location.hash && (!dlg || !dlg.open) && (invite || estIOS)) ouvrirInstallation(); }, DELAI_AFFICHAGE_MS);
+})();
+</script>
+</body>
+</html>
