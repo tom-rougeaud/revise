@@ -640,7 +640,7 @@ function visionneuse(res, avecArbre) {
     const champs = {}, ligne = el("div", "ligne");
     m.champs.forEach(c => {
       const lab = el("label", null, c.label + " "), inp = el("input"); inp.type = "number"; inp.inputMode = "numeric";
-      inp.min = c.min; inp.max = c.max; inp.step = 1; inp.value = c.def; inp.className = "mini"; inp.setAttribute("autocomplete", "off");
+      inp.min = c.min; inp.max = c.max; inp.step = 1; inp.value = c.def; inp.className = "mini"; inp.setAttribute("autocomplete", "off"); inp.name = "champ-" + c.id; inp.setAttribute("data-lpignore", "true"); inp.setAttribute("data-1p-ignore", "true"); inp.setAttribute("data-form-type", "other"); /* aucune suggestion du navigateur */
       lab.appendChild(inp); ligne.appendChild(lab); champs[c.id] = inp;
     });
     const go = el("button", "btn", "Montre-moi les étapes"); go.type = "button"; ligne.appendChild(go);
