@@ -1,5 +1,5 @@
 /*
-  Projet : Réviser (service worker, mode hors ligne)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Projet : Réviser (service worker, mode hors ligne)  ·  Version : 1.1.0  ·  Date : 30/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 */
@@ -7,7 +7,7 @@
 
 /* ===== SECTION : Constantes ===== */
 /* Nom du cache : à changer à chaque mise à jour, sinon les anciens fichiers restent servis */
-const NOM_CACHE = "revise-v1.0.1";
+const NOM_CACHE = "revise-v1.1.0";
 /* Fichiers gardés pour le mode hors ligne (chemins relatifs : l’appli vit dans un sous-dossier GitHub Pages) */
 const FICHIERS = [
   "index.html",
@@ -24,6 +24,12 @@ const FICHIERS = [
   "3pm/diviseurs/methodes/",
   "3pm/diviseurs/exemples/index.html",
   "3pm/diviseurs/exemples/",
+  "3pm/diviseurs/glossaire/index.html",
+  "3pm/diviseurs/glossaire/",
+  "3pm/diviseurs/cartes/index.html",
+  "3pm/diviseurs/cartes/",
+  "3pm/diviseurs/automatismes/index.html",
+  "3pm/diviseurs/automatismes/",
   "3pm/diviseurs/types/index.html",
   "3pm/diviseurs/types/",
   "polices/NunitoSans-400.woff2",

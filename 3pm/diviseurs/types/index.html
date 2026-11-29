@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kVDGpo5qUwQMAv6nxofuJ16Xpmc3VotgGT5K2isRW8s='; style-src 'sha256-5SHJ/8tGNb/+oTHZVrHk1fMLcpIA+J9d5g1Or/VTh7E='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BkGVtsGGXS+EIjByLWJU5/MQPFcuDi3Yrx3XuRA+Qfw='; style-src 'sha256-8w9DbiEwC+y/+n0maq2Wdg4Kls6KFSC8eC0XkHDSwVs='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Questions types · Diviseurs</title>
 <!--
-  Projet : Réviser  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Projet : Réviser  ·  Version : 1.1.0  ·  Date : 30/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -45,6 +45,11 @@
 .p-methodes { --accent: #B05200; --accent-clair: #FFE7D1; }
 .p-exemples { --accent: #1E7F45; --accent-clair: #DCF4E4; }
 .p-types { --accent: #AA2272; --accent-clair: #FBE0EF; }
+.p-glossaire { --accent: #8F5F00; --accent-clair: #FCEFD0; }
+.p-cartes { --accent: #B4234A; --accent-clair: #FCE2E8; }
+.p-auto { --accent: #0B6BA8; --accent-clair: #DDEFFB; }
+/* couleur du chapitre : une teinte par chapitre (ch1 = violet) ; les autres chapitres auront la leur */
+.ch1 { --chap: #5B3FA8; --chap-fonce: #36266F; --chap-clair: #EEE9FA; }
 
 /* ===== SECTION : Mise en page générale ===== */
 * { box-sizing: border-box; }
@@ -84,9 +89,10 @@ a { color: var(--bleu); }
 .btn.clair { background: #fff; color: var(--encre); border: 1.5px solid var(--trait); }
 .btn[disabled] { opacity: .45; cursor: default; }
 .ligne { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
-.entete-page { background: var(--accent-clair); border-radius: 22px; padding: 18px 18px 8px; margin: 0 0 16px; }
-.entete-page h1 { color: var(--encre); margin: 8px 0 4px; }
-.entete-page p { color: var(--doux); }
+.entete-page { background: var(--chap, var(--accent)); border-radius: 24px; padding: 18px 18px 8px; margin: 0 0 16px; color: #fff; box-shadow: 0 6px 0 var(--chap-fonce, rgba(0,0,0,.2)); }
+.entete-page h1 { color: #fff; margin: 8px 0 4px; }
+.entete-page p { color: #fff; opacity: .95; }
+.entete-page .pastille { background: #fff; color: var(--chap-fonce, var(--accent)); }
 mark.hl { background: #ffe9a8; color: inherit; padding: 0 3px; border-radius: 4px; }
 .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .15em; line-height: 1.15; font-size: .95em; }
 .frac > span:first-child { border-bottom: 1.6px solid currentColor; padding: 0 .3em; }
@@ -123,16 +129,16 @@ table.tab td.g, table.tab th.g { text-align: left; }
 .etapes .c { margin: 2px 0 0; color: var(--encre); overflow-wrap: anywhere; }
 
 /* tuiles de l’accueil */
-.tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 0 0 18px; }
-.tuile { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 168px; padding: 18px; border-radius: 22px; background: #fff; border: 2px solid var(--trait); color: var(--encre); text-decoration: none; overflow: hidden; transition: transform .15s, box-shadow .15s; }
-.tuile::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 8px; background: var(--accent); }
-.tuile:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(30, 40, 90, .16); }
-.tuile .icone { width: 52px; height: 52px; border-radius: 16px; background: var(--accent-clair); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-top: 4px; }
-.tuile .icone svg { width: 30px; height: 30px; }
-.tuile h2 { margin: 6px 0 0; font-size: 1.2em; }
-.tuile p { margin: 0; color: var(--doux); font-size: .93em; }
-.tuile .pied { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: .85em; font-weight: 700; color: var(--accent); }
-.tuile .etat { background: var(--accent-clair); border-radius: 999px; padding: 2px 10px; }
+.tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.tuile { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 150px; padding: 14px; border-radius: 22px; background: var(--accent); border: 0; color: #fff; text-decoration: none; overflow: hidden; box-shadow: 0 5px 0 rgba(0,0,0,.22); transition: transform .15s, box-shadow .15s; }
+.tuile::after { content: ""; position: absolute; right: -26px; top: -26px; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.14); }
+.tuile:hover, .tuile:focus-visible { transform: translateY(-3px) rotate(-.6deg); box-shadow: 0 8px 0 rgba(0,0,0,.22); }
+.tuile .icone { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 15px; background: rgba(255,255,255,.22); color: #fff; display: flex; align-items: center; justify-content: center; }
+.tuile .icone svg { width: 28px; height: 28px; }
+.tuile h2 { margin: 6px 0 0; font-size: 1.1em; color: #fff; }
+.tuile p { margin: 0; color: #fff; font-size: .86em; line-height: 1.3; }
+.tuile .pied { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: .82em; font-weight: 800; color: #fff; }
+.tuile .etat { background: #fff; color: var(--accent); border-radius: 999px; padding: 2px 9px; }
 .bientot { opacity: .6; pointer-events: none; }
 
 /* QCM */
@@ -236,6 +242,47 @@ svg.schema { max-width: 100%; height: auto; }
 .essai label { display: inline-flex; align-items: center; gap: 8px; margin: 0 8px 8px 0; font-weight: 700; }
 .recette li { margin: 0 0 6px; }
 .redaction li { margin: 0 0 8px; }
+
+/* ===== SECTION : Thème du chapitre (fond ludique, barre) ===== */
+/* Fond : petits signes de maths très pâles, teintés par la couleur du chapitre (image intégrée, aucune ressource distante) */
+body.ch1 { background-color: var(--chap-clair);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='%235B3FA8' fill-opacity='.10' font-family='Arial' font-weight='700' font-size='30'%3E%3Ctext x='14' y='42'%3E%C3%97%3C/text%3E%3Ctext x='110' y='34'%3E%C3%B7%3C/text%3E%3Ctext x='60' y='100'%3E7%3C/text%3E%3Ctext x='140' y='110'%3E=%3C/text%3E%3Ctext x='18' y='150'%3E2%3C/text%3E%3Ctext x='96' y='164'%3E%2B%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+.ch1 .barre { background: var(--chap-fonce); }
+
+/* ===== SECTION : Glossaire ===== */
+.mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0 0 16px; }
+.mot { background: #fff; border: 2px solid var(--accent); border-radius: 20px; padding: 0 0 12px; overflow: hidden; box-shadow: 0 4px 0 rgba(0,0,0,.12); }
+.mot h2 { margin: 0 0 8px; padding: 10px 14px; background: var(--accent); color: #fff; font-size: 1.05em; }
+.mot p { margin: 0 14px 8px; }
+.mot .visuel { margin: 0 14px 8px; padding: 8px 10px; border-radius: 12px; background: var(--accent-clair); color: var(--encre); font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.mot .exemple { margin: 0 14px; color: var(--doux); font-size: .95em; }
+
+/* ===== SECTION : Cartes flash ===== */
+.reglage { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.reglage button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--accent); background: #fff; color: var(--accent); font: inherit; font-weight: 800; cursor: pointer; }
+.reglage button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.carte-flash { display: block; width: 100%; min-height: 220px; padding: 20px; border-radius: 24px; border: 0; background: var(--accent); color: #fff; font: inherit; text-align: center; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.22); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.carte-flash.verso { background: #fff; color: var(--encre); border: 3px solid var(--accent); }
+.carte-flash .cat { font-size: .8em; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+.carte-flash .texte { font-family: "Outfit", "Nunito Sans", sans-serif; font-weight: 800; font-size: 1.35em; line-height: 1.3; overflow-wrap: anywhere; }
+.carte-flash .astuce-flip { font-size: .85em; opacity: .85; }
+.carte-flash.verso .texte { font-family: "Nunito Sans", sans-serif; font-weight: 700; font-size: 1.15em; }
+.reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.btn.vert { background: var(--vert); } .btn.orange { background: var(--orange); }
+.jauge { height: 12px; background: #fff; border: 2px solid var(--accent); border-radius: 999px; overflow: hidden; margin: 0 0 6px; }
+.jauge > div { height: 100%; background: var(--accent); transition: width .25s; }
+
+/* ===== SECTION : Automatismes chronométrés ===== */
+.chrono { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 800; margin: 0 0 10px; }
+.chrono .temps { font-family: "Outfit", sans-serif; font-size: 1.8em; color: var(--accent); min-width: 3.2em; }
+.chrono .temps.urgent { color: var(--rouge); }
+.question-auto { font-size: 1.3em; font-weight: 700; margin: 0 0 12px; }
+.saisie { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+.saisie input { font-size: 1.3em; width: 8em; text-align: center; }
+.duree { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.duree button { min-height: 48px; padding: 0 18px; border-radius: 14px; border: 2px solid var(--accent); background: #fff; color: var(--accent); font: inherit; font-weight: 800; cursor: pointer; }
+.duree button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .tuile, .jauge > div, .progression > div { transition: none; } .tuile:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -411,14 +458,19 @@ const PREFIXE = "revise-v1:";            /* préfixe de toutes les clés : appli
 const CLE_PREFS = PREFIXE + "prefs";     /* réglages (taille du texte) */
 const CLE_QCM = PREFIXE + "qcm";         /* résultats du QCM */
 const CLE_SUIVI = PREFIXE + "suivi";     /* pages ouvertes, réponses cochées */
-/* Les 6 pages du chapitre : clé, titre, texte court, dossier relatif au chapitre */
+const CLE_CARTES = PREFIXE + "cartes";   /* cartes flash : je savais / à revoir */
+const CLE_AUTO = PREFIXE + "auto";       /* automatismes : meilleurs scores */
+/* Les 9 pages du chapitre : clé, titre, texte court (une idée), dossier relatif au chapitre */
 const PAGES = [
-  { cle: "fiche", titre: "Fiche de révision", court: "Fiche", dossier: "fiche/", icone: "fiche", texte: "L’essentiel du chapitre en 2 pages à imprimer : formules, exemples, astuces." },
-  { cle: "qcm", titre: "QCM interactif", court: "QCM", dossier: "qcm/", icone: "qcm", texte: "Des séries de 10 questions : les nombres changent à chaque fois, chaque erreur est expliquée." },
-  { cle: "cours", titre: "Le cours complet", court: "Cours", dossier: "cours/", icone: "cours", texte: "Les 5 notions du chapitre, du problème de départ à ce qu’il faut retenir." },
-  { cle: "methodes", titre: "Méthodes pas à pas", court: "Méthodes", dossier: "methodes/", icone: "methodes", texte: "Une recette en étapes pour chaque type de calcul, à essayer avec tes nombres." },
-  { cle: "exemples", titre: "Exemples", court: "Exemples", dossier: "exemples/", icone: "exemples", texte: "Des exemples rédigés en entier, avec d’autres nombres quand tu veux." },
-  { cle: "types", titre: "Questions types", court: "Questions types", dossier: "types/", icone: "types", texte: "Les questions du brevet : comment les lire, comment répondre, et 3 problèmes complets." }
+  { cle: "fiche", titre: "Fiche", court: "Fiche", dossier: "fiche/", icone: "fiche", texte: "Les formules à imprimer." },
+  { cle: "glossaire", titre: "Glossaire", court: "Glossaire", dossier: "glossaire/", icone: "glossaire", texte: "7 mots, 1 exemple chacun." },
+  { cle: "cartes", titre: "Cartes flash", court: "Cartes", dossier: "cartes/", icone: "cartes", texte: "Retourne, vérifie, recommence." },
+  { cle: "cours", titre: "Cours", court: "Cours", dossier: "cours/", icone: "cours", texte: "Le cours complet." },
+  { cle: "methodes", titre: "Méthodes", court: "Méthodes", dossier: "methodes/", icone: "methodes", texte: "Une recette par calcul." },
+  { cle: "exemples", titre: "Exemples", court: "Exemples", dossier: "exemples/", icone: "exemples", texte: "Rédigés en entier." },
+  { cle: "qcm", titre: "QCM", court: "QCM", dossier: "qcm/", icone: "qcm", texte: "10 questions, erreurs expliquées." },
+  { cle: "auto", titre: "Automatismes", court: "Auto", dossier: "automatismes/", icone: "auto", texte: "Sans calculatrice, chrono !" },
+  { cle: "types", titre: "Questions types", court: "Types", dossier: "types/", icone: "types", texte: "Comme au brevet." }
 ];
 
 /* ===== SECTION : Stockage protégé (try/catch + repli en mémoire) ===== */
@@ -442,6 +494,12 @@ function el(tag, classe, texte) {
   if (classe) e.className = classe;
   if (texte != null) e.textContent = texte;
   return e;
+}
+/* Bloque toute suggestion du navigateur (nom, carte bancaire, adresse…) sur un champ de saisie */
+function antiAuto(champ, nom) {
+  champ.setAttribute("autocomplete", "off"); champ.name = nom;
+  champ.setAttribute("data-lpignore", "true"); champ.setAttribute("data-1p-ignore", "true"); champ.setAttribute("data-form-type", "other");
+  return champ;
 }
 /* Crée un élément SVG avec ses attributs */
 function sv(tag, attrs) {
@@ -475,6 +533,9 @@ const ICONES = {
   methodes: "M4 20h5v-5h5v-5h6 M16 5l4 0 0 4",
   exemples: "M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z",
   types: "M4 5h16v11H9l-5 4z M10 9.5a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5 M12 14.6h.01",
+  glossaire: "M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z M9 9h6 M9 13h4",
+  cartes: "M7 6h11v13H7z M4 9v12h11 M10 11h5 M10 15h3",
+  auto: "M12 7v5l3 2 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M9 1h6",
   accueil: "M4 11l8-7 8 7 M6 10v10h12V10"
 };
 /* Icône SVG 24 × 24 */
@@ -494,9 +555,10 @@ function appliquerTaille(px) {
 }
 function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille === "number" ? p.taille : 17; }
 
-/* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, 6 onglets) ===== */
+/* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
 function monterBarre(cle, titre, racine) {
+  document.body.classList.add("ch1");   /* couleur du chapitre 1 (fond, barre, bandeau) */
   const b = el("header", "barre");
   const haut = el("div", "haut");
   const retour = el("a", "retour", cle === "hub" ? "‹ Accueil" : "‹ Diviseurs");
@@ -510,7 +572,7 @@ function monterBarre(cle, titre, racine) {
   });
   haut.appendChild(retour); haut.appendChild(t); haut.appendChild(tai);
   b.appendChild(haut);
-  /* rangée des tuiles : mêmes 6 pages que sur l’accueil du chapitre, la page ouverte est marquée */
+  /* rangée des tuiles : mêmes pages que sur l’accueil du chapitre, la page ouverte est marquée */
   const nav = el("nav", "onglets"); nav.setAttribute("aria-label", "Pages du chapitre");
   PAGES.forEach(p => {
     const a = el("a", "onglet p-" + p.cle); a.href = (cle === "hub" ? "" : "../") + p.dossier;

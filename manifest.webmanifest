@@ -1,7 +1,7 @@
 {
   "name": "Réviser en maths",
   "short_name": "Réviser",
-  "description": "Fiche, QCM, cours, méthodes, exemples et questions types pour réviser les maths en voie professionnelle.",
+  "description": "Fiche, glossaire, cartes flash, cours, méthodes, exemples, QCM, automatismes et questions types pour réviser les maths en voie professionnelle.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
