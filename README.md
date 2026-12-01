@@ -1,4 +1,4 @@
-# Réviser en maths (version 1.1.0)
+# Réviser en maths (version 1.2.0)
 
 Pages de révision pour la voie professionnelle. Aujourd’hui : **3PM · chapitre 1 · Nombres entiers et arithmétique** (diviseurs, nombres premiers, décomposition, fractions irréductibles, lots identiques).
 
@@ -14,3 +14,5 @@ Neuf pages, toujours accessibles depuis l’en-tête : **fiche** (à imprimer), 
 Les pages sont fabriquées par un script d’assemblage (hors dépôt) : chaque page est un fichier HTML autonome.
 
 Tom Rougeaud · Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic) · licence CC BY-NC 4.0.
+
+Formules : fractions, puissances et racines sont rendues en LaTeX avec **KaTeX** (dossier `katex/`, fichiers locaux, licence MIT, aucun CDN). Dans les textes : `$\dfrac{3}{4}$`, `$a = b \times k$`, ou simplement `3/4`, `2³`, `m²` (convertis automatiquement).

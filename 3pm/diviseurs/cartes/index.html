@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-90k3R6hi2e6LLVSMsweOWygok7dUv/unZazC7IyQSQg='; style-src 'sha256-8w9DbiEwC+y/+n0maq2Wdg4Kls6KFSC8eC0XkHDSwVs='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+Nz/THPAUf/hP+qJbd/y9TTCcX4nzZZbCS1U0wK6fbk='; style-src 'self' 'sha256-8w9DbiEwC+y/+n0maq2Wdg4Kls6KFSC8eC0XkHDSwVs='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Cartes flash · Diviseurs</title>
 <!--
-  Projet : Réviser  ·  Version : 1.1.0  ·  Date : 30/11/2026
+  Projet : Réviser  ·  Version : 1.2.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -288,7 +289,8 @@ body.ch1 { background-color: var(--chap-clair);
 <body>
 <main id="app"><noscript><p>Cette page a besoin de JavaScript.</p></noscript></main>
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
-<script type="application/json" id="donnees">{"version": 1, "cartes": [{"id": "c01", "cat": "Vocabulaire", "r": "C’est quoi : multiple ?", "v": "**a** est un multiple de **b** si a = b × k (k entier). Ex. : 360 est un multiple de 9 (360 = 9 × 40)."}, {"id": "c02", "cat": "Vocabulaire", "r": "C’est quoi : diviseur ?", "v": "**b** divise **a** si la division de a par b tombe juste : reste 0. Ex. : 9 est un diviseur de 360."}, {"id": "c03", "cat": "Vocabulaire", "r": "C’est quoi : critère de divisibilité ?", "v": "Règle qui dit si un nombre est divisible, sans poser la division. Ex. : 465 finit par 5 : divisible par 5."}, {"id": "c04", "cat": "Vocabulaire", "r": "C’est quoi : nombre premier ?", "v": "Exactement **2 diviseurs** : 1 et lui-même. 1 n’est pas premier. Ex. : 113 est premier."}, {"id": "c05", "cat": "Vocabulaire", "r": "C’est quoi : décomposition en facteurs premiers ?", "v": "Écrire un nombre comme **produit de nombres premiers**. Elle est unique. Ex. : 360 = 2³ × 3² × 5"}, {"id": "c06", "cat": "Vocabulaire", "r": "C’est quoi : fraction irréductible ?", "v": "Fraction qu’on ne peut plus simplifier : plus de diviseur commun, sauf 1. Ex. : 7/10 est irréductible."}, {"id": "c07", "cat": "Vocabulaire", "r": "C’est quoi : diviseur commun ?", "v": "Nombre qui divise **deux nombres** à la fois. Le plus grand : le **PGCD**. Ex. : PGCD(126 ; 84) = 42."}, {"id": "c08", "cat": "Critères", "r": "Divisible par 2 ?", "v": "Le dernier chiffre est pair (0, 2, 4, 6, 8)."}, {"id": "c09", "cat": "Critères", "r": "Divisible par 3 ?", "v": "La somme des chiffres est dans la table de 3."}, {"id": "c10", "cat": "Critères", "r": "Divisible par 5 ?", "v": "Le dernier chiffre est 0 ou 5."}, {"id": "c11", "cat": "Critères", "r": "Divisible par 9 ?", "v": "La somme des chiffres est dans la table de 9."}, {"id": "c12", "cat": "Critères", "r": "Divisible par 10 ?", "v": "Le dernier chiffre est 0."}, {"id": "c13", "cat": "Premiers", "r": "1 est-il premier ?", "v": "Non : il n’a qu’un seul diviseur."}, {"id": "c14", "cat": "Premiers", "r": "Quel est le seul nombre premier pair ?", "v": "**2**."}, {"id": "c15", "cat": "Premiers", "r": "Les nombres premiers jusqu’à 30 ?", "v": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29."}, {"id": "c16", "cat": "Premiers", "r": "Comment tester si n est premier ?", "v": "Essayer 2, 3, 5, 7… tant que **p × p ≤ n**. Aucun ne divise : n est premier."}, {"id": "c17", "cat": "Méthodes", "r": "Diviseurs de 36 ?", "v": "1, 2, 3, 4, 6, 9, 12, 18, 36 (par paires : 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6)."}, {"id": "c18", "cat": "Méthodes", "r": "Décomposer 360 ?", "v": "360 = 2³ × 3² × 5. On divise par 2, 3, 5… tant que c’est possible."}, {"id": "c19", "cat": "Méthodes", "r": "Rendre une fraction irréductible ?", "v": "Diviser en haut et en bas par le **PGCD**."}, {"id": "c20", "cat": "Méthodes", "r": "Calculer un PGCD avec les décompositions ?", "v": "Garder les facteurs communs, avec le **plus petit exposant**, et les multiplier."}, {"id": "c21", "cat": "Méthodes", "r": "Lots identiques, sans reste : nombre maximum de lots ?", "v": "Le **PGCD** des quantités. Contenu d’un lot : chaque quantité ÷ PGCD."}], "cats": ["Vocabulaire", "Critères", "Premiers", "Méthodes"]}</script>
+<script type="application/json" id="donnees">{"version": 1, "cartes": [{"id": "c01", "cat": "Vocabulaire", "r": "C’est quoi : multiple ?", "v": "**a** est un multiple de **b** si $a = b \\times k$ ($k$ entier). Ex. : 360 est un multiple de 9 (360 = 9 × 40)."}, {"id": "c02", "cat": "Vocabulaire", "r": "C’est quoi : diviseur ?", "v": "**b** divise **a** si la division de a par b tombe juste : reste 0. Ex. : 9 est un diviseur de 360."}, {"id": "c03", "cat": "Vocabulaire", "r": "C’est quoi : critère de divisibilité ?", "v": "Règle qui dit si un nombre est divisible, sans poser la division. Ex. : 465 finit par 5 : divisible par 5."}, {"id": "c04", "cat": "Vocabulaire", "r": "C’est quoi : nombre premier ?", "v": "Exactement **2 diviseurs** : 1 et lui-même. 1 n’est pas premier. Ex. : 113 est premier."}, {"id": "c05", "cat": "Vocabulaire", "r": "C’est quoi : décomposition en facteurs premiers ?", "v": "Écrire un nombre comme **produit de nombres premiers**. Elle est unique. Ex. : 360 = 2³ × 3² × 5"}, {"id": "c06", "cat": "Vocabulaire", "r": "C’est quoi : fraction irréductible ?", "v": "Fraction qu’on ne peut plus simplifier : plus de diviseur commun, sauf 1. Ex. : 7/10 est irréductible."}, {"id": "c07", "cat": "Vocabulaire", "r": "C’est quoi : diviseur commun ?", "v": "Nombre qui divise **deux nombres** à la fois. Le plus grand : le **PGCD**. Ex. : PGCD(126 ; 84) = 42."}, {"id": "c08", "cat": "Critères", "r": "Divisible par 2 ?", "v": "Le dernier chiffre est pair (0, 2, 4, 6, 8)."}, {"id": "c09", "cat": "Critères", "r": "Divisible par 3 ?", "v": "La somme des chiffres est dans la table de 3."}, {"id": "c10", "cat": "Critères", "r": "Divisible par 5 ?", "v": "Le dernier chiffre est 0 ou 5."}, {"id": "c11", "cat": "Critères", "r": "Divisible par 9 ?", "v": "La somme des chiffres est dans la table de 9."}, {"id": "c12", "cat": "Critères", "r": "Divisible par 10 ?", "v": "Le dernier chiffre est 0."}, {"id": "c13", "cat": "Premiers", "r": "1 est-il premier ?", "v": "Non : il n’a qu’un seul diviseur."}, {"id": "c14", "cat": "Premiers", "r": "Quel est le seul nombre premier pair ?", "v": "**2**."}, {"id": "c15", "cat": "Premiers", "r": "Les nombres premiers jusqu’à 30 ?", "v": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29."}, {"id": "c16", "cat": "Premiers", "r": "Comment tester si n est premier ?", "v": "Essayer 2, 3, 5, 7… tant que **p × p ≤ n**. Aucun ne divise : n est premier."}, {"id": "c17", "cat": "Méthodes", "r": "Diviseurs de 36 ?", "v": "1, 2, 3, 4, 6, 9, 12, 18, 36 (par paires : 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6)."}, {"id": "c18", "cat": "Méthodes", "r": "Décomposer 360 ?", "v": "360 = 2³ × 3² × 5. On divise par 2, 3, 5… tant que c’est possible."}, {"id": "c19", "cat": "Méthodes", "r": "Rendre une fraction irréductible ?", "v": "Diviser en haut et en bas par le **PGCD**."}, {"id": "c20", "cat": "Méthodes", "r": "Calculer un PGCD avec les décompositions ?", "v": "Garder les facteurs communs, avec le **plus petit exposant**, et les multiplier."}, {"id": "c21", "cat": "Méthodes", "r": "Lots identiques, sans reste : nombre maximum de lots ?", "v": "Le **PGCD** des quantités. Contenu d’un lot : chaque quantité ÷ PGCD."}], "cats": ["Vocabulaire", "Critères", "Premiers", "Méthodes"]}</script>
+<script src="../../../katex/katex.min.js"></script>
 <script>"use strict";
 /*
   Projet : Réviser (moteur de calcul et de rédaction pas à pas)  ·  Version : 1.0.0  ·  Date : 29/11/2026
@@ -445,6 +447,76 @@ function etapesLots(a, b, noms) {
 /* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
 if (typeof module !== "undefined") module.exports = { pgcd, diviseurs, estPremier, decomp, premiersJusqua, sup, fm, decTxt, decDev, liste, pl, etapesCriteres, etapesPremier, etapesDecomposer, etapesFraction, etapesLots };
 
+/* ============================================================
+   Projet : Maths en LaTeX (KaTeX embarqué)  ·  Version : 1.1.0  ·  Date : 01/12/2026
+   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+   Rôle : dans les éléments de classe « mt », transforme le texte en formules LaTeX affichées par KaTeX (fichiers locaux, aucun CDN) :
+     - $…$                : LaTeX écrit à la main, ex. $\dfrac{3}{4}$, $\sqrt{49}$, $2^{5}\times 5^{2}$ ;
+     - a/b (entiers)      : fraction ;
+     - 2³ × 3² , m² , x²  : puissances ;
+     - √49                : racine carrée.
+   Si KaTeX ne se charge pas, le texte reste affiché tel quel. Aucun innerHTML : KaTeX construit des éléments.
+   ============================================================ */
+"use strict";
+(function () {
+  const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  /* Une puissance ou un produit de puissances : « 2³ × 3² », « m² », « x² » */
+  const PUIS = "[A-Za-z0-9]+[" + SUP + "]+(?: [×·] [A-Za-z0-9]+[" + SUP + "]*)*";
+  /* Motif général : 1 = LaTeX libre ; 2-3 = {{a/b}} ; 4-5 = a/b ; 6 = puissances ; 7 = racine */
+  const MOTIF = new RegExp("\\$([^$]+)\\$|\\{\\{([^}/]+)/([^}]+)\\}\\}|(?<![\\d/])(\\d+)/(\\d+)(?![\\d/])|(" + PUIS + ")|√(\\d+)", "g");
+  const UNITES = /^(mm|cm|dm|m|km|ha)$/;
+  /* Exposant en chiffres Unicode → entier ASCII */
+  const exposant = s => s.replace(new RegExp("[" + SUP + "]", "g"), c => String(SUP.indexOf(c)));
+  /* Un terme « base + exposant » → LaTeX ; les unités (m², cm³…) restent droites */
+  function terme(t) {
+    const m = t.match(new RegExp("^([A-Za-z0-9]+?)([" + SUP + "]*)$")); if (!m) return t;
+    const b = UNITES.test(m[1]) ? "\\mathrm{" + m[1] + "}" : m[1];
+    return m[2] ? b + "^{" + exposant(m[2]) + "}" : b;
+  }
+  /* × et ÷ du texte → commandes LaTeX (dans les fractions écrites {{a ÷ d/b ÷ d}}) */
+  const symboles = t => t.replace(/×/g, "\\times ").replace(/÷/g, "\\div ").replace(/−/g, "-");
+  /* Découpe un texte en morceaux : { txt } ou { tex } */
+  function convertir(texte) {
+    const out = []; let dernier = 0, m; MOTIF.lastIndex = 0;
+    while ((m = MOTIF.exec(texte))) {
+      let tex;
+      if (m[1] != null) tex = m[1];
+      else if (m[2] != null) tex = "\\dfrac{" + symboles(m[2]) + "}{" + symboles(m[3]) + "}";
+      else if (m[4] != null) tex = "\\dfrac{" + m[4] + "}{" + m[5] + "}";
+      else if (m[6] != null) tex = m[6].split(/ ([×·]) /).map(x => x === "×" ? "\\times" : x === "·" ? "\\cdot" : terme(x)).join(" ");
+      else tex = "\\sqrt{" + m[7] + "}";
+      if (m.index > dernier) out.push({ txt: texte.slice(dernier, m.index) });
+      out.push({ tex }); dernier = MOTIF.lastIndex;
+    }
+    if (dernier < texte.length) out.push({ txt: texte.slice(dernier) });
+    return out;
+  }
+  /* Affiche les formules dans les éléments « .mt » de la racine ; avec tout = true, dans tout le texte de la racine
+     (sauf champs, figures SVG et éléments « .nomath »). Sans effet si déjà fait ou si KaTeX est absent. */
+  function rendre(racine, tout) {
+    if (typeof window === "undefined" || !window.katex || !racine) return;
+    (tout ? [racine] : racine.querySelectorAll(".mt")).forEach(zone => {
+      const noeuds = [], tw = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) { const n = tw.currentNode; if (!n.parentNode.closest(".katex, svg, .nomath, input, textarea, script, style")) noeuds.push(n); }
+      noeuds.forEach(n => {
+        const parts = convertir(n.nodeValue); if (!parts.some(p => p.tex != null)) return;
+        const frag = document.createDocumentFragment();
+        parts.forEach(p => {
+          if (p.tex == null) { frag.appendChild(document.createTextNode(p.txt)); return; }
+          const s = document.createElement("span"); s.className = "mf";
+          try { window.katex.render(p.tex, s, { throwOnError: false, displayMode: false }); } catch (e) { s.textContent = p.tex; }
+          frag.appendChild(s);
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    });
+  }
+  const API = { convertir, rendre };
+  if (typeof window !== "undefined") window.MathTex = API;
+  if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
+})();
+
 /*
   Projet : Réviser (outils communs aux pages)  ·  Version : 1.0.0  ·  Date : 29/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
@@ -507,18 +579,14 @@ function sv(tag, attrs) {
   Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k]));
   return e;
 }
-/* Texte enrichi → fragment : **gras**, ==surligné==, {{numérateur/dénominateur}} */
+/* Texte enrichi → fragment : **gras**, ==surligné== ; les fractions {{a/b}} restent dans le texte (rendues en LaTeX après coup) */
 function riche(texte) {
   const f = document.createDocumentFragment();
   String(texte).split(/(\*\*[^*]+\*\*|==[^=]+==|\{\{[^}]+\}\})/).forEach(part => {
     if (!part) return;
     if (part.startsWith("**")) f.appendChild(el("b", null, part.slice(2, -2)));
     else if (part.startsWith("==")) f.appendChild(el("mark", "hl", part.slice(2, -2)));
-    else if (part.startsWith("{{")) {
-      const i = part.indexOf("/"), fr = el("span", "frac");
-      fr.appendChild(el("span", null, part.slice(2, i))); fr.appendChild(el("span", null, part.slice(i + 1, -2)));
-      f.appendChild(fr);
-    } else f.appendChild(document.createTextNode(part));
+    else f.appendChild(document.createTextNode(part));   /* texte et fractions {{a/b}} : mathtex.js les convertit en LaTeX (KaTeX) */
   });
   return f;
 }
@@ -603,6 +671,16 @@ function enregistrerHorsLigne(chemin) {
   if ("serviceWorker" in navigator) navigator.serviceWorker.register(chemin).catch(() => { /* hors ligne indisponible : sans gravité */ });
 }
 
+/* ===== SECTION : Formules LaTeX (KaTeX) : conversion de tout le texte de la page, y compris ce qui s’affiche plus tard ===== */
+(function () {
+  const app = document.getElementById("app");
+  if (!app || !window.MathTex || typeof MutationObserver === "undefined") return;
+  let prevu = false;
+  /* Regroupe les changements de la page en un seul passage de conversion */
+  const passer = () => { prevu = false; window.MathTex.rendre(app, true); };
+  new MutationObserver(() => { if (!prevu) { prevu = true; requestAnimationFrame(passer); } }).observe(app, { childList: true, subtree: true, characterData: true });
+})();
+
 /* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
 if (typeof module !== "undefined") module.exports = { PAGES };
 
@@ -640,7 +718,7 @@ function tableauCriteres() {
 }
 
 /*
-  Projet : Réviser (cartes flash du chapitre 1)  ·  Version : 1.1.0  ·  Date : 30/11/2026
+  Projet : Réviser (cartes flash du chapitre 1)  ·  Version : 1.2.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Principe : on lit le recto, on retourne, on dit « Je savais » ou « À revoir ». Le choix est gardé sur l’appareil.

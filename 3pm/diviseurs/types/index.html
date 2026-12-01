@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BkGVtsGGXS+EIjByLWJU5/MQPFcuDi3Yrx3XuRA+Qfw='; style-src 'sha256-8w9DbiEwC+y/+n0maq2Wdg4Kls6KFSC8eC0XkHDSwVs='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JWCa21zpfeL6G9mn7hsgJSXtu00Ow4K/c59uKk/DW6o='; style-src 'self' 'sha256-8w9DbiEwC+y/+n0maq2Wdg4Kls6KFSC8eC0XkHDSwVs='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Questions types · Diviseurs</title>
 <!--
-  Projet : Réviser  ·  Version : 1.1.0  ·  Date : 30/11/2026
+  Projet : Réviser  ·  Version : 1.2.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -289,6 +290,7 @@ body.ch1 { background-color: var(--chap-clair);
 <main id="app"><noscript><p>Cette page a besoin de JavaScript.</p></noscript></main>
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "types": [{"titre": "Justifier qu’un nombre est (ou n’est pas) divisible par…", "enonce": "800 est-il divisible par 3 ? Justifie avec un critère.", "pense": "Critère de divisibilité : je calcule la somme des chiffres.", "modele": "Je calcule la somme des chiffres : 8 + 0 + 0 = 8. 8 n’est pas dans la table de 3, donc 800 n’est pas divisible par 3.", "mots": ["somme des chiffres", "table de 3 (ou de 9)", "donc"], "piege": "Écrire seulement « non » ne rapporte pas les points : il faut le calcul et la phrase de conclusion."}, {"titre": "Justifier qu’un nombre n’est pas premier", "enonce": "Le nombre 114 est-il premier ? Justifier.", "pense": "Il suffit de trouver UN diviseur autre que 1 et le nombre lui-même.", "modele": "114 est pair, donc divisible par 2 : 114 = 2 × 57. Il a un diviseur autre que 1 et 114, donc il n’est pas premier.", "mots": ["pair", "divisible par", "il n’est pas premier"], "piege": "Ne pas écrire « il n’est pas dans la table de… » : il faut donner une multiplication qui le prouve."}, {"titre": "Justifier qu’un nombre est premier", "enonce": "113 est-il un nombre premier ? Expliquer la méthode.", "pense": "J’essaie les nombres premiers 2, 3, 5, 7… jusqu’à ce que le diviseur fois lui-même dépasse le nombre.", "modele": "Je divise 113 par 2, 3, 5 et 7 : aucune division ne tombe juste. 11 × 11 = 121 dépasse 113 : je m’arrête. 113 n’a que deux diviseurs, 1 et 113 : il est premier.", "mots": ["je divise par 2, 3, 5, 7", "je m’arrête", "deux diviseurs"], "piege": "1 n’est pas premier. Pour un nombre pair plus grand que 2, la réponse est toujours « non »."}, {"titre": "Décomposer en produit de facteurs premiers", "enonce": "Décomposer 114 en produit de facteurs premiers.", "pense": "Je divise par 2, puis 3, 5, 7… tant que c’est possible, jusqu’à 1.", "modele": "114 ÷ 2 = 57 ; 57 ÷ 3 = 19 ; 19 ÷ 19 = 1. Donc 114 = 2 × 3 × 19. Je vérifie : 2 × 3 × 19 = 114.", "mots": ["je divise par", "tant que c’est possible", "exposants"], "piege": "Tous les facteurs doivent être premiers : « 114 = 6 × 19 » est faux, car 6 n’est pas premier."}, {"titre": "Rendre une fraction irréductible", "enonce": "Elle a lu 76 tomes sur 114. Écrire la fraction des tomes lus sous forme irréductible.", "pense": "Je décompose en haut et en bas, puis je barre les facteurs communs.", "modele": "76 = 2 × 2 × 19 et 114 = 2 × 3 × 19. Je divise en haut et en bas par 2 × 19 = 38 : 76 ÷ 38 = 2 et 114 ÷ 38 = 3. La fraction irréductible est 2/3.", "mots": ["je décompose", "facteurs communs", "irréductible"], "piege": "On simplifie en divisant, jamais en soustrayant."}, {"titre": "Combien de lots identiques au maximum ?", "enonce": "Une boutique a 150 cartes promo et 90 badges. Elle veut des pochettes identiques et tout utiliser. Combien de pochettes au maximum ?", "pense": "Nombre maximal de lots = plus grand diviseur commun (PGCD).", "modele": "150 = 2 × 3 × 5² et 90 = 2 × 3² × 5. Les facteurs communs sont 2, 3 et 5 : 2 × 3 × 5 = 30. Elle peut faire au maximum 30 pochettes.", "mots": ["plus grand diviseur commun", "facteurs communs", "au maximum"], "piege": "Pas d’addition : le nombre de lots doit diviser les DEUX quantités."}, {"titre": "Expliquer pourquoi c’est impossible", "enonce": "Le gérant voudrait 20 pochettes. Explique-lui pourquoi c’est impossible.", "pense": "Je teste la division : si elle ne tombe pas juste, le nombre ne divise pas.", "modele": "90 ÷ 20 = 4,5 : on ne peut pas mettre un demi-badge dans une pochette. 20 ne divise pas 90, donc c’est impossible.", "mots": ["ne divise pas", "reste", "impossible"], "piege": "Donner le calcul qui le prouve, pas seulement « parce que ça ne marche pas »."}, {"titre": "Trouver un diviseur entre deux valeurs", "enonce": "Léa veut le même nombre de tomes sur chaque étagère, entre 10 et 20. Combien de tomes par étagère, et combien d’étagères ?", "pense": "Je liste tous les diviseurs du nombre, puis je garde ceux qui sont dans l’intervalle.", "modele": "Les diviseurs de 114 sont 1, 2, 3, 6, 19, 38, 57 et 114. Seul 19 est entre 10 et 20. Donc 19 tomes par étagère, sur 114 ÷ 19 = 6 étagères.", "mots": ["liste des diviseurs", "entre 10 et 20", "donc"], "piege": "Pense à répondre aux DEUX questions : le nombre de tomes ET le nombre d’étagères."}], "problemes": [{"titre": "Le 800e épisode des Simpson", "source": "Source : Wikipédia, liste des épisodes des Simpson (2026).", "intro": "Les Simpson ont diffusé leur ==800e épisode== le ==7 décembre 2025==.", "pouce": "Critère de 3 : somme des chiffres. Décomposition : ÷ 2 cinq fois, puis ÷ 5. Séances : 800 ÷ 25.", "questions": [["a.", "800 est-il divisible par 3 ? Justifie avec un critère.", "Non : 8 + 0 + 0 = 8 n’est pas dans la table de 3."], ["b.", "Décompose 800 en produit de facteurs premiers.", "800 = 2⁵ × 5²"], ["c.", "Un fan regarde les 800 épisodes par séances de 25 épisodes. Combien de séances ?", "800 ÷ 25 = 32 séances"], ["d.", "Peut-il faire des séances de 30 épisodes, toutes complètes ? Justifie.", "Non : 30 = 2 × 3 × 5, et 3 ne divise pas 800."]]}, {"titre": "Les pochettes du tournoi", "source": "", "intro": "Pour un tournoi de jeux de cartes, une boutique dispose de ==150 cartes promo== et de ==90 badges==. Elle veut faire des pochettes identiques et tout utiliser.", "pouce": "Facteurs communs de 150 = 2 × 3 × 5² et 90 = 2 × 3² × 5 : 2 × 3 × 5 = 30.", "questions": [["a.", "Décompose 150 et 90 en produits de facteurs premiers.", "150 = 2 × 3 × 5² ; 90 = 2 × 3² × 5"], ["b.", "Combien de pochettes peut-elle faire au maximum ?", "2 × 3 × 5 = 30 pochettes"], ["c.", "Combien de cartes promo y a-t-il dans chaque pochette ?", "150 ÷ 30 = 5 cartes"], ["d.", "Combien de badges y a-t-il dans chaque pochette ?", "90 ÷ 30 = 3 badges"], ["e.", "Le gérant voudrait 20 pochettes. Explique-lui pourquoi c’est impossible.", "90 ÷ 20 = 4,5 : on ne peut pas mettre un demi-badge. 20 ne divise pas 90."]]}, {"titre": "La collection One Piece", "source": "Source : Shueisha, tome 114 (mars 2026).", "intro": "Le manga One Piece compte ==114 tomes== au Japon depuis le 4 mars 2026, avec plus de 600 millions d’exemplaires dans le monde. Léa veut ranger toute la série chez elle.", "pouce": "114 = 2 × 3 × 19. Étagères : un diviseur de 114 entre 10 et 20. Fraction : 76 = 2² × 19.", "questions": [["1.", "Le nombre 114 est-il premier ? Justifier.", "Non : 114 est pair, donc divisible par 2 (114 = 2 × 57)."], ["2.", "Décomposer 114 en produit de facteurs premiers.", "114 = 2 × 3 × 19"], ["3.", "Léa veut le même nombre de tomes sur chaque étagère, entre 10 et 20. Combien de tomes par étagère, et combien d’étagères ?", "Seul diviseur de 114 entre 10 et 20 : 19. Donc 19 tomes sur 6 étagères."], ["4.", "Elle a lu 76 tomes. Écrire la fraction des tomes lus sous forme irréductible.", "{{76/114}} = {{2 × 2 × 19/2 × 3 × 19}} = {{2/3}}"], ["5.", "Parmi les tomes numérotés de 100 à 114, lesquels ont un numéro qui est un nombre premier ? Expliquer la méthode.", "101, 103, 107, 109 et 113 : ils ne sont divisibles ni par 2, ni par 3, ni par 5, ni par 7."]]}]}</script>
+<script src="../../../katex/katex.min.js"></script>
 <script>"use strict";
 /*
   Projet : Réviser (moteur de calcul et de rédaction pas à pas)  ·  Version : 1.0.0  ·  Date : 29/11/2026
@@ -445,6 +447,76 @@ function etapesLots(a, b, noms) {
 /* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
 if (typeof module !== "undefined") module.exports = { pgcd, diviseurs, estPremier, decomp, premiersJusqua, sup, fm, decTxt, decDev, liste, pl, etapesCriteres, etapesPremier, etapesDecomposer, etapesFraction, etapesLots };
 
+/* ============================================================
+   Projet : Maths en LaTeX (KaTeX embarqué)  ·  Version : 1.1.0  ·  Date : 01/12/2026
+   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+   Rôle : dans les éléments de classe « mt », transforme le texte en formules LaTeX affichées par KaTeX (fichiers locaux, aucun CDN) :
+     - $…$                : LaTeX écrit à la main, ex. $\dfrac{3}{4}$, $\sqrt{49}$, $2^{5}\times 5^{2}$ ;
+     - a/b (entiers)      : fraction ;
+     - 2³ × 3² , m² , x²  : puissances ;
+     - √49                : racine carrée.
+   Si KaTeX ne se charge pas, le texte reste affiché tel quel. Aucun innerHTML : KaTeX construit des éléments.
+   ============================================================ */
+"use strict";
+(function () {
+  const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  /* Une puissance ou un produit de puissances : « 2³ × 3² », « m² », « x² » */
+  const PUIS = "[A-Za-z0-9]+[" + SUP + "]+(?: [×·] [A-Za-z0-9]+[" + SUP + "]*)*";
+  /* Motif général : 1 = LaTeX libre ; 2-3 = {{a/b}} ; 4-5 = a/b ; 6 = puissances ; 7 = racine */
+  const MOTIF = new RegExp("\\$([^$]+)\\$|\\{\\{([^}/]+)/([^}]+)\\}\\}|(?<![\\d/])(\\d+)/(\\d+)(?![\\d/])|(" + PUIS + ")|√(\\d+)", "g");
+  const UNITES = /^(mm|cm|dm|m|km|ha)$/;
+  /* Exposant en chiffres Unicode → entier ASCII */
+  const exposant = s => s.replace(new RegExp("[" + SUP + "]", "g"), c => String(SUP.indexOf(c)));
+  /* Un terme « base + exposant » → LaTeX ; les unités (m², cm³…) restent droites */
+  function terme(t) {
+    const m = t.match(new RegExp("^([A-Za-z0-9]+?)([" + SUP + "]*)$")); if (!m) return t;
+    const b = UNITES.test(m[1]) ? "\\mathrm{" + m[1] + "}" : m[1];
+    return m[2] ? b + "^{" + exposant(m[2]) + "}" : b;
+  }
+  /* × et ÷ du texte → commandes LaTeX (dans les fractions écrites {{a ÷ d/b ÷ d}}) */
+  const symboles = t => t.replace(/×/g, "\\times ").replace(/÷/g, "\\div ").replace(/−/g, "-");
+  /* Découpe un texte en morceaux : { txt } ou { tex } */
+  function convertir(texte) {
+    const out = []; let dernier = 0, m; MOTIF.lastIndex = 0;
+    while ((m = MOTIF.exec(texte))) {
+      let tex;
+      if (m[1] != null) tex = m[1];
+      else if (m[2] != null) tex = "\\dfrac{" + symboles(m[2]) + "}{" + symboles(m[3]) + "}";
+      else if (m[4] != null) tex = "\\dfrac{" + m[4] + "}{" + m[5] + "}";
+      else if (m[6] != null) tex = m[6].split(/ ([×·]) /).map(x => x === "×" ? "\\times" : x === "·" ? "\\cdot" : terme(x)).join(" ");
+      else tex = "\\sqrt{" + m[7] + "}";
+      if (m.index > dernier) out.push({ txt: texte.slice(dernier, m.index) });
+      out.push({ tex }); dernier = MOTIF.lastIndex;
+    }
+    if (dernier < texte.length) out.push({ txt: texte.slice(dernier) });
+    return out;
+  }
+  /* Affiche les formules dans les éléments « .mt » de la racine ; avec tout = true, dans tout le texte de la racine
+     (sauf champs, figures SVG et éléments « .nomath »). Sans effet si déjà fait ou si KaTeX est absent. */
+  function rendre(racine, tout) {
+    if (typeof window === "undefined" || !window.katex || !racine) return;
+    (tout ? [racine] : racine.querySelectorAll(".mt")).forEach(zone => {
+      const noeuds = [], tw = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) { const n = tw.currentNode; if (!n.parentNode.closest(".katex, svg, .nomath, input, textarea, script, style")) noeuds.push(n); }
+      noeuds.forEach(n => {
+        const parts = convertir(n.nodeValue); if (!parts.some(p => p.tex != null)) return;
+        const frag = document.createDocumentFragment();
+        parts.forEach(p => {
+          if (p.tex == null) { frag.appendChild(document.createTextNode(p.txt)); return; }
+          const s = document.createElement("span"); s.className = "mf";
+          try { window.katex.render(p.tex, s, { throwOnError: false, displayMode: false }); } catch (e) { s.textContent = p.tex; }
+          frag.appendChild(s);
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    });
+  }
+  const API = { convertir, rendre };
+  if (typeof window !== "undefined") window.MathTex = API;
+  if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
+})();
+
 /*
   Projet : Réviser (outils communs aux pages)  ·  Version : 1.0.0  ·  Date : 29/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
@@ -507,18 +579,14 @@ function sv(tag, attrs) {
   Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k]));
   return e;
 }
-/* Texte enrichi → fragment : **gras**, ==surligné==, {{numérateur/dénominateur}} */
+/* Texte enrichi → fragment : **gras**, ==surligné== ; les fractions {{a/b}} restent dans le texte (rendues en LaTeX après coup) */
 function riche(texte) {
   const f = document.createDocumentFragment();
   String(texte).split(/(\*\*[^*]+\*\*|==[^=]+==|\{\{[^}]+\}\})/).forEach(part => {
     if (!part) return;
     if (part.startsWith("**")) f.appendChild(el("b", null, part.slice(2, -2)));
     else if (part.startsWith("==")) f.appendChild(el("mark", "hl", part.slice(2, -2)));
-    else if (part.startsWith("{{")) {
-      const i = part.indexOf("/"), fr = el("span", "frac");
-      fr.appendChild(el("span", null, part.slice(2, i))); fr.appendChild(el("span", null, part.slice(i + 1, -2)));
-      f.appendChild(fr);
-    } else f.appendChild(document.createTextNode(part));
+    else f.appendChild(document.createTextNode(part));   /* texte et fractions {{a/b}} : mathtex.js les convertit en LaTeX (KaTeX) */
   });
   return f;
 }
@@ -602,6 +670,16 @@ window.addEventListener("error", () => {
 function enregistrerHorsLigne(chemin) {
   if ("serviceWorker" in navigator) navigator.serviceWorker.register(chemin).catch(() => { /* hors ligne indisponible : sans gravité */ });
 }
+
+/* ===== SECTION : Formules LaTeX (KaTeX) : conversion de tout le texte de la page, y compris ce qui s’affiche plus tard ===== */
+(function () {
+  const app = document.getElementById("app");
+  if (!app || !window.MathTex || typeof MutationObserver === "undefined") return;
+  let prevu = false;
+  /* Regroupe les changements de la page en un seul passage de conversion */
+  const passer = () => { prevu = false; window.MathTex.rendre(app, true); };
+  new MutationObserver(() => { if (!prevu) { prevu = true; requestAnimationFrame(passer); } }).observe(app, { childList: true, subtree: true, characterData: true });
+})();
 
 /* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
 if (typeof module !== "undefined") module.exports = { PAGES };
