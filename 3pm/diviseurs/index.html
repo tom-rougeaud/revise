@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jrzv3PnR7Tf9blO1QL3X127MqGOIARtiY1MxDrM+/eE='; style-src 'self' 'sha256-2w3cd7zq7UejCrYGem1MqjMnZ6tAxS3abnoPB6wPEBg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hIcrO8Pr+FGAexoQkNBFG9cOpcYR2/DQHUy2jp9uUJU='; style-src 'self' 'sha256-VGzql0NbFPSb9zU7/75dhMwIT6Nz5GynbPNINpBR+w4='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="stylesheet" href="../../katex/katex.min.css">
 <link rel="icon" href="../../icon-192.png">
@@ -305,6 +305,12 @@ a.chap:hover, a.chap:focus-visible { transform: translateY(-3px) rotate(-.6deg);
 .ch9 { --chap: #3F4BA8; --chap-fonce: #262E6B; --chap-clair: #E6E8F8; }
 .ch10 { --chap: #44607A; --chap-fonce: #283A4A; --chap-clair: #E5EBF1; }
 @media (prefers-reduced-motion: reduce) { .chap { transition: none; } a.chap:hover { transform: none; } }
+
+/* ===== SECTION : Formules et calculs : jamais coupés en fin de ligne ===== */
+/* Un calcul reste d’un seul bloc ; s’il est plus large que l’écran, il défile dans son cadre (la page ne déborde pas) */
+.mf { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; white-space: nowrap; padding: .12em 0; }
+/* Les blocs peuvent rétrécir : un long calcul défile dans son cadre au lieu d’élargir la page */
+main div, main section, main article, main li, main p, main details { min-width: 0; }
 </style>
 </head>
 <body>
@@ -484,8 +490,20 @@ if (typeof module !== "undefined") module.exports = { pgcd, diviseurs, estPremie
   const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
   /* Une puissance ou un produit de puissances : « 2³ × 3² », « m² », « x² » */
   const PUIS = "[A-Za-z0-9]+[" + SUP + "]+(?: [×·] [A-Za-z0-9]+[" + SUP + "]*)*";
-  /* Motif général : 1 = LaTeX libre ; 2-3 = {{a/b}} ; 4-5 = a/b ; 6 = puissances ; 7 = racine */
-  const MOTIF = new RegExp("\\$([^$]+)\\$|\\{\\{([^}/]+)/([^}]+)\\}\\}|(?<![\\d/])(\\d+)/(\\d+)(?![\\d/])|(" + PUIS + ")|√(\\d+)", "g");
+  /* Un nombre : 1 350 (milliers), 3,5 (décimal), 12 */
+  const NB = "\\d{1,3}(?:[\\s\\u00a0\\u202f]\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?";
+  /* Unité facultative collée au nombre (cm², kg, %, €…) */
+  const UN = "(?:[\\s\\u00a0]?(?:mm|cm|dm|km|m|kg|g|cL|mL|L|min|h|s|€|%|°)[" + SUP + "]*(?![A-Za-zÀ-ÿ’']))?";
+  /* Un terme de calcul : fraction a/b, puissance 3², nombre (avec unité), ou lettre seule (a, b, k, x…) ; parenthèses autorisées */
+  const TERME = "\\(*(?:\\d+/\\d+|(?:" + NB + ")[" + SUP + "]*" + UN + "|[A-Za-z][" + SUP + "]*|…)\\)*";
+  /* Un opérateur entouré d’espaces */
+  const OPER = "[\\s\\u00a0]+(?:×|÷|\\+|−|=|≤|≥|≈|·)[\\s\\u00a0]+";
+  /* Un calcul entier : au moins deux termes reliés par des opérateurs (« 360 = 2³ × 3² × 5 », « a = b × k ») */
+  const UN_CALCUL = TERME + "(?:" + OPER + TERME + ")+";
+  /* Une liste de calculs séparés par des virgules (« 1 × 36, 2 × 18, 3 × 12 ») reste une seule formule */
+  const CALCUL = UN_CALCUL + "(?:,[\\s\\u00a0]+" + UN_CALCUL + ")*";
+  /* Motif général : 1 = LaTeX libre ; 2-3 = {{a/b}} ; 4 = calcul entier ; 5-6 = a/b ; 7 = puissances ; 8 = racine */
+  const MOTIF = new RegExp("\\$([^$]+)\\$|\\{\\{([^}/]+)/([^}]+)\\}\\}|(?<![\\wÀ-ÿ])(" + CALCUL + ")(?![\\wÀ-ÿ])|(?<![\\d/])(\\d+)/(\\d+)(?![\\d/])|(" + PUIS + ")|√(\\d+)", "g");
   const UNITES = /^(mm|cm|dm|m|km|ha)$/;
   /* Exposant en chiffres Unicode → entier ASCII */
   const exposant = s => s.replace(new RegExp("[" + SUP + "]", "g"), c => String(SUP.indexOf(c)));
@@ -497,16 +515,26 @@ if (typeof module !== "undefined") module.exports = { pgcd, diviseurs, estPremie
   }
   /* × et ÷ du texte → commandes LaTeX (dans les fractions écrites {{a ÷ d/b ÷ d}}) */
   const symboles = t => t.replace(/×/g, "\\times ").replace(/÷/g, "\\div ").replace(/−/g, "-");
+  /* Un calcul entier du texte → une seule expression LaTeX (rien ne reste en texte ordinaire dans le calcul) */
+  function calcul(t) {
+    let x = t.replace(/(\d+)\/(\d+)/g, "\\dfrac{$1}{$2}");
+    x = x.replace(new RegExp("([\\d" + SUP + "])[\\s\\u00a0]?(mm|cm|dm|km|m|kg|g|cL|mL|L|min|h|s)([" + SUP + "]*)(?![A-Za-zÀ-ÿ’'])", "g"), (_, d, u, e) => d + "\\,\\mathrm{" + u + "}" + (e ? "^{" + exposant(e) + "}" : ""));
+    x = x.replace(/(\d)[\s\u00a0]?%/g, "$1\\,\\%").replace(/(\d)[\s\u00a0]?€/g, "$1\\,\\text{€}").replace(/(\d)[\s\u00a0]?°/g, "$1^{\\circ}");
+    x = x.replace(new RegExp("([A-Za-z0-9)])([" + SUP + "]+)", "g"), (_, b, e) => b + "^{" + exposant(e) + "}");
+    x = x.replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g, "$1\\,").replace(/(\d),(\d)/g, "$1{,}$2").replace(/,[\s\u00a0]+/g, ",\\;").replace(/…/g, "\\ldots ");
+    return symboles(x).replace(/·/g, "\\cdot ").replace(/≤/g, "\\leq ").replace(/≥/g, "\\geq ").replace(/≈/g, "\\approx ").replace(/[\s\u00a0]+/g, " ");
+  }
   /* Découpe un texte en morceaux : { txt } ou { tex } */
   function convertir(texte) {
     const out = []; let dernier = 0, m; MOTIF.lastIndex = 0;
     while ((m = MOTIF.exec(texte))) {
       let tex;
       if (m[1] != null) tex = m[1];
+      else if (m[4] != null) tex = calcul(m[4]);
       else if (m[2] != null) tex = "\\dfrac{" + symboles(m[2]) + "}{" + symboles(m[3]) + "}";
-      else if (m[4] != null) tex = "\\dfrac{" + m[4] + "}{" + m[5] + "}";
-      else if (m[6] != null) tex = m[6].split(/ ([×·]) /).map(x => x === "×" ? "\\times" : x === "·" ? "\\cdot" : terme(x)).join(" ");
-      else tex = "\\sqrt{" + m[7] + "}";
+      else if (m[5] != null) tex = "\\dfrac{" + m[5] + "}{" + m[6] + "}";
+      else if (m[7] != null) tex = m[7].split(/ ([×·]) /).map(x => x === "×" ? "\\times" : x === "·" ? "\\cdot" : terme(x)).join(" ");
+      else tex = "\\sqrt{" + m[8] + "}";
       if (m.index > dernier) out.push({ txt: texte.slice(dernier, m.index) });
       out.push({ tex }); dernier = MOTIF.lastIndex;
     }

@@ -1,4 +1,4 @@
-# Réviser en maths (version 1.2.0)
+# Réviser en maths (version 1.2.1)
 
 Pages de révision pour la voie professionnelle. Aujourd’hui : **3PM · chapitre 1 · Nombres entiers et arithmétique** (diviseurs, nombres premiers, décomposition, fractions irréductibles, lots identiques).
 
