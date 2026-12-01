@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qlPLpO+C0CY6Owy0zapw5wMOPfOQNBL2WrIz3ec1SFY='; style-src 'self' 'sha256-8w9DbiEwC+y/+n0maq2Wdg4Kls6KFSC8eC0XkHDSwVs='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qlPLpO+C0CY6Owy0zapw5wMOPfOQNBL2WrIz3ec1SFY='; style-src 'self' 'sha256-eDQCxwEhZqiWfRi7S8lzwZFuw3nahlZQZYOYNU8Fpag='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
@@ -284,6 +284,27 @@ body.ch1 { background-color: var(--chap-clair);
 .duree button { min-height: 48px; padding: 0 18px; border-radius: 14px; border: 2px solid var(--accent); background: #fff; color: var(--accent); font: inherit; font-weight: 800; cursor: pointer; }
 .duree button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .tuile, .jauge > div, .progression > div { transition: none; } .tuile:hover { transform: none; } }
+
+/* ===== SECTION : Choix du chapitre (accueil) ===== */
+.chapitres { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; margin: 10px 0 4px; }
+.chap { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 112px; padding: 12px; border-radius: 20px; background: var(--c); color: #fff; text-decoration: none; overflow: hidden; box-shadow: 0 5px 0 rgba(0,0,0,.24); transition: transform .15s; }
+.chap::after { content: ""; position: absolute; right: -22px; top: -22px; width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,.14); }
+a.chap:hover, a.chap:focus-visible { transform: translateY(-3px) rotate(-.6deg); }
+.chap-n { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--c); font-family: "Outfit", sans-serif; font-weight: 800; }
+.chap-nom { position: relative; z-index: 1; font-weight: 800; line-height: 1.25; font-size: .95em; overflow-wrap: anywhere; }
+.bientot-ch { opacity: .8; box-shadow: none; cursor: default; }
+.chap-bientot { position: relative; z-index: 1; font-size: .75em; font-weight: 700; opacity: .95; }
+/* une teinte par chapitre (fond, barre, bandeau) : ch1 est défini plus haut ; les chapitres suivants prennent leur classe ici */
+.ch2 { --chap: #1D5FC2; --chap-fonce: #10397A; --chap-clair: #E6EEFB; }
+.ch3 { --chap: #0E7C86; --chap-fonce: #08494F; --chap-clair: #E1F3F4; }
+.ch4 { --chap: #1E7F45; --chap-fonce: #115028; --chap-clair: #E3F4E9; }
+.ch5 { --chap: #8F6B00; --chap-fonce: #574000; --chap-clair: #F8F0D8; }
+.ch6 { --chap: #B05200; --chap-fonce: #6B3200; --chap-clair: #FBEBDC; }
+.ch7 { --chap: #B4332A; --chap-fonce: #72201A; --chap-clair: #FBE6E4; }
+.ch8 { --chap: #A8286E; --chap-fonce: #691845; --chap-clair: #F9E3EF; }
+.ch9 { --chap: #3F4BA8; --chap-fonce: #262E6B; --chap-clair: #E6E8F8; }
+.ch10 { --chap: #44607A; --chap-fonce: #283A4A; --chap-clair: #E5EBF1; }
+@media (prefers-reduced-motion: reduce) { .chap { transition: none; } a.chap:hover { transform: none; } }
 </style>
 </head>
 <body>

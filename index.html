@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DPeWueG9opGA8hi29vjvskfhT+9TCjnqvgCDgPrNH7o='; style-src 'self' 'sha256-xZyS+AfO3x611UpVRL27feHPmnnpN9kPZ1rZiiqSWwo='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nspIg8I8Lm3VWzbIgSraAqGS3FiVQyOluLAy9gKYnT0='; style-src 'self' 'sha256-k1nxKY37oQD699QOoCRTjYPESe+2QZ7RM0Wl2ac/P3I='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="katex/katex.min.css">
 <link rel="icon" href="icon-192.png">
@@ -284,6 +284,27 @@ body.ch1 { background-color: var(--chap-clair);
 .duree button { min-height: 48px; padding: 0 18px; border-radius: 14px; border: 2px solid var(--accent); background: #fff; color: var(--accent); font: inherit; font-weight: 800; cursor: pointer; }
 .duree button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .tuile, .jauge > div, .progression > div { transition: none; } .tuile:hover { transform: none; } }
+
+/* ===== SECTION : Choix du chapitre (accueil) ===== */
+.chapitres { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; margin: 10px 0 4px; }
+.chap { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 112px; padding: 12px; border-radius: 20px; background: var(--c); color: #fff; text-decoration: none; overflow: hidden; box-shadow: 0 5px 0 rgba(0,0,0,.24); transition: transform .15s; }
+.chap::after { content: ""; position: absolute; right: -22px; top: -22px; width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,.14); }
+a.chap:hover, a.chap:focus-visible { transform: translateY(-3px) rotate(-.6deg); }
+.chap-n { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--c); font-family: "Outfit", sans-serif; font-weight: 800; }
+.chap-nom { position: relative; z-index: 1; font-weight: 800; line-height: 1.25; font-size: .95em; overflow-wrap: anywhere; }
+.bientot-ch { opacity: .8; box-shadow: none; cursor: default; }
+.chap-bientot { position: relative; z-index: 1; font-size: .75em; font-weight: 700; opacity: .95; }
+/* une teinte par chapitre (fond, barre, bandeau) : ch1 est défini plus haut ; les chapitres suivants prennent leur classe ici */
+.ch2 { --chap: #1D5FC2; --chap-fonce: #10397A; --chap-clair: #E6EEFB; }
+.ch3 { --chap: #0E7C86; --chap-fonce: #08494F; --chap-clair: #E1F3F4; }
+.ch4 { --chap: #1E7F45; --chap-fonce: #115028; --chap-clair: #E3F4E9; }
+.ch5 { --chap: #8F6B00; --chap-fonce: #574000; --chap-clair: #F8F0D8; }
+.ch6 { --chap: #B05200; --chap-fonce: #6B3200; --chap-clair: #FBEBDC; }
+.ch7 { --chap: #B4332A; --chap-fonce: #72201A; --chap-clair: #FBE6E4; }
+.ch8 { --chap: #A8286E; --chap-fonce: #691845; --chap-clair: #F9E3EF; }
+.ch9 { --chap: #3F4BA8; --chap-fonce: #262E6B; --chap-clair: #E6E8F8; }
+.ch10 { --chap: #44607A; --chap-fonce: #283A4A; --chap-clair: #E5EBF1; }
+@media (prefers-reduced-motion: reduce) { .chap { transition: none; } a.chap:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -647,12 +668,28 @@ window.addEventListener("appinstalled", () => { invite = null; if (dlg && dlg.op
 
   /* --- accueil --- */
   const tete = el("section", "entete-page"); tete.appendChild(el("span", "pastille", "Maths · voie professionnelle")); tete.appendChild(el("h1", null, "Réviser en maths"));
-  tete.appendChild(el("p", null, "Fiche, QCM, cours, méthodes, exemples et questions types : tout pour préparer le contrôle."));
-  const niveaux = [["3PM · 3e Prépa-Métiers", "var(--c-n3)", true], ["CAP", "", false], ["2de pro", "", false], ["1re pro", "", false], ["Tle pro", "", false]];
+  tete.appendChild(el("p", null, "Choisis ton chapitre."));
+  /* Chapitres de 3PM : nom, couleur du chapitre, dossier (null = pas encore en ligne). Une adresse par chapitre : pratique pour un tag NFC. */
+  const CHAPITRES = [
+    ["Nombres entiers et arithmétique", "#5B3FA8", "3pm/diviseurs/"], ["Fractions, puissances, écriture scientifique", "#1D5FC2", null],
+    ["Calcul littéral et équations", "#0E7C86", null], ["Proportionnalité, pourcentages, grandeurs composées", "#1E7F45", null],
+    ["Fonctions linéaires et affines", "#8F6B00", null], ["Statistiques", "#B05200", null], ["Probabilités", "#B4332A", null],
+    ["Pythagore et trigonométrie", "#A8286E", null], ["Échelles, agrandissements et Thalès", "#3F4BA8", null], ["Espace, transformations, programmes", "#44607A", null]];
+  const niveaux = [["3PM · 3e Prépa-Métiers", true], ["CAP", false], ["2de pro", false], ["1re pro", false], ["Tle pro", false]];
   const cartes = niveaux.map(n => {
-    const c = el("div", "carte niveau" + (n[2] ? "" : " bientot-n")); const h = el("h2", null, n[0] + " "); h.appendChild(el("span", "etiquette-n", n[2] ? "disponible" : "bientôt")); c.appendChild(h);
-    if (n[2]) { c.appendChild(el("p", null, "Chapitre 1 · Nombres entiers et arithmétique (diviseurs, nombres premiers).")); const p = el("p", "ligne"); p.appendChild(lien("Réviser le chapitre 1", "3pm/diviseurs/", "btn")); c.appendChild(p); }
-    else c.appendChild(el("p", "doux", "Les révisions arrivent."));
+    const c = el("div", "carte niveau" + (n[1] ? "" : " bientot-n")); const h = el("h2", null, n[0] + " "); h.appendChild(el("span", "etiquette-n", n[1] ? "10 chapitres" : "bientôt")); c.appendChild(h);
+    if (n[1]) {
+      /* une tuile par chapitre : juste le nom, un clic ; grisée tant que le chapitre n’est pas en ligne */
+      const g = el("div", "chapitres");
+      CHAPITRES.forEach((ch, i) => {
+        const t = el(ch[2] ? "a" : "div", "chap" + (ch[2] ? "" : " bientot-ch")); t.style.setProperty("--c", ch[1]);
+        if (ch[2]) t.href = ch[2]; else t.setAttribute("aria-disabled", "true");
+        t.appendChild(el("span", "chap-n", String(i + 1))); t.appendChild(el("span", "chap-nom", ch[0]));
+        if (!ch[2]) t.appendChild(el("span", "chap-bientot", "bientôt"));
+        g.appendChild(t);
+      });
+      c.appendChild(g);
+    } else c.appendChild(el("p", "doux", "Les révisions arrivent."));
     return c;
   });
   const pied = el("p", "doux"); pied.appendChild(lien("À propos", "#apropos")); pied.appendChild(document.createTextNode(" · ")); pied.appendChild(lien("Confidentialité", "#confidentialite")); pied.appendChild(document.createTextNode(" · Conçu par Tom Rougeaud"));
@@ -660,8 +697,8 @@ window.addEventListener("appinstalled", () => { invite = null; if (dlg && dlg.op
 
   /* --- à propos --- */
   vue("apropos", el("h1", null, "À propos"), carte(
-    el("p", null, "Pages de révision de mathématiques pour la voie professionnelle. Aujourd’hui : chapitre 1 de 3PM. Le contenu reprend le manuel de 3e Prépa-Métiers ; les questions du QCM s’inspirent de Flash Maths."),
-    rt("p", null, "**Version :** 1.0.0 (29/11/2026)."), rt("p", null, "**Conçu par :** Tom Rougeaud. **Réalisé avec l’aide de l’IA :** Claude Sonnet 5.5 (Anthropic)."), rt("p", null, "**Licence :** CC BY-NC 4.0."),
+    el("p", null, "Pages de révision de mathématiques pour la voie professionnelle. Aujourd’hui : chapitre 1 de 3PM (les autres arrivent). Le contenu reprend le manuel de 3e Prépa-Métiers ; les questions du QCM s’inspirent de Flash Maths."),
+    rt("p", null, "**Version :** 1.2.0 (01/12/2026)."), rt("p", null, "**Conçu par :** Tom Rougeaud. **Réalisé avec l’aide de l’IA :** Claude Sonnet 5.5 (Anthropic)."), rt("p", null, "**Licence :** CC BY-NC 4.0."),
     rt("p", null, "**Limites connues :** les nombres du QCM sont tirés au hasard par ton appareil ; le suivi (scores, pages vues) reste sur cet appareil et disparaît si tu vides les données du navigateur."),
     bouton("Installer l’appli", ouvrirInstallation, "clair")), lien("← Retour", "#"));
 
