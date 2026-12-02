@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vvMpZY5WTREMWx8w2pFWKhIG7nQWLEuxUch05xMlO8Y='; style-src 'self' 'sha256-VkRt+oU9eyIYFA1ojmT0YKAtp2jUKJ8HuEIXpMz1pVg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jKG9eS/4EjC2LAE8vZUgPmxl/rSFgTy7/vKgjXejWIY='; style-src 'self' 'sha256-Om572aGF1WXpA0vq5PRA8ORkeq2K/U5YK4ZEbO1QBiI='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="katex/katex.min.css">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Réviser en maths</title>
 <!--
-  Projet : Réviser  ·  Version : 1.2.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -311,12 +311,16 @@ a.chap:hover, a.chap:focus-visible { transform: translateY(-3px) rotate(-.6deg);
 .mf { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; white-space: nowrap; padding: .12em 0; }
 /* Les blocs peuvent rétrécir : un long calcul défile dans son cadre au lieu d’élargir la page */
 main div, main section, main article, main li, main p, main details { min-width: 0; }
+/* Calcul trop large : plusieurs lignes, coupées seulement avant « = » ou « ≈ » (jamais à l’intérieur d’une étape) */
+.mf-multi { text-align: left; }
+.mf-ligne { display: block; white-space: nowrap; }
+.mf-suite { padding-left: 1.4em; }
 </style>
 </head>
 <body>
 <main id="app"><noscript><p>Cette page a besoin de JavaScript.</p></noscript></main>
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
-<script type="application/json" id="donnees">{}</script>
+<script type="application/json" id="donnees">{"publies": ["diviseurs", "fractions-puissances", "calcul-litteral", "proportionnalite", "fonctions", "statistiques", "probabilites", "pythagore-trigo", "echelles-thales", "espace-transformations"]}</script>
 <script src="katex/katex.min.js"></script>
 <script>"use strict";
 /* ============================================================
@@ -398,15 +402,56 @@ main div, main section, main article, main li, main p, main details { min-width:
         const frag = document.createDocumentFragment();
         parts.forEach(p => {
           if (p.tex == null) { frag.appendChild(document.createTextNode(p.txt)); return; }
-          const s = document.createElement("span"); s.className = "mf";
-          try { window.katex.render(p.tex, s, { throwOnError: false, displayMode: false }); } catch (e) { s.textContent = p.tex; }
+          const s = document.createElement("span"); s.className = "mf"; s.dataset.tex = p.tex;
+          try { window.katex.render(p.tex.replace(/\\text\{€\}/g, "\\text{@}"), s, { throwOnError: false, strict: "ignore", displayMode: false }); /* KaTeX n’a pas de glyphe « € » : on rend « @ » puis on remplace le caractère dans l’affichage (évite un avertissement console) */
+            if (p.tex.indexOf("€") >= 0) { const t2 = document.createTreeWalker(s.querySelector(".katex-html") || s, NodeFilter.SHOW_TEXT); while (t2.nextNode()) t2.currentNode.nodeValue = t2.currentNode.nodeValue.replace(/@/g, "€"); }
+          } catch (e) { s.textContent = p.tex; }
           frag.appendChild(s);
         });
         n.parentNode.replaceChild(frag, n);
       });
     });
+    ajuster(racine);
   }
-  const API = { convertir, rendre };
+  /* Coupe un calcul LaTeX aux signes « = » et « ≈ » du premier niveau (jamais à l’intérieur d’une étape) : renvoie la liste des lignes */
+  function lignesCalcul(tex) {
+    const out = []; let prof = 0, deb = 0, i = 0;
+    while (i < tex.length) {
+      const c = tex[i];
+      if (c === "{") prof++; else if (c === "}") prof--;
+      else if (prof === 0 && (c === "=" || tex.startsWith("\\approx", i)) && i > deb) { out.push(tex.slice(deb, i)); deb = i; if (c !== "=") i += 6; }
+      i++;
+    }
+    out.push(tex.slice(deb)); return out;
+  }
+  /* Met un calcul trop large sur plusieurs lignes, coupées uniquement avant « = » ou « ≈ » (une étape n’est jamais coupée) */
+  function empiler(e) {
+    const l = lignesCalcul(e.dataset.tex || ""); if (l.length < 2) return;
+    e._orig = Array.from(e.childNodes); e.textContent = ""; /* on garde les nœuds (pas de innerHTML : la politique de sécurité refuse les styles recopiés en texte) */ e.classList.add("mf-multi");
+    l.forEach((t, k) => {
+      const d = document.createElement("span"); d.className = "mf-ligne" + (k ? " mf-suite" : "");
+      try { window.katex.render(t.replace(/\\text\{€\}/g, "\\text{@}"), d, { throwOnError: false, strict: "ignore", displayMode: false }); } catch (x) { d.textContent = t; }
+      if (t.indexOf("€") >= 0) { const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); while (w.nextNode()) w.currentNode.nodeValue = w.currentNode.nodeValue.replace(/@/g, "€"); }
+      e.appendChild(d);
+    });
+  }
+  /* Adapte les formules trop larges : 1) on réduit la taille (jusqu’à 62 %) ; 2) sinon le calcul passe sur plusieurs lignes, coupé seulement aux signes « = » ;
+     3) en dernier recours, la ligne défile dans son bloc. Refait quand la fenêtre change de taille. */
+  function ajuster(racine) {
+    if (typeof document === "undefined" || !racine) return;
+    const l = racine.querySelectorAll(".mf");
+    l.forEach(e => { e.style.fontSize = ""; if (e._orig != null) { e.textContent = ""; e._orig.forEach(nd => e.appendChild(nd)); e._orig = null; e.classList.remove("mf-multi"); } });
+    l.forEach(e => {
+      if (!(e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0)) return;
+      e.style.fontSize = Math.max(0.55, (e.clientWidth / e.scrollWidth) * 0.97) * 100 + "%";
+      if (e.scrollWidth > e.clientWidth + 1) { e.style.fontSize = ""; empiler(e); e.querySelectorAll(".mf-ligne").forEach(d => { if (d.scrollWidth > d.clientWidth + 1 && d.clientWidth > 0) d.style.fontSize = Math.max(0.55, (d.clientWidth / d.scrollWidth) * 0.97) * 100 + "%"; }); }
+    });
+  }
+  let minuterie = null;
+  /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
+  if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
+  if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
+  const API = { convertir, rendre, ajuster };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -419,17 +464,26 @@ main div, main section, main article, main li, main p, main details { min-width:
 */
 "use strict";
 
+/* ===== SECTION : Registres remplis par les fichiers de chaque chapitre ===== */
+/* CHAP (numéro, dossier, nom court) est défini en tête de chaque page par build.py */
+const FIGURES = {};            /* figures du cours : clé → { place: "methode" | "retiens", creer: () => élément } */
+const FONCTIONS_METHODES = {}; /* méthodes interactives : clé → v => { titre, etapes: [{t, c}], figure?: () => élément } */
+const GENERATEURS_EX = {};     /* exemples : clé → r => { enonce, res: { etapes: [{p}] } } */
+const EXEMPLES = [];           /* exemples : [{ cle, titre, methode? }] */
+
 /* ===== SECTION : Constantes ===== */
 const PREFIXE = "revise-v1:";            /* préfixe de toutes les clés : application + version du schéma */
 const CLE_PREFS = PREFIXE + "prefs";     /* réglages (taille du texte) */
-const CLE_QCM = PREFIXE + "qcm";         /* résultats du QCM */
-const CLE_SUIVI = PREFIXE + "suivi";     /* pages ouvertes, réponses cochées */
-const CLE_CARTES = PREFIXE + "cartes";   /* cartes flash : je savais / à revoir */
-const CLE_AUTO = PREFIXE + "auto";       /* automatismes : meilleurs scores */
+/* Chaque chapitre a ses propres scores : le chapitre 1 garde les clés d’origine, les autres ajoutent « c2: », « c3: »… (CHAP vient de build.py) */
+const SUF_CHAP = (typeof CHAP !== "undefined" && CHAP.n > 1) ? "c" + CHAP.n + ":" : "";
+const CLE_QCM = PREFIXE + SUF_CHAP + "qcm";         /* résultats du QCM */
+const CLE_SUIVI = PREFIXE + SUF_CHAP + "suivi";     /* pages ouvertes, réponses cochées */
+const CLE_CARTES = PREFIXE + SUF_CHAP + "cartes";   /* cartes flash : je savais / à revoir */
+const CLE_AUTO = PREFIXE + SUF_CHAP + "auto";       /* automatismes : meilleurs scores */
 /* Les 9 pages du chapitre : clé, titre, texte court (une idée), dossier relatif au chapitre */
 const PAGES = [
   { cle: "fiche", titre: "Fiche", court: "Fiche", dossier: "fiche/", icone: "fiche", texte: "Les formules à imprimer." },
-  { cle: "glossaire", titre: "Glossaire", court: "Glossaire", dossier: "glossaire/", icone: "glossaire", texte: "7 mots, 1 exemple chacun." },
+  { cle: "glossaire", titre: "Glossaire", court: "Glossaire", dossier: "glossaire/", icone: "glossaire", texte: "Les mots du chapitre, chacun avec un exemple." },
   { cle: "cartes", titre: "Cartes flash", court: "Cartes", dossier: "cartes/", icone: "cartes", texte: "Retourne, vérifie, recommence." },
   { cle: "cours", titre: "Cours", court: "Cours", dossier: "cours/", icone: "cours", texte: "Le cours complet." },
   { cle: "methodes", titre: "Méthodes", court: "Méthodes", dossier: "methodes/", icone: "methodes", texte: "Une recette par calcul." },
@@ -520,10 +574,10 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
 function monterBarre(cle, titre, racine) {
-  document.body.classList.add("ch1");   /* couleur du chapitre 1 (fond, barre, bandeau) */
+  document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
   const haut = el("div", "haut");
-  const retour = el("a", "retour", cle === "hub" ? "‹ Accueil" : "‹ Diviseurs");
+  const retour = el("a", "retour", cle === "hub" ? "‹ Accueil" : "‹ " + CHAP.court);
   retour.href = cle === "hub" ? racine : "../";
   const t = el("div", "titre-barre", titre);
   const tai = el("div", "taille");
@@ -578,38 +632,6 @@ function enregistrerHorsLigne(chemin) {
 /* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
 if (typeof module !== "undefined") module.exports = { PAGES };
 
-/* ===== SECTION : Figures partagées (cours et méthodes) ===== */
-/* Arbre de décomposition de n : à chaque étage, le plus petit facteur premier sort à gauche, le quotient continue à droite */
-function arbreSVG(n) {
-  const fact = []; decomp(n).forEach(([p, e]) => { for (let i = 0; i < e; i++) fact.push(p); });
-  const k = fact.length, y = i => 24 + i * 46, H = y(k - 1) + 30;
-  const s = sv("svg", { viewBox: "0 0 260 " + H, width: "260", class: "arbre", role: "img", "aria-label": "Arbre de décomposition de " + n + " : " + fact.join(" × ") });
-  /* nœud arrondi (premier = fond plein) */
-  const noeud = (x, yy, txt, premier) => {
-    const g = sv("g");
-    g.appendChild(sv("rect", { x: x - 30, y: yy - 15, width: 60, height: 30, rx: 10, class: "noeud" + (premier ? " premier" : "") }));
-    const t = sv("text", { x: x, y: yy + 5, class: premier ? "premier-t" : "" }); t.textContent = txt; g.appendChild(t); return g;
-  };
-  let reste = n;
-  for (let i = 0; i < k - 1; i++) {
-    s.appendChild(sv("line", { x1: 170, y1: y(i) + 15, x2: 90, y2: y(i + 1) - 15 }));
-    s.appendChild(sv("line", { x1: 170, y1: y(i) + 15, x2: 170, y2: y(i + 1) - 15 }));
-    s.appendChild(noeud(170, y(i), fm(reste), false));
-    s.appendChild(noeud(90, y(i + 1), String(fact[i]), true));
-    reste = reste / fact[i];
-  }
-  s.appendChild(noeud(170, y(k - 1), String(fact[k - 1]), true));
-  return s;
-}
-/* Tableau des critères de divisibilité (cours et fiche) */
-function tableauCriteres() {
-  const dv = el("div", "tableau-defile"), tb = el("table", "tab"), th = el("thead"), tr = el("tr");
-  ["Divisible par", "2", "3", "5", "9", "10"].forEach((e, i) => tr.appendChild(el("th", i ? null : "g", e))); th.appendChild(tr); tb.appendChild(th);
-  const body = el("tbody");
-  [["Il faut", "dernier chiffre pair", "somme des chiffres dans la table de 3", "dernier chiffre 0 ou 5", "somme des chiffres dans la table de 9", "dernier chiffre 0"],
-   ["Exemple", "128", "123 (1 + 2 + 3 = 6)", "245", "783 (7 + 8 + 3 = 18)", "470"]].forEach(l => { const r = el("tr"); l.forEach((x, i) => r.appendChild(el(i ? "td" : "th", i ? null : "g", x))); body.appendChild(r); });
-  tb.appendChild(body); dv.appendChild(tb); return dv;
-}
 
 /*
   Projet : Réviser (accueil du site)  ·  Version : 1.0.0  ·  Date : 29/11/2026
@@ -619,32 +641,60 @@ function tableauCriteres() {
 */
 
 /* ===== SECTION : Données de l’appareil (export, import validé, effacement) ===== */
-const CLES_DONNEES = [["prefs", CLE_PREFS], ["qcm", CLE_QCM], ["suivi", CLE_SUIVI]];
+/* Toutes les données de l’appareil : réglages + 4 sortes de données pour chacun des 10 chapitres (« qcm », « c2:qcm »…) */
+const CLES_DONNEES = [["prefs", CLE_PREFS]];
+for (let n = 1; n <= 10; n++) ["qcm", "suivi", "cartes", "auto"].forEach(t => { const k = (n > 1 ? "c" + n + ":" : "") + t; CLES_DONNEES.push([k, PREFIXE + k]); });
 const DELAI_AFFICHAGE_MS = 8000;                  /* 8 s d’usage avant de proposer l’installation */
 const DELAI_PLUS_TARD_MS = 3 * 24 * 3600 * 1000;  /* « Plus tard » : la fenêtre revient après 3 jours */
 const CLE_INSTALL = PREFIXE + "installation";
 const nb = (x, a, b) => typeof x === "number" && isFinite(x) && x >= a && x <= b;
 /* Vérifie un fichier importé : forme connue, valeurs bornées ; renvoie les données propres ou null */
 function validerImport(o) {
-  if (!o || o.app !== "revise" || o.v !== 1 || typeof o !== "object") return null;
+  if (!o || typeof o !== "object" || o.app !== "revise" || o.v !== 1) return null;
   const sortie = {};
-  if (o.prefs != null) { if (!nb(o.prefs.taille, 14, 26)) return null; sortie.prefs = { v: 1, taille: o.prefs.taille }; }
-  if (o.qcm != null) {
-    const q = o.qcm; if (!q || q.v !== 1 || typeof q.meilleur !== "object" || !Array.isArray(q.historique) || q.historique.length > 20 || !nb(q.series, 0, 100000)) return null;
-    const m = {};
-    for (const k of Object.keys(q.meilleur)) { const x = q.meilleur[k]; if (!/^[a-z]{2,6}$/.test(k) || !x || !nb(x.t, 1, 50) || !nb(x.s, 0, x.t)) return null; m[k] = { s: x.s, t: x.t }; }
-    const h = [];
-    for (const x of q.historique) { if (!x || !/^[a-z]{2,6}$/.test(x.theme) || !nb(x.t, 1, 50) || !nb(x.s, 0, x.t) || !nb(x.d, 0, 4e12)) return null; h.push({ d: x.d, theme: x.theme, s: x.s, t: x.t }); }
-    sortie.qcm = { v: 1, meilleur: m, series: q.series, historique: h };
-  }
-  if (o.suivi != null) {
-    const s = o.suivi; if (!s || s.v !== 1 || typeof s.pages !== "object" || typeof s.cochees !== "object") return null;
-    const p = {}, c = {};
-    for (const k of Object.keys(s.pages)) { if (!/^[a-z]{2,10}$/.test(k) || !nb(s.pages[k], 0, 4e12)) return null; p[k] = s.pages[k]; }
-    for (const k of Object.keys(s.cochees)) { if (!/^p\d+q\d+$/.test(k)) return null; c[k] = 1; }
-    sortie.suivi = { v: 1, pages: p, cochees: c };
+  for (const k of Object.keys(o)) {
+    if (k === "app" || k === "v") continue;
+    const m = k.match(/^(?:(prefs)|(?:c(?:[2-9]|10):)?(qcm|suivi|cartes|auto))$/); if (!m) return null;
+    const type = m[1] || m[2], x = o[k];
+    if (x == null) continue;
+    const propre = type === "prefs" ? valPrefs(x) : type === "qcm" ? valQcm(x) : type === "suivi" ? valSuivi(x) : type === "cartes" ? valCartes(x) : valAuto(x);
+    if (!propre) return null;
+    sortie[k] = propre;
   }
   return sortie;
+}
+/* Réglages : taille du texte */
+function valPrefs(p) { return nb(p.taille, 14, 26) ? { v: 1, taille: p.taille } : null; }
+/* QCM : meilleurs scores par thème et historique */
+function valQcm(q) {
+  if (!q || q.v !== 1 || typeof q.meilleur !== "object" || !Array.isArray(q.historique) || q.historique.length > 20 || !nb(q.series, 0, 100000)) return null;
+  const m = {};
+  for (const k of Object.keys(q.meilleur)) { const x = q.meilleur[k]; if (!/^[a-z]{2,6}$/.test(k) || !x || !nb(x.t, 1, 50) || !nb(x.s, 0, x.t)) return null; m[k] = { s: x.s, t: x.t }; }
+  const h = [];
+  for (const x of q.historique) { if (!x || !/^[a-z]{2,6}$/.test(x.theme) || !nb(x.t, 1, 50) || !nb(x.s, 0, x.t) || !nb(x.d, 0, 4e12)) return null; h.push({ d: x.d, theme: x.theme, s: x.s, t: x.t }); }
+  return { v: 1, meilleur: m, series: q.series, historique: h };
+}
+/* Suivi : pages ouvertes et cases cochées */
+function valSuivi(s) {
+  if (!s || s.v !== 1 || typeof s.pages !== "object" || typeof s.cochees !== "object") return null;
+  const p = {}, c = {};
+  for (const k of Object.keys(s.pages)) { if (!/^[a-z]{2,10}$/.test(k) || !nb(s.pages[k], 0, 4e12)) return null; p[k] = s.pages[k]; }
+  for (const k of Object.keys(s.cochees)) { if (!/^p\d+q\d+$/.test(k)) return null; c[k] = 1; }
+  return { v: 1, pages: p, cochees: c };
+}
+/* Cartes flash : « ok » ou « rev » par carte */
+function valCartes(d) {
+  if (!d || d.v !== 1 || !d.etat || typeof d.etat !== "object" || Object.keys(d.etat).length > 300) return null;
+  const e = {};
+  for (const k of Object.keys(d.etat)) { if (!/^c\d{2,3}$/.test(k) || (d.etat[k] !== "ok" && d.etat[k] !== "rev")) return null; e[k] = d.etat[k]; }
+  return { v: 1, etat: e };
+}
+/* Automatismes : meilleur score pour 2, 3 ou 5 minutes */
+function valAuto(d) {
+  if (!d || d.v !== 1 || !d.meilleur || typeof d.meilleur !== "object") return null;
+  const m = {};
+  for (const k of Object.keys(d.meilleur)) { const x = d.meilleur[k]; if (!/^(120|180|300)$/.test(k) || !x || !nb(x.s, 0, 10) || !nb(x.t, 0, 300)) return null; m[k] = { s: x.s, t: x.t }; }
+  return { v: 1, meilleur: m };
 }
 
 /* ===== SECTION : Installation (PWA) ===== */
@@ -695,14 +745,16 @@ window.addEventListener("appinstalled", () => { invite = null; if (dlg && dlg.op
   const lien = (txt, href, classe) => { const a = el("a", classe || "lien", txt); a.href = href; return a; };
 
   /* --- accueil --- */
+  const D = donneesPage(); /* liste des chapitres en ligne, fournie par build.py */
   const tete = el("section", "entete-page"); tete.appendChild(el("span", "pastille", "Maths · voie professionnelle")); tete.appendChild(el("h1", null, "Réviser en maths"));
   tete.appendChild(el("p", null, "Choisis ton chapitre."));
   /* Chapitres de 3PM : nom, couleur du chapitre, dossier (null = pas encore en ligne). Une adresse par chapitre : pratique pour un tag NFC. */
   const CHAPITRES = [
-    ["Nombres entiers et arithmétique", "#5B3FA8", "3pm/diviseurs/"], ["Fractions, puissances, écriture scientifique", "#1D5FC2", null],
-    ["Calcul littéral et équations", "#0E7C86", null], ["Proportionnalité, pourcentages, grandeurs composées", "#1E7F45", null],
-    ["Fonctions linéaires et affines", "#8F6B00", null], ["Statistiques", "#B05200", null], ["Probabilités", "#B4332A", null],
-    ["Pythagore et trigonométrie", "#A8286E", null], ["Échelles, agrandissements et Thalès", "#3F4BA8", null], ["Espace, transformations, programmes", "#44607A", null]];
+    ["Nombres entiers et arithmétique", "#5B3FA8", "diviseurs"], ["Fractions, puissances, écriture scientifique", "#1D5FC2", "fractions-puissances"],
+    ["Calcul littéral et équations", "#0E7C86", "calcul-litteral"], ["Proportionnalité, pourcentages, grandeurs composées", "#1E7F45", "proportionnalite"],
+    ["Fonctions linéaires et affines", "#8F6B00", "fonctions"], ["Statistiques", "#B05200", "statistiques"], ["Probabilités", "#B4332A", "probabilites"],
+    ["Pythagore et trigonométrie", "#A8286E", "pythagore-trigo"], ["Échelles, agrandissements et Thalès", "#3F4BA8", "echelles-thales"], ["Espace, transformations, programmes", "#44607A", "espace-transformations"]]
+    .map(c => [c[0], c[1], D.publies.indexOf(c[2]) >= 0 ? "3pm/" + c[2] + "/" : null]); /* dossier = null tant que le chapitre n’est pas en ligne (liste fournie par build.py) */
   const niveaux = [["3PM · 3e Prépa-Métiers", true], ["CAP", false], ["2de pro", false], ["1re pro", false], ["Tle pro", false]];
   const cartes = niveaux.map(n => {
     const c = el("div", "carte niveau" + (n[1] ? "" : " bientot-n")); const h = el("h2", null, n[0] + " "); h.appendChild(el("span", "etiquette-n", n[1] ? "10 chapitres" : "bientôt")); c.appendChild(h);

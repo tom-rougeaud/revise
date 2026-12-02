@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nqKI6/gPlz8yyOq/66+KTo6iKuSTMv3xF/4pwr5ex8M='; style-src 'self' 'sha256-e1rEsWxphbD0iZGg7+OSRADWCHKSDxlK/Jie/PCumeI='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vv4cTYMkM6VygYCe9K6seaGJnr0vqhBsfoIx+SNnhVs='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
-<title>Cours complet · Diviseurs</title>
+<title>Cours · Diviseurs</title>
 <!--
-  Projet : Réviser  ·  Version : 1.2.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -311,6 +311,10 @@ a.chap:hover, a.chap:focus-visible { transform: translateY(-3px) rotate(-.6deg);
 .mf { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; white-space: nowrap; padding: .12em 0; }
 /* Les blocs peuvent rétrécir : un long calcul défile dans son cadre au lieu d’élargir la page */
 main div, main section, main article, main li, main p, main details { min-width: 0; }
+/* Calcul trop large : plusieurs lignes, coupées seulement avant « = » ou « ≈ » (jamais à l’intérieur d’une étape) */
+.mf-multi { text-align: left; }
+.mf-ligne { display: block; white-space: nowrap; }
+.mf-suite { padding-left: 1.4em; }
 </style>
 </head>
 <body>
@@ -319,6 +323,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <script type="application/json" id="donnees">{"version": 1, "chapitre": "Nombres entiers et arithmétique", "objectifs": ["Je sais reconnaître un multiple et un diviseur, avec les critères de divisibilité.", "Je sais dire si un nombre est premier.", "Je sais décomposer un nombre en produit de facteurs premiers.", "Je sais rendre une fraction irréductible.", "Je sais partager deux quantités en lots identiques."], "travail": "Ton classeur range ==9 cartes par page==. Tu as ==360 cartes==, dont ==252 brillantes==. Les pages seront-elles toutes pleines ? Quelle part de ta collection brille ? Tu sauras répondre avec les notions 1 et 4.", "notions": [{"n": 1, "titre": "Multiples, diviseurs et critères de divisibilité", "figure": "criteres", "decouvre": "Un classeur range ==9 cartes par page==. Avec ==360 cartes==, les pages sont-elles toutes pleines ? Et avec ==365 cartes== ?", "methode": ["Je divise 360 par 9 : 360 = 9 × 40, le reste vaut 0. La division tombe juste.", "Je divise 365 par 9 : 365 = 9 × 40 + 5. Le reste vaut 5 : la division ne tombe pas juste.", "Pour aller plus vite, j’additionne les chiffres : si la somme est dans la table de 9, le nombre est divisible par 9."], "solution": ["Avec 360 cartes, les 40 pages sont pleines : 360 est un **multiple** de 9, et 9 est un **diviseur** de 360.", "Avec 365 cartes, il y a 40 pages pleines et une 41e page avec seulement 5 cartes."], "retiens": ["a est un **multiple** de b, et b est un **diviseur** de a, si $a = b \\times k$ avec $k$ entier : le reste de a ÷ b vaut 0.", "**Critères** · par 2 : dernier chiffre pair ; par 5 : 0 ou 5 ; par 10 : 0 ; par 3 ou 9 : la somme des chiffres est dans la table de 3 ou de 9."], "attention": "Divisible par 3 ne veut pas dire divisible par 9 : 15 est divisible par 3, mais pas par 9.", "amoi": [["465 est-il divisible par 3 ? par 9 ?", "Par 3 oui, par 9 non (4 + 6 + 5 = 15)."], ["Combien de pages pleines font 252 cartes ?", "252 ÷ 9 = 28 pages."]]}, {"n": 2, "titre": "Nombres premiers", "figure": "premiers", "decouvre": "Au Japon, le ==tome 114== de One Piece est sorti le 4 mars 2026. Peut-on ranger 114 tomes en piles égales, de plusieurs façons ? Et 113 tomes ?", "methode": ["J’essaie de diviser 114 par 2 : 114 = 2 × 57. La division tombe juste.", "J’essaie de diviser 113 par les nombres premiers 2, 3, 5 et 7 : il reste toujours quelque chose.", "Je m’arrête quand le diviseur multiplié par lui-même dépasse 113 : 11 × 11 = 121.", "Je conclus : 113 n’a que deux diviseurs, 1 et 113."], "solution": ["114 tomes se rangent en piles égales : 2 piles de 57, 3 piles de 38, 6 piles de 19… 114 n’est pas premier.", "113 tomes ne se rangent qu’en une pile de 113, ou en 113 piles d’un tome : 113 est un **nombre premier**."], "retiens": ["Un nombre est **premier** s’il a exactement deux diviseurs : 1 et lui-même.", "Les nombres premiers jusqu’à 30 : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29."], "attention": "1 n’est pas premier, et 2 est le seul nombre premier pair. Un seul contre-exemple suffit : 9 est impair, mais 9 = 3 × 3.", "amoi": [["91 est-il premier ?", "Non : 91 = 7 × 13."], ["97 est-il premier ?", "Oui : ni 2, ni 3, ni 5, ni 7 ; 11 × 11 = 121 dépasse 97."]]}, {"n": 3, "titre": "Décomposer en produit de facteurs premiers", "figure": "arbre", "decouvre": "Le ==7 décembre 2025==, les Simpson ont diffusé leur ==800e épisode==. Peut-on écrire 800 comme un produit de nombres premiers ?", "methode": ["Je divise 800 par 2, le plus petit nombre premier, tant que c’est possible : 5 fois. J’obtiens 25.", "25 est impair : j’essaie 3, puis 5. 25 ÷ 5 = 5, puis 5 ÷ 5 = 1.", "Je m’arrête quand j’arrive à 1.", "Je compte les facteurs : 5 fois le 2 et 2 fois le 5. J’écris les exposants."], "solution": ["800 = 2 × 2 × 2 × 2 × 2 × 5 × 5, soit **800 = 2⁵ × 5²**.", "Je vérifie : 2⁵ × 5² = 32 × 25 = 800."], "retiens": ["Tout nombre entier plus grand que 1 s’écrit comme un **produit de nombres premiers**. C’est sa **décomposition**, et elle est unique.", "On divise par 2, 3, 5, 7… tant que c’est possible : **360 = 2³ × 3² × 5**."], "attention": "L’exposant compte les facteurs : 2⁵ = 2 × 2 × 2 × 2 × 2 = 32. Ce n’est pas 2 × 5.", "amoi": [["Décompose 114.", "114 = 2 × 3 × 19."], ["Calcule 2³ × 5.", "2³ × 5 = 8 × 5 = 40."]]}, {"n": 4, "titre": "Rendre une fraction irréductible", "decouvre": "Dans une collection de ==360 cartes==, ==252== sont brillantes. Quelle part de la collection brille ? Peut-on l’écrire avec des nombres plus petits ?", "methode": ["J’écris la fraction : 252 cartes brillantes sur 360, soit {{252/360}}.", "Je décompose le numérateur et le dénominateur en facteurs premiers.", "Je barre les facteurs communs, en haut et en bas : 2² × 3² = 36.", "Je multiplie ce qui reste : 7 en haut, 2 × 5 = 10 en bas."], "solution": ["{{252/360}} = {{7/10}} : 7 cartes sur 10 brillent, soit 70 % de la collection.", "{{7/10}} est **irréductible** : 7 et 10 n’ont plus de diviseur commun, sauf 1."], "retiens": ["Une fraction est **irréductible** quand le numérateur et le dénominateur n’ont plus de diviseur commun, sauf 1.", "Pour la rendre irréductible, on divise en haut et en bas par tous les facteurs premiers communs."], "attention": "On simplifie en divisant, jamais en soustrayant : {{252/360}} n’est pas égal à {{250/358}}.", "amoi": [["Rends {{15/25}} irréductible.", "{{15/25}} = {{3/5}}."], ["{{13/800}} est-elle irréductible ?", "Oui : 13 est premier et ne divise pas 800."]]}, {"n": 5, "titre": "Partager en lots identiques", "decouvre": "Une boutique prépare des pochettes pour un tournoi avec ==126 cartes promo== et ==84 badges==. Les pochettes sont toutes identiques et tout est utilisé. Combien peut-elle en faire au maximum ?", "methode": ["J’écris tous les diviseurs de 126.", "J’écris tous les diviseurs de 84.", "Je repère les diviseurs communs aux deux listes.", "Le plus grand donne le nombre maximal de pochettes ; je divise pour connaître une pochette."], "solution": ["Les diviseurs communs de 126 et 84 sont 1, 2, 3, 6, 7, 14, 21 et 42. Le plus grand est 42.", "La boutique fait au maximum **42 pochettes**, chacune avec 126 ÷ 42 = 3 cartes et 84 ÷ 42 = 2 badges."], "retiens": ["Le nombre maximal de lots identiques est le **plus grand diviseur commun** des deux quantités.", "Avec les décompositions : 126 = 2 × 3² × 7 et 84 = 2² × 3 × 7. On garde les facteurs communs : 2 × 3 × 7 = 42."], "attention": "Le plus grand diviseur commun n’est pas le plus petit des deux nombres : 84 ne divise pas 126.", "amoi": [["90 cartes et 60 badges : combien de pochettes au maximum ?", "30 pochettes."], ["Que contient alors chaque pochette ?", "3 cartes et 2 badges."]]}], "mots": [["multiple", "nombre égal à un autre multiplié par un entier", "360 est un multiple de 9 : 360 = 9 × 40."], ["diviseur", "nombre qui en divise un autre, avec un reste nul", "9 est un diviseur de 360."], ["critère de divisibilité", "règle pour savoir si un nombre est divisible, sans poser la division", "3 + 6 + 0 = 9 : 360 est divisible par 9."], ["nombre premier", "nombre qui a exactement deux diviseurs : 1 et lui-même", "113 est premier."], ["décomposition en facteurs premiers", "écriture d’un nombre comme un produit de nombres premiers", "800 = 2⁵ × 5²."], ["fraction irréductible", "fraction qu’on ne peut plus simplifier", "{{252/360}} = {{7/10}}, irréductible."], ["diviseur commun", "nombre qui divise deux nombres à la fois", "42 divise 126 et 84."]], "source": "Données des situations : Wikipédia (épisodes des Simpson), Shueisha (One Piece). Les boutiques, clubs et jeux des exercices sont inventés."}</script>
 <script src="../../../katex/katex.min.js"></script>
 <script>"use strict";
+const CHAP = {"n": 1, "slug": "diviseurs", "court": "Diviseurs"};
 /*
   Projet : Réviser (moteur de calcul et de rédaction pas à pas)  ·  Version : 1.0.0  ·  Date : 29/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
@@ -371,108 +376,6 @@ function decDev(n) { const l = []; decomp(n).forEach(([p, e]) => { for (let i = 
 function liste(l) { return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " et " + l[l.length - 1]; }
 /* Pluriel simple */
 function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
-
-/* ===== SECTION : Méthode 1 · critères de divisibilité ===== */
-/* Retourne les étapes rédigées pour reconnaître les diviseurs parmi 2, 3, 5, 9 et 10 */
-function etapesCriteres(n) {
-  const ch = String(n).split("").map(Number), dernier = ch[ch.length - 1], somme = ch.reduce((a, b) => a + b, 0);
-  const par2 = dernier % 2 === 0, par5 = dernier === 0 || dernier === 5, par10 = dernier === 0, par3 = somme % 3 === 0, par9 = somme % 9 === 0;
-  const ok = [];
-  if (par2) ok.push(2); if (par3) ok.push(3); if (par5) ok.push(5); if (par9) ok.push(9); if (par10) ok.push(10);
-  const e1 = [];
-  e1.push(par2 ? "pair : divisible par **2**" : "impair : pas divisible par 2");
-  e1.push(par5 ? "0 ou 5 : divisible par **5**" : "ni 0 ni 5 : pas divisible par 5");
-  e1.push(par10 ? "0 : divisible par **10**" : "pas 0 : pas divisible par 10");
-  const e2 = [par3 ? "**" + somme + "** est dans la table de 3 : divisible par **3**" : somme + " n’est pas dans la table de 3 : pas divisible par 3",
-              par9 ? somme + " est dans la table de 9 : divisible par **9**" : somme + " n’est pas dans la table de 9 : pas divisible par 9"];
-  return {
-    titre: "Critères de divisibilité de " + fm(n),
-    etapes: [
-      { t: "Je regarde le dernier chiffre", c: "Le dernier chiffre de " + fm(n) + " est **" + dernier + "**.", p: "Dernier chiffre " + dernier + " : " + e1.join(" ; ") + "." },
-      { t: "J’additionne les chiffres", c: ch.join(" + ") + " = **" + somme + "**", p: "Somme des chiffres : " + somme + ". " + e2.join(" ; ") + "." },
-      { t: "Je conclus", c: ok.length ? fm(n) + " est divisible par " + liste(ok.map(x => "**" + x + "**")) + "." : fm(n) + " n’est divisible ni par 2, ni par 3, ni par 5, ni par 9, ni par 10.",
-        p: ok.length ? fm(n) + " est divisible par " + liste(ok) + "." : fm(n) + " n’est divisible ni par 2, ni par 3, ni par 5, ni par 9, ni par 10." }
-    ],
-    reponse: { par2, par3, par5, par9, par10, liste: ok }
-  };
-}
-
-/* ===== SECTION : Méthode 2 · nombre premier ? ===== */
-/* Essaie les nombres premiers 2, 3, 5, 7… et s’arrête dès qu’un diviseur est trouvé ou que p × p dépasse n */
-function etapesPremier(n) {
-  if (n < 2) return { titre: fm(n) + " est-il premier ?", etapes: [{ t: "Je conclus", c: fm(n) + " n’est pas premier.", p: n === 1 ? "1 n’a qu’un seul diviseur, lui-même : il n’est pas premier." : n + " n’est pas premier." }], reponse: { premier: false } };
-  const etapes = []; let trouve = 0;
-  for (const p of premiersJusqua(Math.ceil(Math.sqrt(n)) + 30)) { /* un premier de plus que la racine : il fait dépasser n */
-    if (p * p > n) { etapes.push({ t: "Je m’arrête", c: p + " × " + p + " = **" + p * p + "** dépasse " + fm(n) + ".", p: "Je m’arrête : " + p + " × " + p + " = " + p * p + " dépasse " + fm(n) + "." }); break; }
-    if (n % p === 0) { trouve = p; etapes.push({ t: "J’essaie " + p, c: fm(n) + " ÷ " + p + " = **" + fm(n / p) + "**, le reste vaut 0.", p: fm(n) + " = " + p + " × " + fm(n / p) + " : la division tombe juste." }); break; }
-    etapes.push({ t: "J’essaie " + p, c: fm(n) + " ÷ " + p + " = " + fm(Math.floor(n / p)) + ", reste **" + n % p + "**.", p: "Avec " + p + " : reste " + n % p + "." });
-  }
-  const premier = !trouve;
-  etapes.push({ t: "Je conclus", c: premier ? fm(n) + " n’a que deux diviseurs, 1 et " + fm(n) + " : il est **premier**." : fm(n) + " = " + trouve + " × " + fm(n / trouve) + " : il a d’autres diviseurs, il n’est **pas premier**.",
-    p: premier ? fm(n) + " n’a que deux diviseurs, 1 et lui-même : il est premier." : fm(n) + " = " + trouve + " × " + fm(n / trouve) + " : il n’est pas premier." });
-  return { titre: fm(n) + " est-il premier ?", etapes, reponse: { premier, facteur: trouve } };
-}
-
-/* ===== SECTION : Méthode 3 · décomposition en facteurs premiers ===== */
-/* Divisions successives par 2, 3, 5, 7… jusqu’à obtenir 1 */
-function etapesDecomposer(n) {
-  const etapes = []; let m = n; const fact = decomp(n);
-  if (n < 2) return { titre: "Décomposer " + n, etapes: [{ t: "Je conclus", c: n + " ne se décompose pas.", p: n + " ne se décompose pas." }], reponse: { texte: String(n) } };
-  fact.forEach(([p, e]) => {
-    const lignes = [];
-    for (let i = 0; i < e; i++) { lignes.push(fm(m) + " ÷ " + p + " = " + fm(m / p)); m /= p; }
-    etapes.push({ t: "Je divise par " + p + (e > 1 ? " tant que c’est possible" : ""), c: lignes.join(" ; "),
-      p: "Je divise par " + p + " : " + lignes.join(" ; ") + "." + (e > 1 ? " Cela fait " + pl(e, "fois") + " le facteur " + p + "." : "") });
-  });
-  etapes.push({ t: "Je m’arrête à 1", c: "Le quotient vaut **1** : la décomposition est finie.", p: "J’arrive à 1 : je m’arrête." });
-  const texte = decTxt(n), prod = fact.map(([p, e]) => p ** e);
-  const verif = fact.some(([, e]) => e > 1) ? prod.join(" × ") + " = " + fm(n) : decDev(n) + " = " + fm(n);
-  etapes.push({ t: "J’écris avec les exposants", c: fm(n) + " = **" + texte + "**", p: fm(n) + " = " + decDev(n) + ", soit " + fm(n) + " = " + texte + "." });
-  etapes.push({ t: "Je vérifie", c: verif + " ✓", p: "Vérification : " + verif + "." });
-  return { titre: "Décomposer " + fm(n), etapes, reponse: { texte, facteurs: fact } };
-}
-
-/* ===== SECTION : Méthode 4 · fraction irréductible ===== */
-function etapesFraction(a, b) {
-  const g = pgcd(a, b), p = a / g, q = b / g, fa = decomp(a), fb = decomp(b);
-  const commun = [];
-  fa.forEach(([x, e]) => { const o = fb.find(y => y[0] === x); if (o) commun.push([x, Math.min(e, o[1])]); });
-  const comTxt = commun.length ? commun.map(([x, e]) => e > 1 ? x + sup(e) : String(x)).join(" × ") : "aucun";
-  const etapes = [
-    { t: "Je décompose le numérateur", c: fm(a) + " = " + (a === 1 ? "1" : decTxt(a)), p: "Numérateur : " + fm(a) + " = " + (a === 1 ? "1" : decTxt(a)) + "." },
-    { t: "Je décompose le dénominateur", c: fm(b) + " = " + decTxt(b), p: "Dénominateur : " + fm(b) + " = " + decTxt(b) + "." },
-    { t: "Je repère les facteurs communs", c: g > 1 ? "Facteurs communs : **" + comTxt + " = " + fm(g) + "**" : "Aucun facteur commun, sauf 1.", p: g > 1 ? "Facteurs communs : " + comTxt + " = " + fm(g) + "." : "Aucun facteur commun, sauf 1." }
-  ];
-  if (g > 1) {
-    etapes.push({ t: "Je divise en haut et en bas", c: "{{" + fm(a) + " ÷ " + fm(g) + "/" + fm(b) + " ÷ " + fm(g) + "}} = {{" + fm(p) + "/" + fm(q) + "}}", p: fm(a) + " ÷ " + fm(g) + " = " + fm(p) + " et " + fm(b) + " ÷ " + fm(g) + " = " + fm(q) + "." });
-    etapes.push({ t: "Je conclus", c: "{{" + fm(a) + "/" + fm(b) + "}} = **{{" + fm(p) + "/" + fm(q) + "}}**, irréductible : " + fm(p) + " et " + fm(q) + " n’ont plus de diviseur commun, sauf 1.", p: fm(a) + "/" + fm(b) + " = " + fm(p) + "/" + fm(q) + ". Cette fraction est irréductible." });
-  } else {
-    etapes.push({ t: "Je conclus", c: "{{" + fm(a) + "/" + fm(b) + "}} est déjà **irréductible**.", p: fm(a) + "/" + fm(b) + " est déjà irréductible." });
-  }
-  return { titre: "Simplifier " + fm(a) + "/" + fm(b), etapes, reponse: { pgcd: g, num: p, den: q, irreductible: g === 1 } };
-}
-
-/* ===== SECTION : Méthode 5 · lots identiques (plus grand diviseur commun) ===== */
-/* noms = [« cartes promo », « badges »] */
-function etapesLots(a, b, noms) {
-  const na = (noms && noms[0]) || "objets", nb = (noms && noms[1]) || "objets";
-  const da = diviseurs(a), db = diviseurs(b), com = da.filter(x => b % x === 0), g = com[com.length - 1];
-  return {
-    titre: "Lots identiques avec " + fm(a) + " " + na + " et " + fm(b) + " " + nb,
-    etapes: [
-      { t: "J’écris les diviseurs de " + fm(a), c: "Diviseurs de " + fm(a) + " : " + da.map(fm).join(", ") + ".", p: "Diviseurs de " + fm(a) + " : " + da.map(fm).join(", ") + "." },
-      { t: "J’écris les diviseurs de " + fm(b), c: "Diviseurs de " + fm(b) + " : " + db.map(fm).join(", ") + ".", p: "Diviseurs de " + fm(b) + " : " + db.map(fm).join(", ") + "." },
-      { t: "Je repère les diviseurs communs", c: "Diviseurs communs : " + com.map(fm).join(", ") + ".", p: "Les diviseurs communs sont " + liste(com.map(fm)) + "." },
-      { t: "Je prends le plus grand", c: "Le plus grand est **" + fm(g) + "**.", p: "Le plus grand diviseur commun est " + fm(g) + " : c’est le nombre maximal de lots." },
-      { t: "Je calcule le contenu d’un lot", c: fm(a) + " ÷ " + fm(g) + " = **" + fm(a / g) + "** " + na + " ; " + fm(b) + " ÷ " + fm(g) + " = **" + fm(b / g) + "** " + nb + ".",
-        p: "Chaque lot contient " + fm(a) + " ÷ " + fm(g) + " = " + fm(a / g) + " " + na + " et " + fm(b) + " ÷ " + fm(g) + " = " + fm(b / g) + " " + nb + "." }
-    ],
-    reponse: { pgcd: g, a: a / g, b: b / g, communs: com }
-  };
-}
-
-/* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
-if (typeof module !== "undefined") module.exports = { pgcd, diviseurs, estPremier, decomp, premiersJusqua, sup, fm, decTxt, decDev, liste, pl, etapesCriteres, etapesPremier, etapesDecomposer, etapesFraction, etapesLots };
 
 /* ============================================================
    Projet : Maths en LaTeX (KaTeX embarqué)  ·  Version : 1.1.0  ·  Date : 01/12/2026
@@ -553,15 +456,56 @@ if (typeof module !== "undefined") module.exports = { pgcd, diviseurs, estPremie
         const frag = document.createDocumentFragment();
         parts.forEach(p => {
           if (p.tex == null) { frag.appendChild(document.createTextNode(p.txt)); return; }
-          const s = document.createElement("span"); s.className = "mf";
-          try { window.katex.render(p.tex, s, { throwOnError: false, displayMode: false }); } catch (e) { s.textContent = p.tex; }
+          const s = document.createElement("span"); s.className = "mf"; s.dataset.tex = p.tex;
+          try { window.katex.render(p.tex.replace(/\\text\{€\}/g, "\\text{@}"), s, { throwOnError: false, strict: "ignore", displayMode: false }); /* KaTeX n’a pas de glyphe « € » : on rend « @ » puis on remplace le caractère dans l’affichage (évite un avertissement console) */
+            if (p.tex.indexOf("€") >= 0) { const t2 = document.createTreeWalker(s.querySelector(".katex-html") || s, NodeFilter.SHOW_TEXT); while (t2.nextNode()) t2.currentNode.nodeValue = t2.currentNode.nodeValue.replace(/@/g, "€"); }
+          } catch (e) { s.textContent = p.tex; }
           frag.appendChild(s);
         });
         n.parentNode.replaceChild(frag, n);
       });
     });
+    ajuster(racine);
   }
-  const API = { convertir, rendre };
+  /* Coupe un calcul LaTeX aux signes « = » et « ≈ » du premier niveau (jamais à l’intérieur d’une étape) : renvoie la liste des lignes */
+  function lignesCalcul(tex) {
+    const out = []; let prof = 0, deb = 0, i = 0;
+    while (i < tex.length) {
+      const c = tex[i];
+      if (c === "{") prof++; else if (c === "}") prof--;
+      else if (prof === 0 && (c === "=" || tex.startsWith("\\approx", i)) && i > deb) { out.push(tex.slice(deb, i)); deb = i; if (c !== "=") i += 6; }
+      i++;
+    }
+    out.push(tex.slice(deb)); return out;
+  }
+  /* Met un calcul trop large sur plusieurs lignes, coupées uniquement avant « = » ou « ≈ » (une étape n’est jamais coupée) */
+  function empiler(e) {
+    const l = lignesCalcul(e.dataset.tex || ""); if (l.length < 2) return;
+    e._orig = Array.from(e.childNodes); e.textContent = ""; /* on garde les nœuds (pas de innerHTML : la politique de sécurité refuse les styles recopiés en texte) */ e.classList.add("mf-multi");
+    l.forEach((t, k) => {
+      const d = document.createElement("span"); d.className = "mf-ligne" + (k ? " mf-suite" : "");
+      try { window.katex.render(t.replace(/\\text\{€\}/g, "\\text{@}"), d, { throwOnError: false, strict: "ignore", displayMode: false }); } catch (x) { d.textContent = t; }
+      if (t.indexOf("€") >= 0) { const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); while (w.nextNode()) w.currentNode.nodeValue = w.currentNode.nodeValue.replace(/@/g, "€"); }
+      e.appendChild(d);
+    });
+  }
+  /* Adapte les formules trop larges : 1) on réduit la taille (jusqu’à 62 %) ; 2) sinon le calcul passe sur plusieurs lignes, coupé seulement aux signes « = » ;
+     3) en dernier recours, la ligne défile dans son bloc. Refait quand la fenêtre change de taille. */
+  function ajuster(racine) {
+    if (typeof document === "undefined" || !racine) return;
+    const l = racine.querySelectorAll(".mf");
+    l.forEach(e => { e.style.fontSize = ""; if (e._orig != null) { e.textContent = ""; e._orig.forEach(nd => e.appendChild(nd)); e._orig = null; e.classList.remove("mf-multi"); } });
+    l.forEach(e => {
+      if (!(e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0)) return;
+      e.style.fontSize = Math.max(0.55, (e.clientWidth / e.scrollWidth) * 0.97) * 100 + "%";
+      if (e.scrollWidth > e.clientWidth + 1) { e.style.fontSize = ""; empiler(e); e.querySelectorAll(".mf-ligne").forEach(d => { if (d.scrollWidth > d.clientWidth + 1 && d.clientWidth > 0) d.style.fontSize = Math.max(0.55, (d.clientWidth / d.scrollWidth) * 0.97) * 100 + "%"; }); }
+    });
+  }
+  let minuterie = null;
+  /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
+  if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
+  if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
+  const API = { convertir, rendre, ajuster };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -574,17 +518,26 @@ if (typeof module !== "undefined") module.exports = { pgcd, diviseurs, estPremie
 */
 "use strict";
 
+/* ===== SECTION : Registres remplis par les fichiers de chaque chapitre ===== */
+/* CHAP (numéro, dossier, nom court) est défini en tête de chaque page par build.py */
+const FIGURES = {};            /* figures du cours : clé → { place: "methode" | "retiens", creer: () => élément } */
+const FONCTIONS_METHODES = {}; /* méthodes interactives : clé → v => { titre, etapes: [{t, c}], figure?: () => élément } */
+const GENERATEURS_EX = {};     /* exemples : clé → r => { enonce, res: { etapes: [{p}] } } */
+const EXEMPLES = [];           /* exemples : [{ cle, titre, methode? }] */
+
 /* ===== SECTION : Constantes ===== */
 const PREFIXE = "revise-v1:";            /* préfixe de toutes les clés : application + version du schéma */
 const CLE_PREFS = PREFIXE + "prefs";     /* réglages (taille du texte) */
-const CLE_QCM = PREFIXE + "qcm";         /* résultats du QCM */
-const CLE_SUIVI = PREFIXE + "suivi";     /* pages ouvertes, réponses cochées */
-const CLE_CARTES = PREFIXE + "cartes";   /* cartes flash : je savais / à revoir */
-const CLE_AUTO = PREFIXE + "auto";       /* automatismes : meilleurs scores */
+/* Chaque chapitre a ses propres scores : le chapitre 1 garde les clés d’origine, les autres ajoutent « c2: », « c3: »… (CHAP vient de build.py) */
+const SUF_CHAP = (typeof CHAP !== "undefined" && CHAP.n > 1) ? "c" + CHAP.n + ":" : "";
+const CLE_QCM = PREFIXE + SUF_CHAP + "qcm";         /* résultats du QCM */
+const CLE_SUIVI = PREFIXE + SUF_CHAP + "suivi";     /* pages ouvertes, réponses cochées */
+const CLE_CARTES = PREFIXE + SUF_CHAP + "cartes";   /* cartes flash : je savais / à revoir */
+const CLE_AUTO = PREFIXE + SUF_CHAP + "auto";       /* automatismes : meilleurs scores */
 /* Les 9 pages du chapitre : clé, titre, texte court (une idée), dossier relatif au chapitre */
 const PAGES = [
   { cle: "fiche", titre: "Fiche", court: "Fiche", dossier: "fiche/", icone: "fiche", texte: "Les formules à imprimer." },
-  { cle: "glossaire", titre: "Glossaire", court: "Glossaire", dossier: "glossaire/", icone: "glossaire", texte: "7 mots, 1 exemple chacun." },
+  { cle: "glossaire", titre: "Glossaire", court: "Glossaire", dossier: "glossaire/", icone: "glossaire", texte: "Les mots du chapitre, chacun avec un exemple." },
   { cle: "cartes", titre: "Cartes flash", court: "Cartes", dossier: "cartes/", icone: "cartes", texte: "Retourne, vérifie, recommence." },
   { cle: "cours", titre: "Cours", court: "Cours", dossier: "cours/", icone: "cours", texte: "Le cours complet." },
   { cle: "methodes", titre: "Méthodes", court: "Méthodes", dossier: "methodes/", icone: "methodes", texte: "Une recette par calcul." },
@@ -675,10 +628,10 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
 function monterBarre(cle, titre, racine) {
-  document.body.classList.add("ch1");   /* couleur du chapitre 1 (fond, barre, bandeau) */
+  document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
   const haut = el("div", "haut");
-  const retour = el("a", "retour", cle === "hub" ? "‹ Accueil" : "‹ Diviseurs");
+  const retour = el("a", "retour", cle === "hub" ? "‹ Accueil" : "‹ " + CHAP.court);
   retour.href = cle === "hub" ? racine : "../";
   const t = el("div", "titre-barre", titre);
   const tai = el("div", "taille");
@@ -733,7 +686,14 @@ function enregistrerHorsLigne(chemin) {
 /* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
 if (typeof module !== "undefined") module.exports = { PAGES };
 
-/* ===== SECTION : Figures partagées (cours et méthodes) ===== */
+/*
+  Projet : Réviser (chapitre 1 : figures)  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Figures du cours du chapitre 1 : arbre de décomposition, tableau des critères, grille des nombres premiers. Utilise maths.js et commun.js.
+*/
+"use strict";
+
 /* Arbre de décomposition de n : à chaque étage, le plus petit facteur premier sort à gauche, le quotient continue à droite */
 function arbreSVG(n) {
   const fact = []; decomp(n).forEach(([p, e]) => { for (let i = 0; i < e; i++) fact.push(p); });
@@ -766,13 +726,6 @@ function tableauCriteres() {
   tb.appendChild(body); dv.appendChild(tb); return dv;
 }
 
-/*
-  Projet : Réviser (cours complet)  ·  Version : 1.0.0  ·  Date : 29/11/2026
-  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
-  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
-  Contenu : les 5 notions du chapitre 1 du manuel de 3e Prépa-Métiers, copiées dans cette page (le manuel n’est pas modifié).
-*/
-
 /* ===== SECTION : Figures propres au cours ===== */
 /* Grille des nombres de 1 à 100 : les nombres premiers sont en couleur */
 function grillePremiers() {
@@ -784,20 +737,33 @@ function grillePremiers() {
   return bloc;
 }
 
+
+/* ===== SECTION : Enregistrement des figures (voir FIGURES dans commun.js) ===== */
+FIGURES.arbre = { place: "methode", creer: () => { const f = el("div", "ligne"); f.appendChild(arbreSVG(800)); return f; } };
+FIGURES.criteres = { place: "retiens", creer: () => tableauCriteres() };
+FIGURES.premiers = { place: "retiens", creer: () => grillePremiers() };
+
+/*
+  Projet : Réviser (cours complet)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Contenu : les 5 notions du chapitre 1 du manuel de 3e Prépa-Métiers, copiées dans cette page (le manuel n’est pas modifié).
+*/
+
 /* ===== SECTION : Construction de la page ===== */
 (function () {
   const D = donneesPage();
   document.body.classList.add("p-cours");
-  monterBarre("cours", "Le cours complet", "../../../");
+  monterBarre("cours", "Cours · " + CHAP.court, "../../../");
   const app = document.getElementById("app");
   const tete = el("section", "entete-page");
-  tete.appendChild(el("span", "pastille", "Cours · 3e Prépa-Métiers · Chapitre 1"));
-  tete.appendChild(el("h1", null, D.chapitre)); tete.appendChild(el("p", null, "Diviseurs, nombres premiers, décomposition : les 5 notions, une par une."));
+  tete.appendChild(el("span", "pastille", "Cours · 3e Prépa-Métiers · Chapitre " + CHAP.n));
+  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous));
   app.appendChild(tete);
 
   /* sommaire */
   const som = el("nav", "sommaire"); som.setAttribute("aria-label", "Sommaire du cours");
-  D.notions.forEach(n => { const a = el("a", null, n.n + ". " + n.titre.split(",")[0].split(" et ")[0]); a.href = "#notion" + n.n; som.appendChild(a); });
+  D.notions.forEach(n => { const a = el("a", null, n.n + ". " + n.titre.split(",")[0]); a.href = "#notion" + n.n; som.appendChild(a); });
   const am = el("a", null, "Mots à connaître"); am.href = "#mots"; som.appendChild(am);
   app.appendChild(som);
 
@@ -814,11 +780,10 @@ function grillePremiers() {
     const ol = el("ol", "etapes");
     n.methode.forEach((m, i) => { const li = el("li"); li.appendChild(el("span", "numero", String(i + 1))); li.appendChild(rt("div", null, m)); ol.appendChild(li); });
     c.appendChild(ol);
-    if (n.figure === "arbre") { const f = el("div", "ligne"); f.appendChild(arbreSVG(800)); c.appendChild(f); }
+    if (n.figure && FIGURES[n.figure] && FIGURES[n.figure].place === "methode") c.appendChild(FIGURES[n.figure].creer());
     c.appendChild(el("h3", null, "✅ La solution")); n.solution.forEach(t => c.appendChild(rt("p", null, t)));
     const r = el("div", "retiens"); r.appendChild(el("b", null, "📌 Je retiens")); n.retiens.forEach(t => r.appendChild(rt("p", null, t))); c.appendChild(r);
-    if (n.figure === "criteres") c.appendChild(tableauCriteres());
-    if (n.figure === "premiers") c.appendChild(grillePremiers());
+    if (n.figure && FIGURES[n.figure] && FIGURES[n.figure].place === "retiens") c.appendChild(FIGURES[n.figure].creer());
     const a = el("div", "attention"); a.appendChild(el("b", null, "⚠️ Attention · ")); a.appendChild(riche(n.attention)); c.appendChild(a);
     c.appendChild(el("h3", null, "✏️ À moi de jouer"));
     n.amoi.forEach(q => {

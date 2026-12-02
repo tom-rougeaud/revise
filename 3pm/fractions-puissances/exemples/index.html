@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D2240">
+<!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nSGwNzMb/bqVVWGMxpteRBmJCY7/OQYcqILMtnig5jQ='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="stylesheet" href="../../../katex/katex.min.css">
+<link rel="icon" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../icon-192.png">
+<title>Exemples · Fractions</title>
+<!--
+  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+-->
+<style>/*
+  Projet : Réviser (feuille de style commune)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Style des manuels : pastilles, cartes arrondies, exemples jaunes en pointillés, astuces vertes. Palette sobre, sans couleur vive.
+*/
+
+/* ===== SECTION : Polices du manuel (fichiers locaux ; « ../../../ » = chemin vers la racine du site, remplacé à la fabrication) ===== */
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../../polices/NunitoSans-400.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../../../polices/NunitoSans-400i.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../../polices/NunitoSans-600.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../../polices/NunitoSans-700.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("../../../polices/NunitoSans-800.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 800; font-display: swap; src: url("../../../polices/Outfit-800.woff2") format("woff2"); }
+
+/* ===== SECTION : Variables ===== */
+:root {
+  --fond: #F5F6FA; --carte: #ffffff; --encre: #1D2240; --doux: #545B7A; --trait: #CDD2E3;
+  --marine: #1D2240; --bleu: #1D5FC2; --bleu-clair: #E0EBFD; --formule: #EEF3FF; --formule-trait: #7d9fe3;
+  --jaune: #fff7e0; --jaune-trait: #d9a93c; --jaune-pastille: #f2c14e; --jaune-encre: #4a3500;
+  --vert: #1E7F45; --vert-clair: #DCF4E4; --orange: #B05200; --orange-clair: #FFE7D1;
+  --rouge: #C2332A; --rouge-clair: #FDE3E0; --accent: #1D5FC2; --accent-clair: #E0EBFD;
+  --rayon: 16px; --taille: 17px;
+}
+.p-fiche { --accent: #1D5FC2; --accent-clair: #E0EBFD; }
+.p-qcm { --accent: #08767C; --accent-clair: #D6F2F2; }
+.p-cours { --accent: #2B2D7C; --accent-clair: #E2E3F6; }
+.p-methodes { --accent: #B05200; --accent-clair: #FFE7D1; }
+.p-exemples { --accent: #1E7F45; --accent-clair: #DCF4E4; }
+.p-types { --accent: #AA2272; --accent-clair: #FBE0EF; }
+.p-glossaire { --accent: #8F5F00; --accent-clair: #FCEFD0; }
+.p-cartes { --accent: #B4234A; --accent-clair: #FCE2E8; }
+.p-auto { --accent: #0B6BA8; --accent-clair: #DDEFFB; }
+/* couleur du chapitre : une teinte par chapitre (ch1 = violet) ; les autres chapitres auront la leur */
+.ch1 { --chap: #5B3FA8; --chap-fonce: #36266F; --chap-clair: #EEE9FA; }
+
+/* ===== SECTION : Mise en page générale ===== */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--encre); font-family: "Nunito Sans", "Segoe UI", system-ui, Arial, sans-serif; font-size: var(--taille); line-height: 1.5; padding-bottom: env(safe-area-inset-bottom); }
+main { max-width: 960px; margin: 0 auto; padding: 14px 14px 40px; }
+h1, h2, h3 { font-family: "Outfit", "Nunito Sans", sans-serif; font-weight: 800; line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: 1.7em; letter-spacing: -.01em; }
+h2 { font-size: 1.25em; } h3 { font-size: 1.05em; }
+p { margin: 0 0 .7em; }
+a { color: var(--bleu); }
+.doux { color: var(--doux); font-size: .92em; }
+:focus-visible { outline: 3px solid #1d2240; outline-offset: 2px; border-radius: 6px; }
+.cache { position: absolute; left: -9999px; }
+
+/* ===== SECTION : Barre du haut et navigation ===== */
+.barre { position: sticky; top: 0; z-index: 20; background: var(--marine); color: #fff; padding: 8px 12px 0; padding-top: calc(8px + env(safe-area-inset-top)); }
+.barre .haut { display: flex; align-items: center; gap: 8px; }
+.barre a, .barre button { color: #fff; text-decoration: none; }
+.barre .retour { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 12px; background: rgba(255,255,255,.12); font-weight: 700; }
+.barre .titre-barre { flex: 1; font-weight: 700; font-size: .95em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barre .taille { display: flex; gap: 6px; }
+.barre .taille button { min-width: 44px; min-height: 44px; border-radius: 12px; border: 0; background: rgba(255,255,255,.12); font-size: 1em; font-weight: 700; cursor: pointer; }
+.onglets { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.onglet { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; text-decoration: none; font-weight: 700; font-size: .9em; white-space: nowrap; }
+.onglet svg { width: 20px; height: 20px; }
+.onglet[aria-current="page"] { background: #fff; color: var(--accent); }
+.aller { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.aller .puce { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--trait); color: var(--encre); text-decoration: none; font-weight: 700; font-size: .92em; }
+.aller .puce svg { width: 20px; height: 20px; }
+.aller .puce[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ===== SECTION : Composants ===== */
+.carte { background: var(--carte); border: 1.5px solid var(--trait); border-radius: var(--rayon); padding: 16px; margin: 0 0 14px; }
+.pastille { display: inline-block; background: var(--bleu); color: #fff; border-radius: 999px; padding: 3px 12px; font-size: .78em; font-weight: 700; font-style: italic; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn.clair { background: #fff; color: var(--encre); border: 1.5px solid var(--trait); }
+.btn[disabled] { opacity: .45; cursor: default; }
+.ligne { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+.entete-page { background: var(--chap, var(--accent)); border-radius: 24px; padding: 18px 18px 8px; margin: 0 0 16px; color: #fff; box-shadow: 0 6px 0 var(--chap-fonce, rgba(0,0,0,.2)); }
+.entete-page h1 { color: #fff; margin: 8px 0 4px; }
+.entete-page p { color: #fff; opacity: .95; }
+.entete-page .pastille { background: #fff; color: var(--chap-fonce, var(--accent)); }
+mark.hl { background: #ffe9a8; color: inherit; padding: 0 3px; border-radius: 4px; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .15em; line-height: 1.15; font-size: .95em; }
+.frac > span:first-child { border-bottom: 1.6px solid currentColor; padding: 0 .3em; }
+.frac > span:last-child { padding: 0 .3em; }
+.formule { background: var(--formule); border: 1.5px solid var(--formule-trait); border-radius: 12px; padding: 10px 14px; font-size: 1.12em; font-weight: 600; display: inline-block; max-width: 100%; }
+.numero { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: .85em; flex: none; }
+
+/* exemples jaunes en pointillés */
+.exemples { background: var(--jaune); border: 2px dashed var(--jaune-trait); border-radius: 14px; padding: 10px 14px 6px; }
+.exemples .etiquette { display: inline-block; background: var(--jaune-pastille); color: var(--jaune-encre); border-radius: 999px; padding: 1px 10px; font-size: .7em; font-weight: 800; letter-spacing: .06em; margin-bottom: 6px; }
+.exemples .ex { display: flex; gap: 10px; margin: 0 0 8px; }
+.exemples .ex > div { flex: 1; min-width: 0; }
+.exemples .numero { background: var(--jaune-pastille); color: var(--jaune-encre); width: 24px; height: 24px; font-size: .78em; }
+
+/* astuce verte et attention orange */
+.astuce { background: var(--vert-clair); border: 1.5px solid var(--vert); border-radius: 14px; padding: 12px 14px; }
+.astuce h3 { color: #1b5a40; }
+.attention { background: var(--orange-clair); border: 1.5px solid var(--orange); border-radius: 14px; padding: 10px 14px; margin: 0 0 12px; }
+.attention b:first-child { color: var(--orange); }
+.retiens { background: var(--accent-clair); border-left: 6px solid var(--accent); border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; }
+
+/* tableaux */
+.tableau-defile { overflow-x: auto; margin: 0 0 12px; }
+table.tab { border-collapse: collapse; width: 100%; background: #fff; }
+table.tab th, table.tab td { border: 1.5px solid #9bc9b0; padding: 8px 10px; text-align: center; }
+table.tab th { background: var(--vert); color: #fff; font-weight: 700; }
+table.tab td.g, table.tab th.g { text-align: left; }
+
+/* étapes numérotées */
+.etapes { list-style: none; margin: 0 0 12px; padding: 0; counter-reset: e; }
+.etapes li { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 8px; background: #fff; border: 1.5px solid var(--trait); border-radius: 12px; padding: 10px 12px; }
+.etapes li > div { flex: 1; min-width: 0; }
+.etapes .t { font-weight: 700; margin: 0; }
+.etapes .c { margin: 2px 0 0; color: var(--encre); overflow-wrap: anywhere; }
+
+/* tuiles de l’accueil */
+.tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.tuile { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 150px; padding: 14px; border-radius: 22px; background: var(--accent); border: 0; color: #fff; text-decoration: none; overflow: hidden; box-shadow: 0 5px 0 rgba(0,0,0,.22); transition: transform .15s, box-shadow .15s; }
+.tuile::after { content: ""; position: absolute; right: -26px; top: -26px; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.14); }
+.tuile:hover, .tuile:focus-visible { transform: translateY(-3px) rotate(-.6deg); box-shadow: 0 8px 0 rgba(0,0,0,.22); }
+.tuile .icone { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 15px; background: rgba(255,255,255,.22); color: #fff; display: flex; align-items: center; justify-content: center; }
+.tuile .icone svg { width: 28px; height: 28px; }
+.tuile h2 { margin: 6px 0 0; font-size: 1.1em; color: #fff; }
+.tuile p { margin: 0; color: #fff; font-size: .86em; line-height: 1.3; }
+.tuile .pied { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: .82em; font-weight: 800; color: #fff; }
+.tuile .etat { background: #fff; color: var(--accent); border-radius: 999px; padding: 2px 9px; }
+.bientot { opacity: .6; pointer-events: none; }
+
+/* QCM */
+.progression { height: 10px; background: #dfe4f3; border-radius: 999px; overflow: hidden; margin: 0 0 12px; }
+.progression > div { height: 100%; background: var(--accent); transition: width .25s; }
+.choix { display: grid; gap: 10px; margin: 12px 0; }
+.choix button { text-align: left; min-height: 52px; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--trait); background: #fff; font: inherit; color: var(--encre); cursor: pointer; display: flex; gap: 10px; align-items: center; }
+.choix button .lettre { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-clair); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+.choix button.juste { border-color: var(--vert); background: var(--vert-clair); }
+.choix button.faux { border-color: var(--rouge); background: var(--rouge-clair); }
+.choix button[disabled] { cursor: default; }
+.retour-qcm { border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; font-weight: 600; }
+.retour-qcm.juste { background: var(--vert-clair); border: 1.5px solid var(--vert); }
+.retour-qcm.faux { background: var(--rouge-clair); border: 1.5px solid var(--rouge); }
+.gros { font-size: 2.4em; font-weight: 800; color: var(--accent); margin: 0; }
+.barre-theme { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.barre-theme button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--trait); background: #fff; font: inherit; font-weight: 700; color: var(--encre); cursor: pointer; }
+.barre-theme button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* champs */
+input[type="number"], input[type="text"] { min-height: 48px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--trait); font: inherit; max-width: 100%; }
+.mini { width: 7.5em; }
+
+/* arbre de décomposition (SVG) */
+.arbre { max-width: 100%; height: auto; }
+.arbre .noeud { fill: var(--accent-clair); stroke: var(--accent); stroke-width: 1.5; }
+.arbre .premier { fill: var(--accent); }
+.arbre text { font-family: inherit; font-weight: 700; font-size: 15px; text-anchor: middle; fill: var(--encre); }
+.arbre .premier-t { fill: #fff; }
+.arbre line { stroke: var(--accent); stroke-width: 1.8; }
+
+/* sommaire du cours */
+.sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.sommaire a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: #fff; border: 1.5px solid var(--trait); color: var(--encre); text-decoration: none; font-weight: 700; font-size: .9em; }
+
+/* détails pliables */
+details.solution { margin: 0 0 12px; }
+details.solution > summary { cursor: pointer; list-style: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 14px; background: #fff; border: 1.5px solid var(--trait); font-weight: 700; }
+details.solution[open] > summary { background: var(--accent); color: #fff; border-color: var(--accent); }
+details.solution > .contenu { margin-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 520px) { h1 { font-size: 1.45em; } .barre .titre-barre { display: none; } .barre .haut { justify-content: space-between; } }
+
+/* ===== SECTION : Impression (fiche A4) ===== */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; font-size: 11pt; }
+  .barre, .aller, .sans-impression { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .carte, .exemples, .astuce, .attention { break-inside: avoid; }
+  .saut { break-before: page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ===== SECTION : Fiche de révision (modèle « pourcentages ») ===== */
+.fiche-tete { display: flex; flex-wrap: wrap; gap: 14px; background: var(--bleu-clair); border-radius: 24px; padding: 18px; margin: 0 0 16px; align-items: flex-start; }
+.fiche-tete > div:first-child { flex: 1 1 320px; }
+.fiche-tete h1 { margin: 8px 0 4px; }
+.legende { background: #fff; border: 1.5px solid var(--formule-trait); border-radius: 14px; padding: 8px 12px; font-size: .85em; }
+.legende b { color: var(--bleu); text-transform: uppercase; font-size: .78em; letter-spacing: .06em; display: block; }
+.fiche-section { background: #fff; border: 1.5px solid var(--trait); border-left: 10px solid var(--bleu); border-radius: 20px; padding: 14px; margin: 0 0 18px; }
+.fiche-section.orange { border-left-color: var(--orange); }
+.fiche-titre { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
+.fiche-titre .lettre { width: 32px; height: 32px; border-radius: 50%; background: var(--bleu); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+.orange .fiche-titre .lettre { background: var(--orange); }
+.fiche-titre h2 { margin: 0; font-style: italic; }
+.fiche-titre .doux { margin-left: 4px; }
+.fiche-carte { background: #f4f6fc; border-radius: 16px; padding: 12px; margin: 0 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fiche-carte h3 { grid-column: 1 / -1; margin: 0; font-style: italic; display: flex; align-items: center; gap: 8px; }
+.fiche-carte .formules { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.orange .fiche-carte .numero { background: var(--orange); }
+.fiche-section .numero { background: var(--bleu); }
+.etapes-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 12px; }
+.etapes-4 > div { display: flex; gap: 8px; background: #fff; border: 1.5px solid #e6b98a; border-radius: 12px; padding: 8px; font-size: .88em; }
+.etapes-4 .numero { background: var(--orange); width: 24px; height: 24px; font-size: .78em; }
+.verifie { background: var(--orange-clair); border: 1.5px solid #e6b98a; border-radius: 12px; padding: 8px 12px; margin: 0 0 12px; }
+.pied-fiche { display: flex; justify-content: space-between; color: var(--doux); font-size: .82em; margin-top: 8px; }
+@media (max-width: 640px) { .fiche-carte { grid-template-columns: 1fr; } .etapes-4 { grid-template-columns: 1fr 1fr; } }
+@media print { .fiche-carte { grid-template-columns: 1fr 1fr; } .etapes-4 { grid-template-columns: repeat(4, 1fr); } .fiche-section { border-width: 1.5px; border-left-width: 8px; } }
+
+/* ===== SECTION : Cours (grille des nombres premiers, mots) ===== */
+.crible { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 460px; margin: 0 0 6px; }
+.crible span { text-align: center; padding: 6px 0; border-radius: 8px; background: #fff; border: 1.5px solid var(--trait); font-weight: 600; font-size: .9em; }
+.crible .pr { background: var(--accent); border-color: var(--accent); color: #fff; }
+.crible .un { text-decoration: line-through; color: var(--doux); background: #eee; }
+dl.mots dt { font-weight: 800; margin-top: 10px; color: var(--accent); }
+dl.mots dd { margin: 2px 0 0; }
+
+/* ===== SECTION : Accueil du site, fenêtres et niveaux ===== */
+dialog { border: 3px solid var(--encre); border-radius: 18px; max-width: 92vw; width: 460px; padding: 18px; color: var(--encre); }
+dialog::backdrop { background: rgba(29, 34, 64, .6); }
+svg.schema { max-width: 100%; height: auto; }
+.niveau { border-left: 8px solid var(--nv, var(--accent)); }
+.niveau h2 { color: var(--nv, var(--accent)); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.niveau .etiquette-n { font-size: .75em; font-weight: 800; padding: 1px 10px; border: 2px solid currentColor; border-radius: 999px; }
+.niveau { --nv: #9A5B00; }
+.niveau.bientot-n { --nv: var(--doux); }
+.visionneuse { margin: 12px 0 0; }
+.essai { background: var(--accent-clair); border-radius: 16px; padding: 12px 14px; margin: 12px 0 0; }
+.essai label { display: inline-flex; align-items: center; gap: 8px; margin: 0 8px 8px 0; font-weight: 700; }
+.recette li { margin: 0 0 6px; }
+.redaction li { margin: 0 0 8px; }
+
+/* ===== SECTION : Thème du chapitre (fond ludique, barre) ===== */
+/* Fond : petits signes de maths très pâles, teintés par la couleur du chapitre (image intégrée, aucune ressource distante) */
+body.ch1 { background-color: var(--chap-clair);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='%235B3FA8' fill-opacity='.10' font-family='Arial' font-weight='700' font-size='30'%3E%3Ctext x='14' y='42'%3E%C3%97%3C/text%3E%3Ctext x='110' y='34'%3E%C3%B7%3C/text%3E%3Ctext x='60' y='100'%3E7%3C/text%3E%3Ctext x='140' y='110'%3E=%3C/text%3E%3Ctext x='18' y='150'%3E2%3C/text%3E%3Ctext x='96' y='164'%3E%2B%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+.ch1 .barre { background: var(--chap-fonce); }
+
+/* ===== SECTION : Glossaire ===== */
+.mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0 0 16px; }
+.mot { background: #fff; border: 2px solid var(--accent); border-radius: 20px; padding: 0 0 12px; overflow: hidden; box-shadow: 0 4px 0 rgba(0,0,0,.12); }
+.mot h2 { margin: 0 0 8px; padding: 10px 14px; background: var(--accent); color: #fff; font-size: 1.05em; }
+.mot p { margin: 0 14px 8px; }
+.mot .visuel { margin: 0 14px 8px; padding: 8px 10px; border-radius: 12px; background: var(--accent-clair); color: var(--encre); font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.mot .exemple { margin: 0 14px; color: var(--doux); font-size: .95em; }
+
+/* ===== SECTION : Cartes flash ===== */
+.reglage { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.reglage button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--accent); background: #fff; color: var(--accent); font: inherit; font-weight: 800; cursor: pointer; }
+.reglage button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.carte-flash { display: block; width: 100%; min-height: 220px; padding: 20px; border-radius: 24px; border: 0; background: var(--accent); color: #fff; font: inherit; text-align: center; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.22); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.carte-flash.verso { background: #fff; color: var(--encre); border: 3px solid var(--accent); }
+.carte-flash .cat { font-size: .8em; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+.carte-flash .texte { font-family: "Outfit", "Nunito Sans", sans-serif; font-weight: 800; font-size: 1.35em; line-height: 1.3; overflow-wrap: anywhere; }
+.carte-flash .astuce-flip { font-size: .85em; opacity: .85; }
+.carte-flash.verso .texte { font-family: "Nunito Sans", sans-serif; font-weight: 700; font-size: 1.15em; }
+.reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.btn.vert { background: var(--vert); } .btn.orange { background: var(--orange); }
+.jauge { height: 12px; background: #fff; border: 2px solid var(--accent); border-radius: 999px; overflow: hidden; margin: 0 0 6px; }
+.jauge > div { height: 100%; background: var(--accent); transition: width .25s; }
+
+/* ===== SECTION : Automatismes chronométrés ===== */
+.chrono { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 800; margin: 0 0 10px; }
+.chrono .temps { font-family: "Outfit", sans-serif; font-size: 1.8em; color: var(--accent); min-width: 3.2em; }
+.chrono .temps.urgent { color: var(--rouge); }
+.question-auto { font-size: 1.3em; font-weight: 700; margin: 0 0 12px; }
+.saisie { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+.saisie input { font-size: 1.3em; width: 8em; text-align: center; }
+.duree { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.duree button { min-height: 48px; padding: 0 18px; border-radius: 14px; border: 2px solid var(--accent); background: #fff; color: var(--accent); font: inherit; font-weight: 800; cursor: pointer; }
+.duree button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .tuile, .jauge > div, .progression > div { transition: none; } .tuile:hover { transform: none; } }
+
+/* ===== SECTION : Choix du chapitre (accueil) ===== */
+.chapitres { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; margin: 10px 0 4px; }
+.chap { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 112px; padding: 12px; border-radius: 20px; background: var(--c); color: #fff; text-decoration: none; overflow: hidden; box-shadow: 0 5px 0 rgba(0,0,0,.24); transition: transform .15s; }
+.chap::after { content: ""; position: absolute; right: -22px; top: -22px; width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,.14); }
+a.chap:hover, a.chap:focus-visible { transform: translateY(-3px) rotate(-.6deg); }
+.chap-n { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--c); font-family: "Outfit", sans-serif; font-weight: 800; }
+.chap-nom { position: relative; z-index: 1; font-weight: 800; line-height: 1.25; font-size: .95em; overflow-wrap: anywhere; }
+.bientot-ch { opacity: .8; box-shadow: none; cursor: default; }
+.chap-bientot { position: relative; z-index: 1; font-size: .75em; font-weight: 700; opacity: .95; }
+/* une teinte par chapitre (fond, barre, bandeau) : ch1 est défini plus haut ; les chapitres suivants prennent leur classe ici */
+.ch2 { --chap: #1D5FC2; --chap-fonce: #10397A; --chap-clair: #E6EEFB; }
+.ch3 { --chap: #0E7C86; --chap-fonce: #08494F; --chap-clair: #E1F3F4; }
+.ch4 { --chap: #1E7F45; --chap-fonce: #115028; --chap-clair: #E3F4E9; }
+.ch5 { --chap: #8F6B00; --chap-fonce: #574000; --chap-clair: #F8F0D8; }
+.ch6 { --chap: #B05200; --chap-fonce: #6B3200; --chap-clair: #FBEBDC; }
+.ch7 { --chap: #B4332A; --chap-fonce: #72201A; --chap-clair: #FBE6E4; }
+.ch8 { --chap: #A8286E; --chap-fonce: #691845; --chap-clair: #F9E3EF; }
+.ch9 { --chap: #3F4BA8; --chap-fonce: #262E6B; --chap-clair: #E6E8F8; }
+.ch10 { --chap: #44607A; --chap-fonce: #283A4A; --chap-clair: #E5EBF1; }
+@media (prefers-reduced-motion: reduce) { .chap { transition: none; } a.chap:hover { transform: none; } }
+
+/* ===== SECTION : Formules et calculs : jamais coupés en fin de ligne ===== */
+/* Un calcul reste d’un seul bloc ; s’il est plus large que l’écran, il défile dans son cadre (la page ne déborde pas) */
+.mf { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; white-space: nowrap; padding: .12em 0; }
+/* Les blocs peuvent rétrécir : un long calcul défile dans son cadre au lieu d’élargir la page */
+main div, main section, main article, main li, main p, main details { min-width: 0; }
+/* Calcul trop large : plusieurs lignes, coupées seulement avant « = » ou « ≈ » (jamais à l’intérieur d’une étape) */
+.mf-multi { text-align: left; }
+.mf-ligne { display: block; white-space: nowrap; }
+.mf-suite { padding-left: 1.4em; }
+</style>
+</head>
+<body>
+<main id="app"><noscript><p>Cette page a besoin de JavaScript.</p></noscript></main>
+<!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
+<script type="application/json" id="donnees">{}</script>
+<script src="../../../katex/katex.min.js"></script>
+<script>"use strict";
+const CHAP = {"n": 2, "slug": "fractions-puissances", "court": "Fractions"};
+/*
+  Projet : Réviser (moteur de calcul et de rédaction pas à pas)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Rôle : fonctions de calcul (diviseurs, nombres premiers, décomposition, PGCD) et rédaction des étapes
+  d’une méthode. Les mêmes fonctions servent aux méthodes, aux exemples et au QCM : rien n’est écrit « en dur ».
+  Mini-balisage des textes : **gras**, ==surligné==, {{a/b}} pour une fraction.
+*/
+
+/* ===== SECTION : Calculs de base ===== */
+/* Plus grand diviseur commun de deux entiers positifs (algorithme d’Euclide) */
+function pgcd(a, b) { while (b) { const t = a % b; a = b; b = t; } return a; }
+
+/* Liste croissante des diviseurs de n */
+function diviseurs(n) {
+  const d = [];
+  for (let i = 1; i * i <= n; i++) if (n % i === 0) { d.push(i); if (i * i !== n) d.push(n / i); }
+  return d.sort((a, b) => a - b);
+}
+
+/* Vrai si n est un nombre premier (exactement deux diviseurs) */
+function estPremier(n) {
+  if (n < 2) return false;
+  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+  return true;
+}
+
+/* Décomposition en facteurs premiers : [[2,3],[3,2],[5,1]] pour 360 */
+function decomp(n) {
+  const f = []; let m = n;
+  for (let p = 2; p * p <= m; p++) { let e = 0; while (m % p === 0) { m /= p; e++; } if (e) f.push([p, e]); }
+  if (m > 1) f.push([m, 1]);
+  return f;
+}
+
+/* Suite des nombres premiers jusqu’à max */
+function premiersJusqua(max) { const l = []; for (let i = 2; i <= max; i++) if (estPremier(i)) l.push(i); return l; }
+
+/* ===== SECTION : Écriture des nombres ===== */
+const EXPOSANTS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+/* Exposant en caractères hauts : 5 → ⁵ */
+function sup(e) { return String(e).split("").map(c => EXPOSANTS[+c]).join(""); }
+/* Nombre entier écrit à la française (espace insécable fine à partir de 5 chiffres) */
+function fm(n) { const s = String(Math.abs(n)); const g = s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : s; return (n < 0 ? "−" : "") + g; }
+/* Décomposition compacte : 2³ × 3² × 5 */
+function decTxt(n) { return decomp(n).map(([p, e]) => e > 1 ? p + sup(e) : String(p)).join(" × "); }
+/* Décomposition développée : 2 × 2 × 2 × 3 × 3 × 5 */
+function decDev(n) { const l = []; decomp(n).forEach(([p, e]) => { for (let i = 0; i < e; i++) l.push(p); }); return l.join(" × "); }
+/* Liste « 1, 2, 3 et 6 » */
+function liste(l) { return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " et " + l[l.length - 1]; }
+/* Pluriel simple */
+function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+
+/*
+  Projet : Réviser (générateur de questions du QCM)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Rôle (cœur commun à tous les chapitres) : fabrique des questions à nombres tirés au hasard. Chaque mauvaise réponse correspond à une erreur type
+  et renvoie un message qui explique l’erreur. Les 6 premiers modèles reprennent la famille
+  « Multiples, diviseurs, nombres premiers » de Flash Maths ; les autres viennent des exercices du manuel de 3e.
+  Dépend de maths.js (pgcd, diviseurs, estPremier, decomp, decTxt, fm…).
+*/
+
+/* ===== SECTION : Hasard avec graine (même graine = même série, pratique pour tester) ===== */
+function generateur(graine) {
+  let a = graine >>> 0;
+  return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const entre = (r, a, b) => a + Math.floor(r() * (b - a + 1));
+const tirer = (r, l) => l[Math.floor(r() * l.length)];
+function melanger(r, l) { const t = l.slice(); for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
+function tirerN(r, l, n) { return melanger(r, l).slice(0, n); }
+const uniques = l => { const vus = {}; return l.filter(x => { const k = String(x.v); if (vus[k]) return false; vus[k] = 1; return true; }); };
+
+/* Thèmes du QCM : chaque chapitre les ajoute avec THEMES.push([clé, libellé], …) */
+const THEMES = [];
+
+/* Fabrique une question : bonne réponse + mauvaises réponses {v: texte, e: message d’erreur} */
+function question(theme, enonce, bonne, mauvaises, explication) {
+  const ch = uniques([{ v: bonne, ok: true, e: "" }].concat(mauvaises.map(m => ({ v: m.v, ok: false, e: m.e })))).filter(x => x.ok || String(x.v) !== String(bonne));
+  if (ch.length < 3) return null;
+  return { theme, q: enonce, choix: ch, expl: explication };
+}
+/* Question Vrai / Faux */
+function vraiFaux(theme, enonce, estVrai, explication) {
+  return { theme, q: enonce, vf: true, choix: [{ v: "Vrai", ok: estVrai, e: estVrai ? "" : explication }, { v: "Faux", ok: !estVrai, e: !estVrai ? "" : explication }], expl: explication };
+}
+
+/* ===== SECTION : Registre des modèles (chaque chapitre ajoute les siens avec modele(…)) ===== */
+const MODELES = [];
+function modele(theme, id, fabrique) { MODELES.push({ theme, id, fabrique }); }
+
+/* ===== SECTION : Fabrication d’une série ===== */
+/* Retourne n questions différentes. theme = clé d’un thème, ou « tous » pour mélanger les 6 thèmes. */
+function fabriquerSerie(graine, theme, n) {
+  const r = generateur(graine), liste = [], vus = {};
+  const modeles = theme === "tous" ? MODELES : MODELES.filter(m => m.theme === theme);
+  let ordre = [], garde = 0;
+  while (liste.length < n && garde++ < 600) {
+    if (!ordre.length) ordre = theme === "tous" ? melanger(r, THEMES.map(t => t[0])).map(t => tirer(r, modeles.filter(m => m.theme === t))) : melanger(r, modeles);
+    const m = ordre.shift(), q = m.fabrique(r);
+    const cle = q ? q.q + "|" + q.choix.map(c => c.v).sort().join(",") : ""; /* même énoncé mais autres nombres : accepté */
+    if (!q || vus[cle]) continue;
+    vus[cle] = 1;
+    q.id = m.id;
+    q.choix = q.vf ? q.choix : melanger(r, q.choix.slice(0, 4));
+    liste.push(q);
+  }
+  return liste;
+}
+
+/* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
+if (typeof module !== "undefined") module.exports = { generateur, MODELES, THEMES, fabriquerSerie };
+
+/* ============================================================
+   Projet : Maths en LaTeX (KaTeX embarqué)  ·  Version : 1.1.0  ·  Date : 01/12/2026
+   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+   Rôle : dans les éléments de classe « mt », transforme le texte en formules LaTeX affichées par KaTeX (fichiers locaux, aucun CDN) :
+     - $…$                : LaTeX écrit à la main, ex. $\dfrac{3}{4}$, $\sqrt{49}$, $2^{5}\times 5^{2}$ ;
+     - a/b (entiers)      : fraction ;
+     - 2³ × 3² , m² , x²  : puissances ;
+     - √49                : racine carrée.
+   Si KaTeX ne se charge pas, le texte reste affiché tel quel. Aucun innerHTML : KaTeX construit des éléments.
+   ============================================================ */
+"use strict";
+(function () {
+  const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  /* Une puissance ou un produit de puissances : « 2³ × 3² », « m² », « x² » */
+  const PUIS = "[A-Za-z0-9]+[" + SUP + "]+(?: [×·] [A-Za-z0-9]+[" + SUP + "]*)*";
+  /* Un nombre : 1 350 (milliers), 3,5 (décimal), 12 */
+  const NB = "\\d{1,3}(?:[\\s\\u00a0\\u202f]\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?";
+  /* Unité facultative collée au nombre (cm², kg, %, €…) */
+  const UN = "(?:[\\s\\u00a0]?(?:mm|cm|dm|km|m|kg|g|cL|mL|L|min|h|s|€|%|°)[" + SUP + "]*(?![A-Za-zÀ-ÿ’']))?";
+  /* Un terme de calcul : fraction a/b, puissance 3², nombre (avec unité), ou lettre seule (a, b, k, x…) ; parenthèses autorisées */
+  const TERME = "\\(*(?:\\d+/\\d+|(?:" + NB + ")[" + SUP + "]*" + UN + "|[A-Za-z][" + SUP + "]*|…)\\)*";
+  /* Un opérateur entouré d’espaces */
+  const OPER = "[\\s\\u00a0]+(?:×|÷|\\+|−|=|≤|≥|≈|·)[\\s\\u00a0]+";
+  /* Un calcul entier : au moins deux termes reliés par des opérateurs (« 360 = 2³ × 3² × 5 », « a = b × k ») */
+  const UN_CALCUL = TERME + "(?:" + OPER + TERME + ")+";
+  /* Une liste de calculs séparés par des virgules (« 1 × 36, 2 × 18, 3 × 12 ») reste une seule formule */
+  const CALCUL = UN_CALCUL + "(?:,[\\s\\u00a0]+" + UN_CALCUL + ")*";
+  /* Motif général : 1 = LaTeX libre ; 2-3 = {{a/b}} ; 4 = calcul entier ; 5-6 = a/b ; 7 = puissances ; 8 = racine */
+  const MOTIF = new RegExp("\\$([^$]+)\\$|\\{\\{([^}/]+)/([^}]+)\\}\\}|(?<![\\wÀ-ÿ])(" + CALCUL + ")(?![\\wÀ-ÿ])|(?<![\\d/])(\\d+)/(\\d+)(?![\\d/])|(" + PUIS + ")|√(\\d+)", "g");
+  const UNITES = /^(mm|cm|dm|m|km|ha)$/;
+  /* Exposant en chiffres Unicode → entier ASCII */
+  const exposant = s => s.replace(new RegExp("[" + SUP + "]", "g"), c => String(SUP.indexOf(c)));
+  /* Un terme « base + exposant » → LaTeX ; les unités (m², cm³…) restent droites */
+  function terme(t) {
+    const m = t.match(new RegExp("^([A-Za-z0-9]+?)([" + SUP + "]*)$")); if (!m) return t;
+    const b = UNITES.test(m[1]) ? "\\mathrm{" + m[1] + "}" : m[1];
+    return m[2] ? b + "^{" + exposant(m[2]) + "}" : b;
+  }
+  /* × et ÷ du texte → commandes LaTeX (dans les fractions écrites {{a ÷ d/b ÷ d}}) */
+  const symboles = t => t.replace(/×/g, "\\times ").replace(/÷/g, "\\div ").replace(/−/g, "-");
+  /* Un calcul entier du texte → une seule expression LaTeX (rien ne reste en texte ordinaire dans le calcul) */
+  function calcul(t) {
+    let x = t.replace(/(\d+)\/(\d+)/g, "\\dfrac{$1}{$2}");
+    x = x.replace(new RegExp("([\\d" + SUP + "])[\\s\\u00a0]?(mm|cm|dm|km|m|kg|g|cL|mL|L|min|h|s)([" + SUP + "]*)(?![A-Za-zÀ-ÿ’'])", "g"), (_, d, u, e) => d + "\\,\\mathrm{" + u + "}" + (e ? "^{" + exposant(e) + "}" : ""));
+    x = x.replace(/(\d)[\s\u00a0]?%/g, "$1\\,\\%").replace(/(\d)[\s\u00a0]?€/g, "$1\\,\\text{€}").replace(/(\d)[\s\u00a0]?°/g, "$1^{\\circ}");
+    x = x.replace(new RegExp("([A-Za-z0-9)])([" + SUP + "]+)", "g"), (_, b, e) => b + "^{" + exposant(e) + "}");
+    x = x.replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g, "$1\\,").replace(/(\d),(\d)/g, "$1{,}$2").replace(/,[\s\u00a0]+/g, ",\\;").replace(/…/g, "\\ldots ");
+    return symboles(x).replace(/·/g, "\\cdot ").replace(/≤/g, "\\leq ").replace(/≥/g, "\\geq ").replace(/≈/g, "\\approx ").replace(/[\s\u00a0]+/g, " ");
+  }
+  /* Découpe un texte en morceaux : { txt } ou { tex } */
+  function convertir(texte) {
+    const out = []; let dernier = 0, m; MOTIF.lastIndex = 0;
+    while ((m = MOTIF.exec(texte))) {
+      let tex;
+      if (m[1] != null) tex = m[1];
+      else if (m[4] != null) tex = calcul(m[4]);
+      else if (m[2] != null) tex = "\\dfrac{" + symboles(m[2]) + "}{" + symboles(m[3]) + "}";
+      else if (m[5] != null) tex = "\\dfrac{" + m[5] + "}{" + m[6] + "}";
+      else if (m[7] != null) tex = m[7].split(/ ([×·]) /).map(x => x === "×" ? "\\times" : x === "·" ? "\\cdot" : terme(x)).join(" ");
+      else tex = "\\sqrt{" + m[8] + "}";
+      if (m.index > dernier) out.push({ txt: texte.slice(dernier, m.index) });
+      out.push({ tex }); dernier = MOTIF.lastIndex;
+    }
+    if (dernier < texte.length) out.push({ txt: texte.slice(dernier) });
+    return out;
+  }
+  /* Affiche les formules dans les éléments « .mt » de la racine ; avec tout = true, dans tout le texte de la racine
+     (sauf champs, figures SVG et éléments « .nomath »). Sans effet si déjà fait ou si KaTeX est absent. */
+  function rendre(racine, tout) {
+    if (typeof window === "undefined" || !window.katex || !racine) return;
+    (tout ? [racine] : racine.querySelectorAll(".mt")).forEach(zone => {
+      const noeuds = [], tw = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) { const n = tw.currentNode; if (!n.parentNode.closest(".katex, svg, .nomath, input, textarea, script, style")) noeuds.push(n); }
+      noeuds.forEach(n => {
+        const parts = convertir(n.nodeValue); if (!parts.some(p => p.tex != null)) return;
+        const frag = document.createDocumentFragment();
+        parts.forEach(p => {
+          if (p.tex == null) { frag.appendChild(document.createTextNode(p.txt)); return; }
+          const s = document.createElement("span"); s.className = "mf"; s.dataset.tex = p.tex;
+          try { window.katex.render(p.tex.replace(/\\text\{€\}/g, "\\text{@}"), s, { throwOnError: false, strict: "ignore", displayMode: false }); /* KaTeX n’a pas de glyphe « € » : on rend « @ » puis on remplace le caractère dans l’affichage (évite un avertissement console) */
+            if (p.tex.indexOf("€") >= 0) { const t2 = document.createTreeWalker(s.querySelector(".katex-html") || s, NodeFilter.SHOW_TEXT); while (t2.nextNode()) t2.currentNode.nodeValue = t2.currentNode.nodeValue.replace(/@/g, "€"); }
+          } catch (e) { s.textContent = p.tex; }
+          frag.appendChild(s);
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    });
+    ajuster(racine);
+  }
+  /* Coupe un calcul LaTeX aux signes « = » et « ≈ » du premier niveau (jamais à l’intérieur d’une étape) : renvoie la liste des lignes */
+  function lignesCalcul(tex) {
+    const out = []; let prof = 0, deb = 0, i = 0;
+    while (i < tex.length) {
+      const c = tex[i];
+      if (c === "{") prof++; else if (c === "}") prof--;
+      else if (prof === 0 && (c === "=" || tex.startsWith("\\approx", i)) && i > deb) { out.push(tex.slice(deb, i)); deb = i; if (c !== "=") i += 6; }
+      i++;
+    }
+    out.push(tex.slice(deb)); return out;
+  }
+  /* Met un calcul trop large sur plusieurs lignes, coupées uniquement avant « = » ou « ≈ » (une étape n’est jamais coupée) */
+  function empiler(e) {
+    const l = lignesCalcul(e.dataset.tex || ""); if (l.length < 2) return;
+    e._orig = Array.from(e.childNodes); e.textContent = ""; /* on garde les nœuds (pas de innerHTML : la politique de sécurité refuse les styles recopiés en texte) */ e.classList.add("mf-multi");
+    l.forEach((t, k) => {
+      const d = document.createElement("span"); d.className = "mf-ligne" + (k ? " mf-suite" : "");
+      try { window.katex.render(t.replace(/\\text\{€\}/g, "\\text{@}"), d, { throwOnError: false, strict: "ignore", displayMode: false }); } catch (x) { d.textContent = t; }
+      if (t.indexOf("€") >= 0) { const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); while (w.nextNode()) w.currentNode.nodeValue = w.currentNode.nodeValue.replace(/@/g, "€"); }
+      e.appendChild(d);
+    });
+  }
+  /* Adapte les formules trop larges : 1) on réduit la taille (jusqu’à 62 %) ; 2) sinon le calcul passe sur plusieurs lignes, coupé seulement aux signes « = » ;
+     3) en dernier recours, la ligne défile dans son bloc. Refait quand la fenêtre change de taille. */
+  function ajuster(racine) {
+    if (typeof document === "undefined" || !racine) return;
+    const l = racine.querySelectorAll(".mf");
+    l.forEach(e => { e.style.fontSize = ""; if (e._orig != null) { e.textContent = ""; e._orig.forEach(nd => e.appendChild(nd)); e._orig = null; e.classList.remove("mf-multi"); } });
+    l.forEach(e => {
+      if (!(e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0)) return;
+      e.style.fontSize = Math.max(0.55, (e.clientWidth / e.scrollWidth) * 0.97) * 100 + "%";
+      if (e.scrollWidth > e.clientWidth + 1) { e.style.fontSize = ""; empiler(e); e.querySelectorAll(".mf-ligne").forEach(d => { if (d.scrollWidth > d.clientWidth + 1 && d.clientWidth > 0) d.style.fontSize = Math.max(0.55, (d.clientWidth / d.scrollWidth) * 0.97) * 100 + "%"; }); }
+    });
+  }
+  let minuterie = null;
+  /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
+  if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
+  if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
+  const API = { convertir, rendre, ajuster };
+  if (typeof window !== "undefined") window.MathTex = API;
+  if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
+})();
+
+/*
+  Projet : Réviser (outils communs aux pages)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Rôle : stockage protégé, création d’éléments sans innerHTML, texte enrichi, icônes, barre du haut et navigation.
+*/
+"use strict";
+
+/* ===== SECTION : Registres remplis par les fichiers de chaque chapitre ===== */
+/* CHAP (numéro, dossier, nom court) est défini en tête de chaque page par build.py */
+const FIGURES = {};            /* figures du cours : clé → { place: "methode" | "retiens", creer: () => élément } */
+const FONCTIONS_METHODES = {}; /* méthodes interactives : clé → v => { titre, etapes: [{t, c}], figure?: () => élément } */
+const GENERATEURS_EX = {};     /* exemples : clé → r => { enonce, res: { etapes: [{p}] } } */
+const EXEMPLES = [];           /* exemples : [{ cle, titre, methode? }] */
+
+/* ===== SECTION : Constantes ===== */
+const PREFIXE = "revise-v1:";            /* préfixe de toutes les clés : application + version du schéma */
+const CLE_PREFS = PREFIXE + "prefs";     /* réglages (taille du texte) */
+/* Chaque chapitre a ses propres scores : le chapitre 1 garde les clés d’origine, les autres ajoutent « c2: », « c3: »… (CHAP vient de build.py) */
+const SUF_CHAP = (typeof CHAP !== "undefined" && CHAP.n > 1) ? "c" + CHAP.n + ":" : "";
+const CLE_QCM = PREFIXE + SUF_CHAP + "qcm";         /* résultats du QCM */
+const CLE_SUIVI = PREFIXE + SUF_CHAP + "suivi";     /* pages ouvertes, réponses cochées */
+const CLE_CARTES = PREFIXE + SUF_CHAP + "cartes";   /* cartes flash : je savais / à revoir */
+const CLE_AUTO = PREFIXE + SUF_CHAP + "auto";       /* automatismes : meilleurs scores */
+/* Les 9 pages du chapitre : clé, titre, texte court (une idée), dossier relatif au chapitre */
+const PAGES = [
+  { cle: "fiche", titre: "Fiche", court: "Fiche", dossier: "fiche/", icone: "fiche", texte: "Les formules à imprimer." },
+  { cle: "glossaire", titre: "Glossaire", court: "Glossaire", dossier: "glossaire/", icone: "glossaire", texte: "Les mots du chapitre, chacun avec un exemple." },
+  { cle: "cartes", titre: "Cartes flash", court: "Cartes", dossier: "cartes/", icone: "cartes", texte: "Retourne, vérifie, recommence." },
+  { cle: "cours", titre: "Cours", court: "Cours", dossier: "cours/", icone: "cours", texte: "Le cours complet." },
+  { cle: "methodes", titre: "Méthodes", court: "Méthodes", dossier: "methodes/", icone: "methodes", texte: "Une recette par calcul." },
+  { cle: "exemples", titre: "Exemples", court: "Exemples", dossier: "exemples/", icone: "exemples", texte: "Rédigés en entier." },
+  { cle: "qcm", titre: "QCM", court: "QCM", dossier: "qcm/", icone: "qcm", texte: "10 questions, erreurs expliquées." },
+  { cle: "auto", titre: "Automatismes", court: "Auto", dossier: "automatismes/", icone: "auto", texte: "Sans calculatrice, chrono !" },
+  { cle: "types", titre: "Questions types", court: "Types", dossier: "types/", icone: "types", texte: "Comme au brevet." }
+];
+
+/* ===== SECTION : Stockage protégé (try/catch + repli en mémoire) ===== */
+const memoire = {};
+/* Lit une valeur JSON ; renvoie null si absente ou si le stockage est indisponible */
+function lire(cle) {
+  try { const v = localStorage.getItem(cle); return v == null ? null : JSON.parse(v); }
+  catch (e) { return memoire[cle] === undefined ? null : memoire[cle]; }
+}
+/* Écrit une valeur JSON ; en cas d’échec (navigation privée, quota), la valeur reste en mémoire */
+function ecrire(cle, valeur) {
+  memoire[cle] = valeur;
+  try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) { /* stockage indisponible : on garde la mémoire */ }
+}
+
+/* ===== SECTION : Création d’éléments (jamais d’innerHTML) ===== */
+const NS = "http://www.w3.org/2000/svg";
+/* Crée un élément avec une classe et un texte facultatifs */
+function el(tag, classe, texte) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texte != null) e.textContent = texte;
+  return e;
+}
+/* Bloque toute suggestion du navigateur (nom, carte bancaire, adresse…) sur un champ de saisie */
+function antiAuto(champ, nom) {
+  champ.setAttribute("autocomplete", "off"); champ.name = nom;
+  champ.setAttribute("data-lpignore", "true"); champ.setAttribute("data-1p-ignore", "true"); champ.setAttribute("data-form-type", "other");
+  return champ;
+}
+/* Crée un élément SVG avec ses attributs */
+function sv(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k]));
+  return e;
+}
+/* Texte enrichi → fragment : **gras**, ==surligné== ; les fractions {{a/b}} restent dans le texte (rendues en LaTeX après coup) */
+function riche(texte) {
+  const f = document.createDocumentFragment();
+  String(texte).split(/(\*\*[^*]+\*\*|==[^=]+==|\{\{[^}]+\}\})/).forEach(part => {
+    if (!part) return;
+    if (part.startsWith("**")) f.appendChild(el("b", null, part.slice(2, -2)));
+    else if (part.startsWith("==")) f.appendChild(el("mark", "hl", part.slice(2, -2)));
+    else f.appendChild(document.createTextNode(part));   /* texte et fractions {{a/b}} : mathtex.js les convertit en LaTeX (KaTeX) */
+  });
+  return f;
+}
+/* Élément de type tag contenant un texte enrichi */
+function rt(tag, classe, texte) { const e = el(tag, classe); e.appendChild(riche(texte)); return e; }
+
+/* ===== SECTION : Icônes (traits simples, couleur héritée) ===== */
+const ICONES = {
+  fiche: "M6 3h9l4 4v14H6z M15 3v4h4 M9 12h6 M9 16h6",
+  qcm: "M4 6l2 2 3-3 M12 7h8 M4 14l2 2 3-3 M12 15h8",
+  cours: "M5 4h13v16H7a2 2 0 0 1-2-2z M9 4v16 M12 8h4",
+  methodes: "M4 20h5v-5h5v-5h6 M16 5l4 0 0 4",
+  exemples: "M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z",
+  types: "M4 5h16v11H9l-5 4z M10 9.5a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5 M12 14.6h.01",
+  glossaire: "M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z M9 9h6 M9 13h4",
+  cartes: "M7 6h11v13H7z M4 9v12h11 M10 11h5 M10 15h3",
+  auto: "M12 7v5l3 2 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M9 1h6",
+  accueil: "M4 11l8-7 8 7 M6 10v10h12V10"
+};
+/* Icône SVG 24 × 24 */
+function icone(nom) {
+  const s = sv("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+  s.appendChild(sv("path", { d: ICONES[nom] || ICONES.fiche }));
+  return s;
+}
+
+/* ===== SECTION : Réglages (taille du texte) ===== */
+/* Applique une taille de texte entre 14 et 26 px et la mémorise */
+function appliquerTaille(px) {
+  const t = Math.min(26, Math.max(14, px));
+  document.documentElement.style.setProperty("--taille", t + "px");
+  ecrire(CLE_PREFS, { v: 1, taille: t });
+  return t;
+}
+function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille === "number" ? p.taille : 17; }
+
+/* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
+/* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+function monterBarre(cle, titre, racine) {
+  document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
+  const b = el("header", "barre");
+  const haut = el("div", "haut");
+  const retour = el("a", "retour", cle === "hub" ? "‹ Accueil" : "‹ " + CHAP.court);
+  retour.href = cle === "hub" ? racine : "../";
+  const t = el("div", "titre-barre", titre);
+  const tai = el("div", "taille");
+  [["A−", -1, "Réduire le texte"], ["A+", 1, "Agrandir le texte"]].forEach(([lib, sens, nom]) => {
+    const bt = el("button", null, lib); bt.type = "button"; bt.setAttribute("aria-label", nom);
+    bt.addEventListener("click", () => { appliquerTaille(tailleSauvee() + sens); });
+    tai.appendChild(bt);
+  });
+  haut.appendChild(retour); haut.appendChild(t); haut.appendChild(tai);
+  b.appendChild(haut);
+  /* rangée des tuiles : mêmes pages que sur l’accueil du chapitre, la page ouverte est marquée */
+  const nav = el("nav", "onglets"); nav.setAttribute("aria-label", "Pages du chapitre");
+  PAGES.forEach(p => {
+    const a = el("a", "onglet p-" + p.cle); a.href = (cle === "hub" ? "" : "../") + p.dossier;
+    a.appendChild(icone(p.icone)); a.appendChild(el("span", null, p.court));
+    if (p.cle === cle) a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  });
+  b.appendChild(nav);
+  document.body.insertBefore(b, document.body.firstChild);
+}
+/* Plus de navigation en bas : tout est dans l’en-tête fixe (fonction gardée vide pour les pages) */
+function monterNavigation() { /* rien */ }
+/* Lit le bloc JSON de la page */
+function donneesPage() { return JSON.parse(document.getElementById("donnees").textContent); }
+
+/* ===== SECTION : Suivi léger (pages ouvertes) ===== */
+function suivi() { const s = lire(CLE_SUIVI); return s && s.v === 1 && typeof s.pages === "object" ? s : { v: 1, pages: {}, cochees: {} }; }
+function noterPage(cle) { const s = suivi(); s.pages[cle] = Date.now(); ecrire(CLE_SUIVI, s); }
+
+/* ===== SECTION : Erreur imprévue : message clair, jamais d’écran figé ===== */
+window.addEventListener("error", () => {
+  const app = document.getElementById("app");
+  if (app && !document.getElementById("msg-erreur")) { const m = el("p", "attention", "Un problème est survenu. Recharge la page."); m.id = "msg-erreur"; app.insertBefore(m, app.firstChild); }
+});
+
+/* ===== SECTION : Service worker (mode hors ligne) ===== */
+function enregistrerHorsLigne(chemin) {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register(chemin).catch(() => { /* hors ligne indisponible : sans gravité */ });
+}
+
+/* ===== SECTION : Formules LaTeX (KaTeX) : conversion de tout le texte de la page, y compris ce qui s’affiche plus tard ===== */
+(function () {
+  const app = document.getElementById("app");
+  if (!app || !window.MathTex || typeof MutationObserver === "undefined") return;
+  let prevu = false;
+  /* Regroupe les changements de la page en un seul passage de conversion */
+  const passer = () => { prevu = false; window.MathTex.rendre(app, true); };
+  new MutationObserver(() => { if (!prevu) { prevu = true; requestAnimationFrame(passer); } }).observe(app, { childList: true, subtree: true, characterData: true });
+})();
+
+/* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
+if (typeof module !== "undefined") module.exports = { PAGES };
+
+/*
+  Projet : Réviser (chapitre 2 : figures)  ·  Version : 1.0.0  ·  Date : 02/12/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Figures du cours du chapitre 2 : bandes de fractions (1/2 + 1/5 = 7/10) et échelle des préfixes (kilo, méga, giga). Utilise commun.js (sv, el, FIGURES).
+  Le style vient de la classe « arbre » de la feuille commune ; les fractions sont dessinées (numérateur, barre, dénominateur) car le texte SVG n’est pas converti en LaTeX.
+*/
+"use strict";
+
+/* ===== SECTION : Petits dessins ===== */
+/* Texte SVG centré en (x, y) */
+function fpTexteSVG(parent, x, y, txt, taille) {
+  const t = sv("text", { x: x, y: y }); if (taille) t.setAttribute("font-size", taille); t.textContent = txt; parent.appendChild(t); return t;
+}
+/* Fraction dessinée : numérateur, barre, dénominateur, centrée en (x, y) */
+function fpFractionSVG(parent, x, y, num, den) {
+  fpTexteSVG(parent, x, y - 5, String(num), 14); parent.appendChild(sv("line", { x1: x - 14, y1: y, x2: x + 14, y2: y })); fpTexteSVG(parent, x, y + 15, String(den), 14);
+}
+/* Puissance de 10 dessinée : « 10 » puis l’exposant en petit, en haut */
+function fpPuissanceSVG(parent, x, y, exp) {
+  const t = sv("text", { x: x, y: y, "font-size": 18 }); t.appendChild(document.createTextNode("10"));
+  const e = sv("tspan", { dy: -8, "font-size": 12 }); e.textContent = exp; t.appendChild(e); parent.appendChild(t);
+}
+/* Une bande de n cases dont les k premières sont colorées */
+function fpBande(parent, x, y, n, k, w) {
+  for (let i = 0; i < n; i++) parent.appendChild(sv("rect", { x: x + i * w, y: y, width: w - 3, height: 26, rx: 5, class: "noeud" + (i < k ? " premier" : "") }));
+}
+
+/* ===== SECTION : Figures ===== */
+/* Bandes de dixièmes : 1/2 (5 cases), 1/5 (2 cases), somme 7/10 */
+function bandesSVG() {
+  const s = sv("svg", { viewBox: "0 0 320 190", width: "320", class: "arbre", role: "img", "aria-label": "Trois bandes de dix cases : cinq cases colorées pour un demi, deux pour un cinquième, sept pour leur somme, sept dixièmes" });
+  fpBande(s, 20, 12, 10, 5, 28); fpFractionSVG(s, 305, 22, 5, 10);
+  fpBande(s, 20, 60, 10, 2, 28); fpFractionSVG(s, 305, 70, 2, 10);
+  s.appendChild(sv("line", { x1: 20, y1: 104, x2: 280, y2: 104 }));
+  fpBande(s, 20, 118, 10, 7, 28); fpFractionSVG(s, 305, 128, 7, 10);
+  fpTexteSVG(s, 150, 172, "un demi, un cinquième : sept dixièmes", 13);
+  return s;
+}
+/* Échelle des préfixes : kilo, méga, giga, chaque pas multiplie par 1 000 */
+function prefixesSVG() {
+  const s = sv("svg", { viewBox: "0 0 320 120", width: "320", class: "arbre", role: "img", "aria-label": "kilo vaut 10 puissance 3, méga 10 puissance 6, giga 10 puissance 9 ; chaque pas multiplie par mille" });
+  [["kilo", 3], ["méga", 6], ["giga", 9]].forEach((p, i) => {
+    const x = 20 + i * 100;
+    s.appendChild(sv("rect", { x: x, y: 14, width: 80, height: 56, rx: 12, class: "noeud" + (i === 1 ? " premier" : "") }));
+    const t = fpTexteSVG(s, x + 40, 38, p[0], 16); if (i === 1) t.setAttribute("class", "premier-t");
+    fpPuissanceSVG(s, x + 30, 62, p[1]);
+    if (i === 1) s.lastChild.setAttribute("class", "premier-t");
+  });
+  [100, 200].forEach(x => { s.appendChild(sv("line", { x1: x - 18, y1: 42, x2: x + 18, y2: 42 })); });
+  fpTexteSVG(s, 160, 100, "chaque pas : multiplier par mille", 13);
+  return s;
+}
+
+/* ===== SECTION : Enregistrement des figures (voir FIGURES dans commun.js) ===== */
+FIGURES.bandes = { place: "methode", creer: () => { const f = el("div", "ligne"); f.appendChild(bandesSVG()); return f; } };
+FIGURES.prefixes = { place: "retiens", creer: () => { const f = el("div", "ligne"); f.appendChild(prefixesSVG()); return f; } };
+
+/*
+  Projet : Réviser (chapitre 2 : étapes rédigées des méthodes)  ·  Version : 1.0.0  ·  Date : 01/12/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Étapes rédigées (méthodes et exemples) du chapitre « Fractions, puissances, écriture scientifique ». Utilise maths.js (pgcd, fm, sup…).
+  Les fonctions de ce fichier commencent par « fp » (fractions-puissances) pour ne jamais entrer en collision avec le moteur commun.
+  Chaque calcul est écrit en UN SEUL bloc : soit en arithmétique simple (« 2/3 + 1/4 = 8/12 + 3/12 »), que mathtex.js convertit en LaTeX,
+  soit entièrement en LaTeX entre « $ » (puissances négatives, unités, écriture scientifique). Jamais de mélange dans un même calcul.
+*/
+"use strict";
+
+/* ===== SECTION : Petits outils ===== */
+/* Plus petit multiple commun de deux entiers positifs */
+function fpPpcm(a, b) { return a / pgcd(a, b) * b; }
+/* Fraction écrite en texte simple (mathtex.js la rend en vraie fraction) ; un entier si le dénominateur vaut 1 */
+function fpFr(n, d) { return d === 1 ? String(n) : n + "/" + d; }
+/* Entier en LaTeX avec espaces fines : 85000000000 → « 85\,000\,000\,000 » */
+function fpTexNb(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,"); }
+/* Mantisse M avec k décimales en LaTeX : (85, 1) → « 8{,}5 » ; en texte simple : « 8,5 » */
+function fpTexMant(M, k) { const s = String(M); return k ? s.slice(0, 1) + "{,}" + s.slice(1) : s; }
+function fpTxtMant(M, k) { const s = String(M); return k ? s.slice(0, 1) + "," + s.slice(1) : s; }
+/* Nombre arrondi au centième, écrit à la française : 3.3333 → « 3,33 » (milliers séparés) */
+function fpDec2(v) {
+  let e = Math.floor(v), f = Math.round((v - e) * 100);
+  if (f === 100) { e++; f = 0; }
+  return fm(e) + "," + String(f).padStart(2, "0");
+}
+/* Écriture décimale de M × 10^(n − k), avec M écrit en k+1 chiffres : texte avec espaces insécables fines (grand nombre) ou « 0,0007 » (petit nombre) */
+function fpDecimal(M, k, n) { return n >= 0 ? fm(Number(String(M) + "0".repeat(n - k))) : "0," + "0".repeat(-n - 1) + String(M); }
+/* Même chose en LaTeX : « 85\,000\,000\,000 » ou « 0{,}0007 » */
+function fpTexDecimal(M, k, n) {
+  if (n >= 0) return fpTexNb(String(M) + "0".repeat(n - k));
+  return "0{,}" + "0".repeat(-n - 1) + String(M);
+}
+/* Étape de correction : t = titre, c = ce qu’on affiche pas à pas, p = phrase rédigée « comme sur la copie » */
+function fpEtape(t, c, p) { return { t, c, p: p == null ? c : p }; }
+
+/* ===== SECTION : Méthodes 1 et 2 · additionner ou soustraire deux fractions ===== */
+/* op = « + » ou « − » (le signe moins typographique). Retourne les étapes ; reponse = fraction irréductible { num, den }. */
+function fpEtapesAddSous(a, b, c, d, op) {
+  const plus = op === "+", D = fpPpcm(b, d), k = D / b, l = D / d, a2 = a * k, c2 = c * l;
+  const calc = a + "/" + b + " " + op + " " + c + "/" + d, etapes = [];
+  etapes.push(fpEtape("J’écris le calcul", calc, "Je calcule " + calc + "."));
+  /* dénominateur commun : le plus petit multiple commun des deux dénominateurs */
+  if (b === d) {
+    etapes.push(fpEtape("Je regarde les dénominateurs", "Les deux dénominateurs sont déjà égaux : **" + b + "**.", "Les deux fractions ont le même dénominateur, " + b + "."));
+  } else {
+    const mb = [], md = []; for (let i = 1; i <= D / b; i++) mb.push(b * i); for (let i = 1; i <= D / d; i++) md.push(d * i);
+    const court = D / b <= 8 && D / d <= 8;
+    etapes.push(fpEtape("Je cherche un dénominateur commun",
+      court ? "Multiples de " + b + " : " + mb.join(", ") + " ; multiples de " + d + " : " + md.join(", ") + ". Le plus petit multiple commun est **" + D + "**." : "Le plus petit multiple commun de " + b + " et " + d + " est **" + D + "**.",
+      "Le plus petit multiple commun de " + b + " et " + d + " est " + D + " : je prends " + D + " comme dénominateur."));
+    /* conversion : on multiplie en haut et en bas par le même nombre */
+    const lignes = [];
+    if (k > 1) lignes.push(a + "/" + b + " = " + a2 + "/" + D + " (je multiplie en haut et en bas par " + k + ")"); else lignes.push(a + "/" + b + " a déjà le dénominateur " + D);
+    if (l > 1) lignes.push(c + "/" + d + " = " + c2 + "/" + D + " (je multiplie en haut et en bas par " + l + ")"); else lignes.push(c + "/" + d + " a déjà le dénominateur " + D);
+    etapes.push(fpEtape("J’écris les fractions avec ce dénominateur", lignes.join(" ; ") + ".", "Je multiplie en haut et en bas : " + lignes.join(" ; ") + "."));
+  }
+  /* calcul avec les numérateurs */
+  const n = plus ? a2 + c2 : a2 - c2, brut = a2 + "/" + D + " " + op + " " + c2 + "/" + D;
+  if (n <= 0) {
+    etapes.push(fpEtape(plus ? "J’additionne les numérateurs" : "Je soustrais les numérateurs", n === 0 ? brut + " = 0" : brut + " : " + a2 + " est plus petit que " + c2 + ".",
+      n === 0 ? "Les deux fractions sont égales : la différence vaut 0." : "La première fraction est plus petite que la seconde : le résultat serait négatif."));
+    etapes.push(fpEtape("Je conclus", n === 0 ? "Les deux fractions sont égales : la différence vaut **0**." : "Le résultat serait négatif (hors programme ici). Inverse l’ordre des deux fractions pour calculer la différence.",
+      n === 0 ? "La différence vaut 0." : "Le résultat est négatif."));
+    return { titre: "Calculer " + calc, etapes, reponse: { num: 0, den: 1, brut: [n, D], negatif: n < 0 } };
+  }
+  etapes.push(fpEtape(plus ? "J’additionne les numérateurs" : "Je soustrais les numérateurs", brut + " = " + n + "/" + D, brut + " = " + n + "/" + D + " : le dénominateur ne change pas."));
+  /* simplification */
+  const g = pgcd(n, D), x = n / g, y = D / g;
+  etapes.push(g > 1
+    ? fpEtape("Je simplifie", "En haut et en bas, je divise par " + g + " : " + n + " ÷ " + g + " = " + x + " et " + D + " ÷ " + g + " = " + y + ".", n + "/" + D + " = " + fpFr(x, y) + " : je divise en haut et en bas par " + g + ".")
+    : fpEtape("Je simplifie", n + " et " + D + " n’ont pas de diviseur commun, sauf 1 : la fraction est déjà **irréductible**.", n + "/" + D + " est déjà irréductible."));
+  etapes.push(fpEtape("Je conclus", "Résultat : **" + fpFr(x, y) + "**.", calc + " = " + fpFr(x, y) + "."));
+  /* vérification : on refait l’opération inverse pour retrouver la première fraction */
+  const inv = plus ? "−" : "+";
+  etapes.push(fpEtape("Je vérifie", n + "/" + D + " " + inv + " " + c2 + "/" + D + " = " + a2 + "/" + D + (k > 1 ? " = " + a + "/" + b : "") + " ✓", "Vérification : " + n + "/" + D + " " + inv + " " + c2 + "/" + D + " = " + a2 + "/" + D + (k > 1 ? " = " + a + "/" + b : "") + "."));
+  return { titre: "Calculer " + calc, etapes, reponse: { num: x, den: y, brut: [n, D], negatif: false } };
+}
+
+/* ===== SECTION : Méthode 3 · prendre une fraction d’une quantité ===== */
+/* Les a/b de Q : on divise par b, puis on multiplie par a (si Q n’est pas multiple de b, on multiplie d’abord et on arrondit au centième). */
+function fpEtapesFracQte(a, b, Q) {
+  const etapes = [], calc = a + "/" + b + " de " + fm(Q);
+  etapes.push(fpEtape("J’écris le calcul", calc, "Je calcule " + calc + "."));
+  if (Q % b === 0) {
+    const q = Q / b, r = q * a;
+    etapes.push(fpEtape("Je divise par le dénominateur", fm(Q) + " ÷ " + b + " = " + fm(q), fm(Q) + " ÷ " + b + " = " + fm(q) + "."));
+    etapes.push(fpEtape("Je multiplie par le numérateur", fm(q) + " × " + a + " = " + fm(r), fm(q) + " × " + a + " = " + fm(r) + "."));
+    etapes.push(fpEtape("Je conclus", "Les " + a + "/" + b + " de " + fm(Q) + " font **" + fm(r) + "**.", "Les " + a + "/" + b + " de " + fm(Q) + " font " + fm(r) + "."));
+    etapes.push(fpEtape("Je vérifie", fm(r) + " ÷ " + a + " × " + b + " = " + fm(Q) + " ✓", "Vérification : " + fm(r) + " ÷ " + a + " × " + b + " = " + fm(Q) + "."));
+    return { titre: "Les " + a + "/" + b + " de " + fm(Q), etapes, reponse: { valeur: r, entier: true } };
+  }
+  /* cas où la division par le dénominateur ne tombe pas juste : on multiplie d’abord, puis on divise (résultat entier ou arrondi au centième) */
+  const X = Q * a, v = X / b, exact = X % b === 0, val = exact ? fm(v) : fpDec2(v), signe = exact ? " = " : " ≈ ";
+  etapes.push(fpEtape("Je remarque que " + fm(Q) + " n’est pas multiple de " + b, fm(Q) + " ÷ " + b + " ne tombe pas juste : je multiplie d’abord par le numérateur.", fm(Q) + " n’est pas multiple de " + b + " : je multiplie d’abord."));
+  etapes.push(fpEtape("Je multiplie par le numérateur", fm(Q) + " × " + a + " = " + fm(X), fm(Q) + " × " + a + " = " + fm(X) + "."));
+  etapes.push(fpEtape("Je divise par le dénominateur", fm(X) + " ÷ " + b + signe + val, fm(X) + " ÷ " + b + signe + val + (exact ? "." : " (arrondi au centième).")));
+  etapes.push(fpEtape("Je conclus", "Les " + a + "/" + b + " de " + fm(Q) + " font " + (exact ? "" : "environ ") + "**" + val + "**.", "Les " + a + "/" + b + " de " + fm(Q) + " font " + (exact ? "" : "environ ") + val + "."));
+  return { titre: "Les " + a + "/" + b + " de " + fm(Q), etapes, reponse: { valeur: v, entier: exact } };
+}
+
+/* ===== SECTION : Méthode 4 · multiplier deux fractions ===== */
+function fpEtapesMultFrac(a, b, c, d) {
+  const n = a * c, D = b * d, g = pgcd(n, D), x = n / g, y = D / g, calc = a + "/" + b + " × " + c + "/" + d, etapes = [];
+  etapes.push(fpEtape("J’écris le produit", calc, "Je calcule " + calc + "."));
+  etapes.push(fpEtape("Je multiplie les numérateurs", a + " × " + c + " = " + n, "Numérateurs : " + a + " × " + c + " = " + n + "."));
+  etapes.push(fpEtape("Je multiplie les dénominateurs", b + " × " + d + " = " + D, "Dénominateurs : " + b + " × " + d + " = " + D + "."));
+  etapes.push(fpEtape("J’écris la fraction obtenue", calc + " = " + n + "/" + D, calc + " = " + n + "/" + D + "."));
+  etapes.push(g > 1
+    ? fpEtape("Je simplifie", "En haut et en bas, je divise par " + g + " : " + n + " ÷ " + g + " = " + x + " et " + D + " ÷ " + g + " = " + y + ".", n + "/" + D + " = " + fpFr(x, y) + " : je divise en haut et en bas par " + g + ".")
+    : fpEtape("Je simplifie", n + " et " + D + " n’ont pas de diviseur commun, sauf 1 : la fraction est déjà **irréductible**.", n + "/" + D + " est déjà irréductible."));
+  etapes.push(fpEtape("Je conclus", "Résultat : **" + fpFr(x, y) + "**.", calc + " = " + fpFr(x, y) + "."));
+  return { titre: "Calculer " + calc, etapes, reponse: { num: x, den: y, brut: [n, D] } };
+}
+
+/* ===== SECTION : Exemple · une fraction d’une quantité, puis une fraction de cette fraction ===== */
+/* Q objets ; Léa en possède les a/b ; elle en a « utilisé » les c/d (verbe : « lus », « échangés »…). Q est un multiple de b × d. */
+function fpEtapesDeuxFractions(Q, a, b, c, d, objets, participe) {
+  const P = Q / b * a, L = P / d * c, n = a * c, D = b * d, g = pgcd(n, D), x = n / g, y = D / g, etapes = [];
+  etapes.push(fpEtape("Je calcule la première fraction de " + Q, Q + " ÷ " + b + " × " + a + " = " + (Q / b) + " × " + a + " = " + P, "Les " + a + "/" + b + " de " + Q + " : " + Q + " ÷ " + b + " = " + (Q / b) + ", puis " + (Q / b) + " × " + a + " = " + P + " " + objets + "."));
+  etapes.push(fpEtape("Je calcule la seconde fraction de " + P, P + " ÷ " + d + " × " + c + " = " + (P / d) + " × " + c + " = " + L, "Les " + c + "/" + d + " de " + P + " : " + P + " ÷ " + d + " = " + (P / d) + ", puis " + (P / d) + " × " + c + " = " + L + " " + objets + " " + participe + "."));
+  etapes.push(fpEtape("Je multiplie les fractions", c + "/" + d + " × " + a + "/" + b + " = " + n + "/" + D, "Fraction de la série : " + c + "/" + d + " × " + a + "/" + b + " = " + n + "/" + D + "."));
+  etapes.push(g > 1
+    ? fpEtape("Je simplifie", n + "/" + D + " = " + fpFr(x, y) + " (je divise en haut et en bas par " + g + ").", n + "/" + D + " = " + fpFr(x, y) + " : je divise en haut et en bas par " + g + ".")
+    : fpEtape("Je simplifie", n + " et " + D + " n’ont pas de diviseur commun, sauf 1 : la fraction est **irréductible**.", n + "/" + D + " est déjà irréductible."));
+  etapes.push(fpEtape("Je vérifie", Q + " ÷ " + y + " × " + x + " = " + (Q / y) + " × " + x + " = " + L + " ✓", "Vérification : " + Q + " ÷ " + y + " × " + x + " = " + L + ", comme dans le premier calcul."));
+  etapes.push(fpEtape("Je conclus", "**" + L + " " + objets + "** " + participe + ", soit les **" + fpFr(x, y) + "** de la série.", "Il y a " + L + " " + objets + " " + participe + ", soit " + fpFr(x, y) + " de la série."));
+  return { titre: "Fraction d’une quantité, puis produit de fractions", etapes, reponse: { possedes: P, utilises: L, num: x, den: y } };
+}
+
+/* ===== SECTION : Méthode 5 · produit et quotient de puissances de 10 ===== */
+/* 10^m × 10^n et 10^m ÷ 10^n (tout en LaTeX : un exposant peut être négatif) */
+function fpEtapesPuissances(m, n) {
+  const S = m + n, Q = m - n, etapes = [];
+  const valeur = e => e >= 0 ? (e <= 12 ? " Soit " + fm(Math.pow(10, e)) + "." : "") : (-e <= 8 ? " Soit " + "0," + "0".repeat(-e - 1) + "1." : "");
+  etapes.push(fpEtape("J’écris les deux calculs", "$10^{" + m + "}\\times10^{" + n + "}$ et $10^{" + m + "}\\div10^{" + n + "}$.", "Je calcule $10^{" + m + "}\\times10^{" + n + "}$ et $10^{" + m + "}\\div10^{" + n + "}$."));
+  etapes.push(fpEtape("Produit : j’additionne les exposants", "$10^{" + m + "}\\times10^{" + n + "}=10^{" + m + "+" + n + "}=10^{" + S + "}$." + valeur(S), "$10^{" + m + "}\\times10^{" + n + "}=10^{" + m + "+" + n + "}=10^{" + S + "}$." + valeur(S)));
+  etapes.push(fpEtape("Quotient : je soustrais les exposants", "$10^{" + m + "}\\div10^{" + n + "}=10^{" + m + "-" + n + "}=10^{" + Q + "}$." + valeur(Q), "$10^{" + m + "}\\div10^{" + n + "}=10^{" + m + "-" + n + "}=10^{" + Q + "}$." + valeur(Q)));
+  etapes.push(fpEtape("Je regarde le signe de l’exposant", Q >= 0 ? "L’exposant du quotient est positif ou nul : le résultat est supérieur ou égal à 1." : "L’exposant du quotient est négatif : le résultat est plus petit que 1.",
+    Q >= 0 ? "Le quotient vaut au moins 1." : "Le quotient est plus petit que 1."));
+  return { titre: "Produit et quotient de $10^{" + m + "}$ et $10^{" + n + "}$", etapes, reponse: { produit: S, quotient: Q } };
+}
+
+/* ===== SECTION : Méthode 6 et exemple · écriture scientifique ===== */
+/* Nombre M × 10^(n − k) : M s’écrit avec k + 1 chiffres (mantisse a = M / 10^k, avec 1 ≤ a < 10). n ≥ 0 : grand nombre ; n < 0 : petit nombre. */
+function fpEtapesSciNombre(M, k, n) {
+  const grand = n >= 0, dec = fpDecimal(M, k, n), decTex = fpTexDecimal(M, k, n), mTex = fpTexMant(M, k), mTxt = fpTxtMant(M, k), etapes = [];
+  etapes.push(fpEtape("J’écris le nombre en entier", dec, "Le nombre est " + dec + "."));
+  etapes.push(fpEtape("Je place la virgule après le premier chiffre non nul", "Je garde le premier chiffre non nul, puis la virgule : **" + mTxt + "**.", "La virgule se place après le premier chiffre non nul : " + mTxt + "."));
+  etapes.push(grand
+    ? fpEtape("Je compte les rangs", "La virgule a reculé de " + n + (n > 1 ? " rangs" : " rang") + " : l’exposant est **" + n + "**.", "La virgule a reculé de " + n + (n > 1 ? " rangs" : " rang") + " : l’exposant est " + n + ".")
+    : fpEtape("Je compte les rangs", "La virgule s’est déplacée de " + (-n) + (-n > 1 ? " rangs" : " rang") + " vers la droite : l’exposant est négatif, **−" + (-n) + "**.", "La virgule s’est déplacée de " + (-n) + (-n > 1 ? " rangs" : " rang") + " vers la droite : l’exposant est −" + (-n) + "."));
+  const ecr = "$" + decTex + "=" + mTex + "\\times10^{" + n + "}$";
+  etapes.push(fpEtape("J’écris le nombre", ecr, ecr));
+  etapes.push(fpEtape("Je vérifie", "$1\\le" + mTex + "<10$ ✓ : il y a un seul chiffre non nul avant la virgule.", "$1\\le" + mTex + "<10$ : un seul chiffre non nul avant la virgule."));
+  return { titre: "Écriture scientifique de " + dec, etapes, reponse: { mantisse: mTxt, exposant: n, M, k } };
+}
+/* Méthode : N entier de 10 chiffres ou plus petit (N ≥ 10) → M, k, n puis étapes */
+function fpEtapesSciEntier(N) {
+  const s = String(N), reste = s.slice(1).replace(/0+$/, "");
+  return fpEtapesSciNombre(Number(s[0] + reste), reste.length, s.length - 1);
+}
+
+/* ===== SECTION : Exemple · préfixes et puissances de 10 (débit en Mbit/s pendant une heure) ===== */
+function fpEtapesDebit(d) {
+  const R = d * 36 / 10, etapes = [];
+  etapes.push(fpEtape("Je convertis le préfixe", "$1\\,\\text{Mbit}=10^{6}\\,\\text{bits}$, donc $" + d + "\\,\\text{Mbit}=" + d + "\\times10^{6}\\,\\text{bits}$.", "Méga veut dire million : $" + d + "\\,\\text{Mbit}=" + d + "\\times10^{6}\\,\\text{bits}$."));
+  etapes.push(fpEtape("Je convertis la durée", "$1\\,\\text{h}=3\\,600\\,\\text{s}=3{,}6\\times10^{3}\\,\\text{s}$.", "Une heure dure 3 600 secondes : $1\\,\\text{h}=3{,}6\\times10^{3}\\,\\text{s}$."));
+  etapes.push(fpEtape("Je multiplie les nombres", d + " × 3,6 = " + R, "Je multiplie les nombres : " + d + " × 3,6 = " + R + "."));
+  etapes.push(fpEtape("J’additionne les exposants", "10" + sup(6) + " × 10" + sup(3) + " = 10" + sup(9), "J’additionne les exposants : 10" + sup(6) + " × 10" + sup(3) + " = 10" + sup(9) + "."));
+  etapes.push(fpEtape("Je conclus", "$" + d + "\\times10^{6}\\times3{,}6\\times10^{3}=" + R + "\\times10^{9}\\,\\text{bits}$, soit **" + R + " gigabits**.", "$" + d + "\\times10^{6}\\times3{,}6\\times10^{3}=" + R + "\\times10^{9}\\,\\text{bits}$, soit " + R + " gigabits."));
+  return { titre: "Débit de " + d + " Mbit/s pendant 1 heure", etapes, reponse: { gigabits: R } };
+}
+
+/* ===== SECTION : Exemple · comparer deux grands nombres (combien de fois plus ?) ===== */
+/* A = a × 10^p et B = b × 10^q, avec a = b × m (m entier) : le rapport vaut m × 10^(p − q) */
+function fpEtapesComparer(a, p, b, q) {
+  const m = a / b, e = p - q, fois = m * Math.pow(10, e), A = a * Math.pow(10, p), B = b * Math.pow(10, q), etapes = [];
+  const sA = "$" + fpTexNb(A) + "=" + a + "\\times10^{" + p + "}$", sB = "$" + fpTexNb(B) + "=" + b + "\\times10^{" + q + "}$";
+  etapes.push(fpEtape("J’écris chaque nombre en écriture scientifique", sA + " ; " + sB + ".", sA + " et " + sB + "."));
+  const div = "$\\dfrac{" + a + "\\times10^{" + p + "}}{" + b + "\\times10^{" + q + "}}=\\dfrac{" + a + "}{" + b + "}\\times10^{" + p + "-" + q + "}=" + m + "\\times10^{" + e + "}$";
+  etapes.push(fpEtape("Pour savoir « combien de fois plus », je divise", div + ".", "Je divise : " + div + "."));
+  etapes.push(fpEtape("Je calcule la valeur", "$" + m + "\\times10^{" + e + "}=" + fpTexNb(fois) + "$.", "$" + m + "\\times10^{" + e + "}=" + fpTexNb(fois) + "$."));
+  etapes.push(fpEtape("Je conclus", "Le premier nombre est **" + fm(fois) + " fois** plus grand que le second.", "Le premier nombre est " + fm(fois) + " fois plus grand que le second."));
+  return { titre: "Combien de fois plus ?", etapes, reponse: { fois } };
+}
+
+/*
+  Projet : Réviser (chapitre 2 : exemples)  ·  Version : 1.0.0  ·  Date : 02/12/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Générateurs des exemples du chapitre 2 (nombres tirés au hasard, solution rédigée). Utilise qcm_core.js (entre, tirer), maths.js et etapes.js.
+*/
+"use strict";
+
+/* ===== SECTION : Tirages ===== */
+/* Deux fractions irréductibles a/b et c/d de dénominateurs différents (choisis dans une liste de petits dénominateurs) */
+function fpDeuxFractions(r, soustraction) {
+  for (;;) {
+    const b = tirer(r, [2, 3, 4, 5, 6, 8, 10, 12]), d = tirer(r, [2, 3, 4, 5, 6, 8, 10, 12]);
+    const a = entre(r, 1, b - 1), c = entre(r, 1, d - 1);
+    if (b === d || pgcd(a, b) !== 1 || pgcd(c, d) !== 1) continue;
+    const D = fpPpcm(b, d), n = soustraction ? a * D / b - c * D / d : a * D / b + c * D / d;
+    if (n <= 0 || n % D === 0 || (!soustraction && n > 2 * D)) continue;
+    return { a, b, c, d };
+  }
+}
+/* Mises en situation : [phrase de départ, objets, verbe 1 (accord), participe] */
+const FP_CONTEXTES = [
+  ["Une série de manga compte", "tomes", "possède", "lus"],
+  ["Une collection compte", "cartes", "possède", "échangées"],
+  ["Une boîte contient", "billes", "garde", "rouges"]
+];
+
+/* ===== SECTION : Fabrique des exemples ===== */
+Object.assign(GENERATEURS_EX, {
+  addition: r => { const t = fpDeuxFractions(r, false);
+    return { enonce: "Calcule **" + t.a + "/" + t.b + " + " + t.c + "/" + t.d + "** et donne le résultat sous forme irréductible.", res: fpEtapesAddSous(t.a, t.b, t.c, t.d, "+") }; },
+  soustraction: r => { let t = fpDeuxFractions(r, true);
+    return { enonce: "Calcule **" + t.a + "/" + t.b + " − " + t.c + "/" + t.d + "** et donne le résultat sous forme irréductible.", res: fpEtapesAddSous(t.a, t.b, t.c, t.d, "−") }; },
+  fracqte: r => {
+    const b = tirer(r, [2, 3, 4, 5]), d = tirer(r, [2, 3, 4, 5]), a = entre(r, 1, b - 1), c = entre(r, 1, d - 1), k = entre(r, 2, Math.floor(200 / (b * d))), Q = b * d * k, ctx = tirer(r, FP_CONTEXTES);
+    return { enonce: ctx[0] + " **" + Q + " " + ctx[1] + "**. Léa en " + ctx[2] + " les **" + a + "/" + b + "**, et **" + c + "/" + d + "** de ses " + ctx[1] + " sont " + ctx[3] + ". Combien de " + ctx[1] + " sont " + ctx[3] + " ? Quelle fraction du total cela fait-il ?",
+      res: fpEtapesDeuxFractions(Q, a, b, c, d, ctx[1], ctx[3]) }; },
+  debit: r => { const d = tirer(r, [5, 10, 15, 20, 25, 30]);
+    return { enonce: "Un service de streaming recommande un débit de **" + d + " Mbit/s**. Combien de gigabits (Gbit) sont transmis en **1 heure** ?", res: fpEtapesDebit(d) }; },
+  scientifique: r => {
+    const k = entre(r, 0, 1), M = k ? entre(r, 11, 99) : entre(r, 1, 9);
+    if (M % 10 === 0) return GENERATEURS_EX.scientifique(r);
+    const petit = r() < 0.3, n = petit ? -entre(r, 3, 6) : entre(r, 5, 11);
+    return { enonce: "Écris **" + fpDecimal(M, k, n) + "** en écriture scientifique.", res: fpEtapesSciNombre(M, k, n) }; },
+  comparer: r => {
+    const b = tirer(r, [2, 3, 4]), m = tirer(r, b === 2 ? [2, 3, 4] : b === 3 ? [2, 3] : [2]), a = b * m, q = entre(r, 4, 8), p = q + entre(r, 1, 4), ct = tirer(r, [["vidéo", "vues"], ["application", "téléchargements"], ["série de manga", "exemplaires"]]);
+    return { enonce: "Une " + ct[0] + " compte **" + fm(a * Math.pow(10, p)) + "** " + ct[1] + ", une autre en compte **" + fm(b * Math.pow(10, q)) + "**. Combien de fois plus de " + ct[1] + " pour la première ?", res: fpEtapesComparer(a, p, b, q) }; }
+});
+EXEMPLES.push(
+  { cle: "addition", titre: "Additionner des fractions", methode: "addfrac" }, { cle: "soustraction", titre: "Soustraire des fractions", methode: "sousfrac" },
+  { cle: "fracqte", titre: "Fraction d’une quantité et produit", methode: "fracqte" }, { cle: "debit", titre: "Préfixes et puissances de 10", methode: "puissances" },
+  { cle: "scientifique", titre: "Écriture scientifique", methode: "scientifique" }, { cle: "comparer", titre: "Comparer deux grands nombres", methode: "scientifique" }
+);
+
+/*
+  Projet : Réviser (exemples rédigés)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Contenu : 5 exemples ; « Un autre exemple » change les nombres. La solution rédigée est celle que l’on écrirait sur la copie.
+*/
+
+/* ===== SECTION : Construction d’une carte d’exemple ===== */
+function carteExemple(ex, i) {
+  const carte = el("section", "carte exemple"); carte.id = "ex-" + ex.cle;
+  const h = el("h2"); h.appendChild(el("span", "numero", String(i + 1))); h.appendChild(document.createTextNode(" " + ex.titre)); carte.appendChild(h);
+  const corps = el("div"); carte.appendChild(corps);
+  /* Tire de nouveaux nombres et redessine l’énoncé et la solution */
+  function tirer() {
+    const e = GENERATEURS_EX[ex.cle](generateur((Date.now() ^ (i * 7919) ^ Math.floor(Math.random() * 1e9)) >>> 0));
+    corps.textContent = "";
+    const enonce = el("div", "exemples"); enonce.appendChild(el("span", "etiquette", "ÉNONCÉ")); enonce.appendChild(rt("p", null, e.enonce)); corps.appendChild(enonce);
+    const det = el("details", "solution"); det.appendChild(el("summary", null, "Voir la solution rédigée"));
+    const ct = el("div", "contenu"); const ol = el("ol", "redaction");
+    e.res.etapes.forEach(s => ol.appendChild(rt("li", null, s.p)));
+    ct.appendChild(ol);
+    const lien = el("p", "doux"); lien.appendChild(document.createTextNode("Méthode détaillée : ")); const a = el("a", null, "Méthodes pas à pas"); a.href = "../methodes/#m-" + (ex.methode || ex.cle); lien.appendChild(a);
+    ct.appendChild(lien); det.appendChild(ct); corps.appendChild(det);
+    const b = el("button", "btn clair", "Un autre exemple"); b.type = "button"; b.addEventListener("click", () => { tirer(); noterPage("exemples"); });
+    corps.appendChild(b);
+  }
+  tirer();
+  return carte;
+}
+
+/* ===== SECTION : Construction de la page ===== */
+(function () {
+  document.body.classList.add("p-exemples");
+  monterBarre("exemples", "Exemples · " + CHAP.court, "../../../");
+  const app = document.getElementById("app");
+  const tete = el("section", "entete-page");
+  tete.appendChild(el("span", "pastille", "Exemples · 3e Prépa-Métiers · Chapitre " + CHAP.n));
+  tete.appendChild(el("h1", null, "Exemples rédigés"));
+  tete.appendChild(el("p", null, "Cherche d’abord seul(e), puis ouvre la solution. Appuie sur « Un autre exemple » pour changer les nombres."));
+  app.appendChild(tete);
+  EXEMPLES.forEach((ex, i) => app.appendChild(carteExemple(ex, i)));
+  noterPage("exemples");
+  enregistrerHorsLigne("../../../sw.js");
+})();
+</script>
+</body>
+</html>

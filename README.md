@@ -1,4 +1,4 @@
-# Réviser en maths (version 1.2.1)
+# Réviser en maths (version 1.3.0)
 
 Pages de révision pour la voie professionnelle. Aujourd’hui : **3PM · chapitre 1 · Nombres entiers et arithmétique** (diviseurs, nombres premiers, décomposition, fractions irréductibles, lots identiques).
 
@@ -16,3 +16,9 @@ Les pages sont fabriquées par un script d’assemblage (hors dépôt) : chaque 
 Tom Rougeaud · Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic) · licence CC BY-NC 4.0.
 
 Formules : fractions, puissances et racines sont rendues en LaTeX avec **KaTeX** (dossier `katex/`, fichiers locaux, licence MIT, aucun CDN). Dans les textes : `$\dfrac{3}{4}$`, `$a = b \times k$`, ou simplement `3/4`, `2³`, `m²` (convertis automatiquement).
+
+## Version 1.3.0 : les 10 chapitres de 3PM
+- Chaque chapitre a sa couleur et ses 10 pages (fiche, glossaire, cartes flash, cours, méthodes, exemples, QCM, automatismes, questions types), à l’adresse `3pm/<chapitre>/` (pratique pour un tag NFC).
+- Chapitres : diviseurs, fractions-puissances, calcul-litteral, proportionnalite, fonctions, statistiques, probabilites, pythagore-trigo, echelles-thales, espace-transformations.
+- Questions et automatismes tirés au hasard : chaque réponse a été recalculée de façon indépendante sur plusieurs dizaines de milliers de tirages.
+- Calculs LaTeX : jamais coupés au milieu d’une étape ; trop larges, ils rétrécissent, puis passent sur plusieurs lignes coupées seulement avant « = » ou « ≈ ».

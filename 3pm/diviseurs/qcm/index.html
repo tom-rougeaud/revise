@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-h6lm1jmY+vkVO53Dtcsd1m126H4zW2KutGVdlLYAbcw='; style-src 'self' 'sha256-e1rEsWxphbD0iZGg7+OSRADWCHKSDxlK/Jie/PCumeI='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fIga1gLil9utqLUYOtMyanHVIC2F90zgqj9jKkRQX24='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
-<title>QCM interactif · Diviseurs</title>
+<title>QCM · Diviseurs</title>
 <!--
-  Projet : Réviser  ·  Version : 1.2.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -311,6 +311,10 @@ a.chap:hover, a.chap:focus-visible { transform: translateY(-3px) rotate(-.6deg);
 .mf { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; white-space: nowrap; padding: .12em 0; }
 /* Les blocs peuvent rétrécir : un long calcul défile dans son cadre au lieu d’élargir la page */
 main div, main section, main article, main li, main p, main details { min-width: 0; }
+/* Calcul trop large : plusieurs lignes, coupées seulement avant « = » ou « ≈ » (jamais à l’intérieur d’une étape) */
+.mf-multi { text-align: left; }
+.mf-ligne { display: block; white-space: nowrap; }
+.mf-suite { padding-left: 1.4em; }
 </style>
 </head>
 <body>
@@ -319,6 +323,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <script type="application/json" id="donnees">{}</script>
 <script src="../../../katex/katex.min.js"></script>
 <script>"use strict";
+const CHAP = {"n": 1, "slug": "diviseurs", "court": "Diviseurs"};
 /*
   Projet : Réviser (moteur de calcul et de rédaction pas à pas)  ·  Version : 1.0.0  ·  Date : 29/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
@@ -372,113 +377,11 @@ function liste(l) { return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ")
 /* Pluriel simple */
 function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
 
-/* ===== SECTION : Méthode 1 · critères de divisibilité ===== */
-/* Retourne les étapes rédigées pour reconnaître les diviseurs parmi 2, 3, 5, 9 et 10 */
-function etapesCriteres(n) {
-  const ch = String(n).split("").map(Number), dernier = ch[ch.length - 1], somme = ch.reduce((a, b) => a + b, 0);
-  const par2 = dernier % 2 === 0, par5 = dernier === 0 || dernier === 5, par10 = dernier === 0, par3 = somme % 3 === 0, par9 = somme % 9 === 0;
-  const ok = [];
-  if (par2) ok.push(2); if (par3) ok.push(3); if (par5) ok.push(5); if (par9) ok.push(9); if (par10) ok.push(10);
-  const e1 = [];
-  e1.push(par2 ? "pair : divisible par **2**" : "impair : pas divisible par 2");
-  e1.push(par5 ? "0 ou 5 : divisible par **5**" : "ni 0 ni 5 : pas divisible par 5");
-  e1.push(par10 ? "0 : divisible par **10**" : "pas 0 : pas divisible par 10");
-  const e2 = [par3 ? "**" + somme + "** est dans la table de 3 : divisible par **3**" : somme + " n’est pas dans la table de 3 : pas divisible par 3",
-              par9 ? somme + " est dans la table de 9 : divisible par **9**" : somme + " n’est pas dans la table de 9 : pas divisible par 9"];
-  return {
-    titre: "Critères de divisibilité de " + fm(n),
-    etapes: [
-      { t: "Je regarde le dernier chiffre", c: "Le dernier chiffre de " + fm(n) + " est **" + dernier + "**.", p: "Dernier chiffre " + dernier + " : " + e1.join(" ; ") + "." },
-      { t: "J’additionne les chiffres", c: ch.join(" + ") + " = **" + somme + "**", p: "Somme des chiffres : " + somme + ". " + e2.join(" ; ") + "." },
-      { t: "Je conclus", c: ok.length ? fm(n) + " est divisible par " + liste(ok.map(x => "**" + x + "**")) + "." : fm(n) + " n’est divisible ni par 2, ni par 3, ni par 5, ni par 9, ni par 10.",
-        p: ok.length ? fm(n) + " est divisible par " + liste(ok) + "." : fm(n) + " n’est divisible ni par 2, ni par 3, ni par 5, ni par 9, ni par 10." }
-    ],
-    reponse: { par2, par3, par5, par9, par10, liste: ok }
-  };
-}
-
-/* ===== SECTION : Méthode 2 · nombre premier ? ===== */
-/* Essaie les nombres premiers 2, 3, 5, 7… et s’arrête dès qu’un diviseur est trouvé ou que p × p dépasse n */
-function etapesPremier(n) {
-  if (n < 2) return { titre: fm(n) + " est-il premier ?", etapes: [{ t: "Je conclus", c: fm(n) + " n’est pas premier.", p: n === 1 ? "1 n’a qu’un seul diviseur, lui-même : il n’est pas premier." : n + " n’est pas premier." }], reponse: { premier: false } };
-  const etapes = []; let trouve = 0;
-  for (const p of premiersJusqua(Math.ceil(Math.sqrt(n)) + 30)) { /* un premier de plus que la racine : il fait dépasser n */
-    if (p * p > n) { etapes.push({ t: "Je m’arrête", c: p + " × " + p + " = **" + p * p + "** dépasse " + fm(n) + ".", p: "Je m’arrête : " + p + " × " + p + " = " + p * p + " dépasse " + fm(n) + "." }); break; }
-    if (n % p === 0) { trouve = p; etapes.push({ t: "J’essaie " + p, c: fm(n) + " ÷ " + p + " = **" + fm(n / p) + "**, le reste vaut 0.", p: fm(n) + " = " + p + " × " + fm(n / p) + " : la division tombe juste." }); break; }
-    etapes.push({ t: "J’essaie " + p, c: fm(n) + " ÷ " + p + " = " + fm(Math.floor(n / p)) + ", reste **" + n % p + "**.", p: "Avec " + p + " : reste " + n % p + "." });
-  }
-  const premier = !trouve;
-  etapes.push({ t: "Je conclus", c: premier ? fm(n) + " n’a que deux diviseurs, 1 et " + fm(n) + " : il est **premier**." : fm(n) + " = " + trouve + " × " + fm(n / trouve) + " : il a d’autres diviseurs, il n’est **pas premier**.",
-    p: premier ? fm(n) + " n’a que deux diviseurs, 1 et lui-même : il est premier." : fm(n) + " = " + trouve + " × " + fm(n / trouve) + " : il n’est pas premier." });
-  return { titre: fm(n) + " est-il premier ?", etapes, reponse: { premier, facteur: trouve } };
-}
-
-/* ===== SECTION : Méthode 3 · décomposition en facteurs premiers ===== */
-/* Divisions successives par 2, 3, 5, 7… jusqu’à obtenir 1 */
-function etapesDecomposer(n) {
-  const etapes = []; let m = n; const fact = decomp(n);
-  if (n < 2) return { titre: "Décomposer " + n, etapes: [{ t: "Je conclus", c: n + " ne se décompose pas.", p: n + " ne se décompose pas." }], reponse: { texte: String(n) } };
-  fact.forEach(([p, e]) => {
-    const lignes = [];
-    for (let i = 0; i < e; i++) { lignes.push(fm(m) + " ÷ " + p + " = " + fm(m / p)); m /= p; }
-    etapes.push({ t: "Je divise par " + p + (e > 1 ? " tant que c’est possible" : ""), c: lignes.join(" ; "),
-      p: "Je divise par " + p + " : " + lignes.join(" ; ") + "." + (e > 1 ? " Cela fait " + pl(e, "fois") + " le facteur " + p + "." : "") });
-  });
-  etapes.push({ t: "Je m’arrête à 1", c: "Le quotient vaut **1** : la décomposition est finie.", p: "J’arrive à 1 : je m’arrête." });
-  const texte = decTxt(n), prod = fact.map(([p, e]) => p ** e);
-  const verif = fact.some(([, e]) => e > 1) ? prod.join(" × ") + " = " + fm(n) : decDev(n) + " = " + fm(n);
-  etapes.push({ t: "J’écris avec les exposants", c: fm(n) + " = **" + texte + "**", p: fm(n) + " = " + decDev(n) + ", soit " + fm(n) + " = " + texte + "." });
-  etapes.push({ t: "Je vérifie", c: verif + " ✓", p: "Vérification : " + verif + "." });
-  return { titre: "Décomposer " + fm(n), etapes, reponse: { texte, facteurs: fact } };
-}
-
-/* ===== SECTION : Méthode 4 · fraction irréductible ===== */
-function etapesFraction(a, b) {
-  const g = pgcd(a, b), p = a / g, q = b / g, fa = decomp(a), fb = decomp(b);
-  const commun = [];
-  fa.forEach(([x, e]) => { const o = fb.find(y => y[0] === x); if (o) commun.push([x, Math.min(e, o[1])]); });
-  const comTxt = commun.length ? commun.map(([x, e]) => e > 1 ? x + sup(e) : String(x)).join(" × ") : "aucun";
-  const etapes = [
-    { t: "Je décompose le numérateur", c: fm(a) + " = " + (a === 1 ? "1" : decTxt(a)), p: "Numérateur : " + fm(a) + " = " + (a === 1 ? "1" : decTxt(a)) + "." },
-    { t: "Je décompose le dénominateur", c: fm(b) + " = " + decTxt(b), p: "Dénominateur : " + fm(b) + " = " + decTxt(b) + "." },
-    { t: "Je repère les facteurs communs", c: g > 1 ? "Facteurs communs : **" + comTxt + " = " + fm(g) + "**" : "Aucun facteur commun, sauf 1.", p: g > 1 ? "Facteurs communs : " + comTxt + " = " + fm(g) + "." : "Aucun facteur commun, sauf 1." }
-  ];
-  if (g > 1) {
-    etapes.push({ t: "Je divise en haut et en bas", c: "{{" + fm(a) + " ÷ " + fm(g) + "/" + fm(b) + " ÷ " + fm(g) + "}} = {{" + fm(p) + "/" + fm(q) + "}}", p: fm(a) + " ÷ " + fm(g) + " = " + fm(p) + " et " + fm(b) + " ÷ " + fm(g) + " = " + fm(q) + "." });
-    etapes.push({ t: "Je conclus", c: "{{" + fm(a) + "/" + fm(b) + "}} = **{{" + fm(p) + "/" + fm(q) + "}}**, irréductible : " + fm(p) + " et " + fm(q) + " n’ont plus de diviseur commun, sauf 1.", p: fm(a) + "/" + fm(b) + " = " + fm(p) + "/" + fm(q) + ". Cette fraction est irréductible." });
-  } else {
-    etapes.push({ t: "Je conclus", c: "{{" + fm(a) + "/" + fm(b) + "}} est déjà **irréductible**.", p: fm(a) + "/" + fm(b) + " est déjà irréductible." });
-  }
-  return { titre: "Simplifier " + fm(a) + "/" + fm(b), etapes, reponse: { pgcd: g, num: p, den: q, irreductible: g === 1 } };
-}
-
-/* ===== SECTION : Méthode 5 · lots identiques (plus grand diviseur commun) ===== */
-/* noms = [« cartes promo », « badges »] */
-function etapesLots(a, b, noms) {
-  const na = (noms && noms[0]) || "objets", nb = (noms && noms[1]) || "objets";
-  const da = diviseurs(a), db = diviseurs(b), com = da.filter(x => b % x === 0), g = com[com.length - 1];
-  return {
-    titre: "Lots identiques avec " + fm(a) + " " + na + " et " + fm(b) + " " + nb,
-    etapes: [
-      { t: "J’écris les diviseurs de " + fm(a), c: "Diviseurs de " + fm(a) + " : " + da.map(fm).join(", ") + ".", p: "Diviseurs de " + fm(a) + " : " + da.map(fm).join(", ") + "." },
-      { t: "J’écris les diviseurs de " + fm(b), c: "Diviseurs de " + fm(b) + " : " + db.map(fm).join(", ") + ".", p: "Diviseurs de " + fm(b) + " : " + db.map(fm).join(", ") + "." },
-      { t: "Je repère les diviseurs communs", c: "Diviseurs communs : " + com.map(fm).join(", ") + ".", p: "Les diviseurs communs sont " + liste(com.map(fm)) + "." },
-      { t: "Je prends le plus grand", c: "Le plus grand est **" + fm(g) + "**.", p: "Le plus grand diviseur commun est " + fm(g) + " : c’est le nombre maximal de lots." },
-      { t: "Je calcule le contenu d’un lot", c: fm(a) + " ÷ " + fm(g) + " = **" + fm(a / g) + "** " + na + " ; " + fm(b) + " ÷ " + fm(g) + " = **" + fm(b / g) + "** " + nb + ".",
-        p: "Chaque lot contient " + fm(a) + " ÷ " + fm(g) + " = " + fm(a / g) + " " + na + " et " + fm(b) + " ÷ " + fm(g) + " = " + fm(b / g) + " " + nb + "." }
-    ],
-    reponse: { pgcd: g, a: a / g, b: b / g, communs: com }
-  };
-}
-
-/* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
-if (typeof module !== "undefined") module.exports = { pgcd, diviseurs, estPremier, decomp, premiersJusqua, sup, fm, decTxt, decDev, liste, pl, etapesCriteres, etapesPremier, etapesDecomposer, etapesFraction, etapesLots };
-
 /*
   Projet : Réviser (générateur de questions du QCM)  ·  Version : 1.0.0  ·  Date : 29/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
-  Rôle : fabrique des questions à nombres tirés au hasard. Chaque mauvaise réponse correspond à une erreur type
+  Rôle (cœur commun à tous les chapitres) : fabrique des questions à nombres tirés au hasard. Chaque mauvaise réponse correspond à une erreur type
   et renvoie un message qui explique l’erreur. Les 6 premiers modèles reprennent la famille
   « Multiples, diviseurs, nombres premiers » de Flash Maths ; les autres viennent des exercices du manuel de 3e.
   Dépend de maths.js (pgcd, diviseurs, estPremier, decomp, decTxt, fm…).
@@ -495,11 +398,8 @@ function melanger(r, l) { const t = l.slice(); for (let i = t.length - 1; i > 0;
 function tirerN(r, l, n) { return melanger(r, l).slice(0, n); }
 const uniques = l => { const vus = {}; return l.filter(x => { const k = String(x.v); if (vus[k]) return false; vus[k] = 1; return true; }); };
 
-/* Thèmes du QCM (clé, libellé) */
-const THEMES = [
-  ["div", "Multiples et diviseurs"], ["crit", "Critères de divisibilité"], ["prem", "Nombres premiers"],
-  ["dec", "Décomposition en facteurs premiers"], ["frac", "Fractions irréductibles"], ["lots", "Lots identiques et PGCD"]
-];
+/* Thèmes du QCM : chaque chapitre les ajoute avec THEMES.push([clé, libellé], …) */
+const THEMES = [];
 
 /* Fabrique une question : bonne réponse + mauvaises réponses {v: texte, e: message d’erreur} */
 function question(theme, enonce, bonne, mauvaises, explication) {
@@ -512,9 +412,357 @@ function vraiFaux(theme, enonce, estVrai, explication) {
   return { theme, q: enonce, vf: true, choix: [{ v: "Vrai", ok: estVrai, e: estVrai ? "" : explication }, { v: "Faux", ok: !estVrai, e: !estVrai ? "" : explication }], expl: explication };
 }
 
-/* ===== SECTION : Modèles de questions ===== */
+/* ===== SECTION : Registre des modèles (chaque chapitre ajoute les siens avec modele(…)) ===== */
 const MODELES = [];
 function modele(theme, id, fabrique) { MODELES.push({ theme, id, fabrique }); }
+
+/* ===== SECTION : Fabrication d’une série ===== */
+/* Retourne n questions différentes. theme = clé d’un thème, ou « tous » pour mélanger les 6 thèmes. */
+function fabriquerSerie(graine, theme, n) {
+  const r = generateur(graine), liste = [], vus = {};
+  const modeles = theme === "tous" ? MODELES : MODELES.filter(m => m.theme === theme);
+  let ordre = [], garde = 0;
+  while (liste.length < n && garde++ < 600) {
+    if (!ordre.length) ordre = theme === "tous" ? melanger(r, THEMES.map(t => t[0])).map(t => tirer(r, modeles.filter(m => m.theme === t))) : melanger(r, modeles);
+    const m = ordre.shift(), q = m.fabrique(r);
+    const cle = q ? q.q + "|" + q.choix.map(c => c.v).sort().join(",") : ""; /* même énoncé mais autres nombres : accepté */
+    if (!q || vus[cle]) continue;
+    vus[cle] = 1;
+    q.id = m.id;
+    q.choix = q.vf ? q.choix : melanger(r, q.choix.slice(0, 4));
+    liste.push(q);
+  }
+  return liste;
+}
+
+/* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
+if (typeof module !== "undefined") module.exports = { generateur, MODELES, THEMES, fabriquerSerie };
+
+/* ============================================================
+   Projet : Maths en LaTeX (KaTeX embarqué)  ·  Version : 1.1.0  ·  Date : 01/12/2026
+   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+   Rôle : dans les éléments de classe « mt », transforme le texte en formules LaTeX affichées par KaTeX (fichiers locaux, aucun CDN) :
+     - $…$                : LaTeX écrit à la main, ex. $\dfrac{3}{4}$, $\sqrt{49}$, $2^{5}\times 5^{2}$ ;
+     - a/b (entiers)      : fraction ;
+     - 2³ × 3² , m² , x²  : puissances ;
+     - √49                : racine carrée.
+   Si KaTeX ne se charge pas, le texte reste affiché tel quel. Aucun innerHTML : KaTeX construit des éléments.
+   ============================================================ */
+"use strict";
+(function () {
+  const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  /* Une puissance ou un produit de puissances : « 2³ × 3² », « m² », « x² » */
+  const PUIS = "[A-Za-z0-9]+[" + SUP + "]+(?: [×·] [A-Za-z0-9]+[" + SUP + "]*)*";
+  /* Un nombre : 1 350 (milliers), 3,5 (décimal), 12 */
+  const NB = "\\d{1,3}(?:[\\s\\u00a0\\u202f]\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?";
+  /* Unité facultative collée au nombre (cm², kg, %, €…) */
+  const UN = "(?:[\\s\\u00a0]?(?:mm|cm|dm|km|m|kg|g|cL|mL|L|min|h|s|€|%|°)[" + SUP + "]*(?![A-Za-zÀ-ÿ’']))?";
+  /* Un terme de calcul : fraction a/b, puissance 3², nombre (avec unité), ou lettre seule (a, b, k, x…) ; parenthèses autorisées */
+  const TERME = "\\(*(?:\\d+/\\d+|(?:" + NB + ")[" + SUP + "]*" + UN + "|[A-Za-z][" + SUP + "]*|…)\\)*";
+  /* Un opérateur entouré d’espaces */
+  const OPER = "[\\s\\u00a0]+(?:×|÷|\\+|−|=|≤|≥|≈|·)[\\s\\u00a0]+";
+  /* Un calcul entier : au moins deux termes reliés par des opérateurs (« 360 = 2³ × 3² × 5 », « a = b × k ») */
+  const UN_CALCUL = TERME + "(?:" + OPER + TERME + ")+";
+  /* Une liste de calculs séparés par des virgules (« 1 × 36, 2 × 18, 3 × 12 ») reste une seule formule */
+  const CALCUL = UN_CALCUL + "(?:,[\\s\\u00a0]+" + UN_CALCUL + ")*";
+  /* Motif général : 1 = LaTeX libre ; 2-3 = {{a/b}} ; 4 = calcul entier ; 5-6 = a/b ; 7 = puissances ; 8 = racine */
+  const MOTIF = new RegExp("\\$([^$]+)\\$|\\{\\{([^}/]+)/([^}]+)\\}\\}|(?<![\\wÀ-ÿ])(" + CALCUL + ")(?![\\wÀ-ÿ])|(?<![\\d/])(\\d+)/(\\d+)(?![\\d/])|(" + PUIS + ")|√(\\d+)", "g");
+  const UNITES = /^(mm|cm|dm|m|km|ha)$/;
+  /* Exposant en chiffres Unicode → entier ASCII */
+  const exposant = s => s.replace(new RegExp("[" + SUP + "]", "g"), c => String(SUP.indexOf(c)));
+  /* Un terme « base + exposant » → LaTeX ; les unités (m², cm³…) restent droites */
+  function terme(t) {
+    const m = t.match(new RegExp("^([A-Za-z0-9]+?)([" + SUP + "]*)$")); if (!m) return t;
+    const b = UNITES.test(m[1]) ? "\\mathrm{" + m[1] + "}" : m[1];
+    return m[2] ? b + "^{" + exposant(m[2]) + "}" : b;
+  }
+  /* × et ÷ du texte → commandes LaTeX (dans les fractions écrites {{a ÷ d/b ÷ d}}) */
+  const symboles = t => t.replace(/×/g, "\\times ").replace(/÷/g, "\\div ").replace(/−/g, "-");
+  /* Un calcul entier du texte → une seule expression LaTeX (rien ne reste en texte ordinaire dans le calcul) */
+  function calcul(t) {
+    let x = t.replace(/(\d+)\/(\d+)/g, "\\dfrac{$1}{$2}");
+    x = x.replace(new RegExp("([\\d" + SUP + "])[\\s\\u00a0]?(mm|cm|dm|km|m|kg|g|cL|mL|L|min|h|s)([" + SUP + "]*)(?![A-Za-zÀ-ÿ’'])", "g"), (_, d, u, e) => d + "\\,\\mathrm{" + u + "}" + (e ? "^{" + exposant(e) + "}" : ""));
+    x = x.replace(/(\d)[\s\u00a0]?%/g, "$1\\,\\%").replace(/(\d)[\s\u00a0]?€/g, "$1\\,\\text{€}").replace(/(\d)[\s\u00a0]?°/g, "$1^{\\circ}");
+    x = x.replace(new RegExp("([A-Za-z0-9)])([" + SUP + "]+)", "g"), (_, b, e) => b + "^{" + exposant(e) + "}");
+    x = x.replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g, "$1\\,").replace(/(\d),(\d)/g, "$1{,}$2").replace(/,[\s\u00a0]+/g, ",\\;").replace(/…/g, "\\ldots ");
+    return symboles(x).replace(/·/g, "\\cdot ").replace(/≤/g, "\\leq ").replace(/≥/g, "\\geq ").replace(/≈/g, "\\approx ").replace(/[\s\u00a0]+/g, " ");
+  }
+  /* Découpe un texte en morceaux : { txt } ou { tex } */
+  function convertir(texte) {
+    const out = []; let dernier = 0, m; MOTIF.lastIndex = 0;
+    while ((m = MOTIF.exec(texte))) {
+      let tex;
+      if (m[1] != null) tex = m[1];
+      else if (m[4] != null) tex = calcul(m[4]);
+      else if (m[2] != null) tex = "\\dfrac{" + symboles(m[2]) + "}{" + symboles(m[3]) + "}";
+      else if (m[5] != null) tex = "\\dfrac{" + m[5] + "}{" + m[6] + "}";
+      else if (m[7] != null) tex = m[7].split(/ ([×·]) /).map(x => x === "×" ? "\\times" : x === "·" ? "\\cdot" : terme(x)).join(" ");
+      else tex = "\\sqrt{" + m[8] + "}";
+      if (m.index > dernier) out.push({ txt: texte.slice(dernier, m.index) });
+      out.push({ tex }); dernier = MOTIF.lastIndex;
+    }
+    if (dernier < texte.length) out.push({ txt: texte.slice(dernier) });
+    return out;
+  }
+  /* Affiche les formules dans les éléments « .mt » de la racine ; avec tout = true, dans tout le texte de la racine
+     (sauf champs, figures SVG et éléments « .nomath »). Sans effet si déjà fait ou si KaTeX est absent. */
+  function rendre(racine, tout) {
+    if (typeof window === "undefined" || !window.katex || !racine) return;
+    (tout ? [racine] : racine.querySelectorAll(".mt")).forEach(zone => {
+      const noeuds = [], tw = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) { const n = tw.currentNode; if (!n.parentNode.closest(".katex, svg, .nomath, input, textarea, script, style")) noeuds.push(n); }
+      noeuds.forEach(n => {
+        const parts = convertir(n.nodeValue); if (!parts.some(p => p.tex != null)) return;
+        const frag = document.createDocumentFragment();
+        parts.forEach(p => {
+          if (p.tex == null) { frag.appendChild(document.createTextNode(p.txt)); return; }
+          const s = document.createElement("span"); s.className = "mf"; s.dataset.tex = p.tex;
+          try { window.katex.render(p.tex.replace(/\\text\{€\}/g, "\\text{@}"), s, { throwOnError: false, strict: "ignore", displayMode: false }); /* KaTeX n’a pas de glyphe « € » : on rend « @ » puis on remplace le caractère dans l’affichage (évite un avertissement console) */
+            if (p.tex.indexOf("€") >= 0) { const t2 = document.createTreeWalker(s.querySelector(".katex-html") || s, NodeFilter.SHOW_TEXT); while (t2.nextNode()) t2.currentNode.nodeValue = t2.currentNode.nodeValue.replace(/@/g, "€"); }
+          } catch (e) { s.textContent = p.tex; }
+          frag.appendChild(s);
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    });
+    ajuster(racine);
+  }
+  /* Coupe un calcul LaTeX aux signes « = » et « ≈ » du premier niveau (jamais à l’intérieur d’une étape) : renvoie la liste des lignes */
+  function lignesCalcul(tex) {
+    const out = []; let prof = 0, deb = 0, i = 0;
+    while (i < tex.length) {
+      const c = tex[i];
+      if (c === "{") prof++; else if (c === "}") prof--;
+      else if (prof === 0 && (c === "=" || tex.startsWith("\\approx", i)) && i > deb) { out.push(tex.slice(deb, i)); deb = i; if (c !== "=") i += 6; }
+      i++;
+    }
+    out.push(tex.slice(deb)); return out;
+  }
+  /* Met un calcul trop large sur plusieurs lignes, coupées uniquement avant « = » ou « ≈ » (une étape n’est jamais coupée) */
+  function empiler(e) {
+    const l = lignesCalcul(e.dataset.tex || ""); if (l.length < 2) return;
+    e._orig = Array.from(e.childNodes); e.textContent = ""; /* on garde les nœuds (pas de innerHTML : la politique de sécurité refuse les styles recopiés en texte) */ e.classList.add("mf-multi");
+    l.forEach((t, k) => {
+      const d = document.createElement("span"); d.className = "mf-ligne" + (k ? " mf-suite" : "");
+      try { window.katex.render(t.replace(/\\text\{€\}/g, "\\text{@}"), d, { throwOnError: false, strict: "ignore", displayMode: false }); } catch (x) { d.textContent = t; }
+      if (t.indexOf("€") >= 0) { const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); while (w.nextNode()) w.currentNode.nodeValue = w.currentNode.nodeValue.replace(/@/g, "€"); }
+      e.appendChild(d);
+    });
+  }
+  /* Adapte les formules trop larges : 1) on réduit la taille (jusqu’à 62 %) ; 2) sinon le calcul passe sur plusieurs lignes, coupé seulement aux signes « = » ;
+     3) en dernier recours, la ligne défile dans son bloc. Refait quand la fenêtre change de taille. */
+  function ajuster(racine) {
+    if (typeof document === "undefined" || !racine) return;
+    const l = racine.querySelectorAll(".mf");
+    l.forEach(e => { e.style.fontSize = ""; if (e._orig != null) { e.textContent = ""; e._orig.forEach(nd => e.appendChild(nd)); e._orig = null; e.classList.remove("mf-multi"); } });
+    l.forEach(e => {
+      if (!(e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0)) return;
+      e.style.fontSize = Math.max(0.55, (e.clientWidth / e.scrollWidth) * 0.97) * 100 + "%";
+      if (e.scrollWidth > e.clientWidth + 1) { e.style.fontSize = ""; empiler(e); e.querySelectorAll(".mf-ligne").forEach(d => { if (d.scrollWidth > d.clientWidth + 1 && d.clientWidth > 0) d.style.fontSize = Math.max(0.55, (d.clientWidth / d.scrollWidth) * 0.97) * 100 + "%"; }); }
+    });
+  }
+  let minuterie = null;
+  /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
+  if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
+  if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
+  const API = { convertir, rendre, ajuster };
+  if (typeof window !== "undefined") window.MathTex = API;
+  if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
+})();
+
+/*
+  Projet : Réviser (outils communs aux pages)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Rôle : stockage protégé, création d’éléments sans innerHTML, texte enrichi, icônes, barre du haut et navigation.
+*/
+"use strict";
+
+/* ===== SECTION : Registres remplis par les fichiers de chaque chapitre ===== */
+/* CHAP (numéro, dossier, nom court) est défini en tête de chaque page par build.py */
+const FIGURES = {};            /* figures du cours : clé → { place: "methode" | "retiens", creer: () => élément } */
+const FONCTIONS_METHODES = {}; /* méthodes interactives : clé → v => { titre, etapes: [{t, c}], figure?: () => élément } */
+const GENERATEURS_EX = {};     /* exemples : clé → r => { enonce, res: { etapes: [{p}] } } */
+const EXEMPLES = [];           /* exemples : [{ cle, titre, methode? }] */
+
+/* ===== SECTION : Constantes ===== */
+const PREFIXE = "revise-v1:";            /* préfixe de toutes les clés : application + version du schéma */
+const CLE_PREFS = PREFIXE + "prefs";     /* réglages (taille du texte) */
+/* Chaque chapitre a ses propres scores : le chapitre 1 garde les clés d’origine, les autres ajoutent « c2: », « c3: »… (CHAP vient de build.py) */
+const SUF_CHAP = (typeof CHAP !== "undefined" && CHAP.n > 1) ? "c" + CHAP.n + ":" : "";
+const CLE_QCM = PREFIXE + SUF_CHAP + "qcm";         /* résultats du QCM */
+const CLE_SUIVI = PREFIXE + SUF_CHAP + "suivi";     /* pages ouvertes, réponses cochées */
+const CLE_CARTES = PREFIXE + SUF_CHAP + "cartes";   /* cartes flash : je savais / à revoir */
+const CLE_AUTO = PREFIXE + SUF_CHAP + "auto";       /* automatismes : meilleurs scores */
+/* Les 9 pages du chapitre : clé, titre, texte court (une idée), dossier relatif au chapitre */
+const PAGES = [
+  { cle: "fiche", titre: "Fiche", court: "Fiche", dossier: "fiche/", icone: "fiche", texte: "Les formules à imprimer." },
+  { cle: "glossaire", titre: "Glossaire", court: "Glossaire", dossier: "glossaire/", icone: "glossaire", texte: "Les mots du chapitre, chacun avec un exemple." },
+  { cle: "cartes", titre: "Cartes flash", court: "Cartes", dossier: "cartes/", icone: "cartes", texte: "Retourne, vérifie, recommence." },
+  { cle: "cours", titre: "Cours", court: "Cours", dossier: "cours/", icone: "cours", texte: "Le cours complet." },
+  { cle: "methodes", titre: "Méthodes", court: "Méthodes", dossier: "methodes/", icone: "methodes", texte: "Une recette par calcul." },
+  { cle: "exemples", titre: "Exemples", court: "Exemples", dossier: "exemples/", icone: "exemples", texte: "Rédigés en entier." },
+  { cle: "qcm", titre: "QCM", court: "QCM", dossier: "qcm/", icone: "qcm", texte: "10 questions, erreurs expliquées." },
+  { cle: "auto", titre: "Automatismes", court: "Auto", dossier: "automatismes/", icone: "auto", texte: "Sans calculatrice, chrono !" },
+  { cle: "types", titre: "Questions types", court: "Types", dossier: "types/", icone: "types", texte: "Comme au brevet." }
+];
+
+/* ===== SECTION : Stockage protégé (try/catch + repli en mémoire) ===== */
+const memoire = {};
+/* Lit une valeur JSON ; renvoie null si absente ou si le stockage est indisponible */
+function lire(cle) {
+  try { const v = localStorage.getItem(cle); return v == null ? null : JSON.parse(v); }
+  catch (e) { return memoire[cle] === undefined ? null : memoire[cle]; }
+}
+/* Écrit une valeur JSON ; en cas d’échec (navigation privée, quota), la valeur reste en mémoire */
+function ecrire(cle, valeur) {
+  memoire[cle] = valeur;
+  try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) { /* stockage indisponible : on garde la mémoire */ }
+}
+
+/* ===== SECTION : Création d’éléments (jamais d’innerHTML) ===== */
+const NS = "http://www.w3.org/2000/svg";
+/* Crée un élément avec une classe et un texte facultatifs */
+function el(tag, classe, texte) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texte != null) e.textContent = texte;
+  return e;
+}
+/* Bloque toute suggestion du navigateur (nom, carte bancaire, adresse…) sur un champ de saisie */
+function antiAuto(champ, nom) {
+  champ.setAttribute("autocomplete", "off"); champ.name = nom;
+  champ.setAttribute("data-lpignore", "true"); champ.setAttribute("data-1p-ignore", "true"); champ.setAttribute("data-form-type", "other");
+  return champ;
+}
+/* Crée un élément SVG avec ses attributs */
+function sv(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k]));
+  return e;
+}
+/* Texte enrichi → fragment : **gras**, ==surligné== ; les fractions {{a/b}} restent dans le texte (rendues en LaTeX après coup) */
+function riche(texte) {
+  const f = document.createDocumentFragment();
+  String(texte).split(/(\*\*[^*]+\*\*|==[^=]+==|\{\{[^}]+\}\})/).forEach(part => {
+    if (!part) return;
+    if (part.startsWith("**")) f.appendChild(el("b", null, part.slice(2, -2)));
+    else if (part.startsWith("==")) f.appendChild(el("mark", "hl", part.slice(2, -2)));
+    else f.appendChild(document.createTextNode(part));   /* texte et fractions {{a/b}} : mathtex.js les convertit en LaTeX (KaTeX) */
+  });
+  return f;
+}
+/* Élément de type tag contenant un texte enrichi */
+function rt(tag, classe, texte) { const e = el(tag, classe); e.appendChild(riche(texte)); return e; }
+
+/* ===== SECTION : Icônes (traits simples, couleur héritée) ===== */
+const ICONES = {
+  fiche: "M6 3h9l4 4v14H6z M15 3v4h4 M9 12h6 M9 16h6",
+  qcm: "M4 6l2 2 3-3 M12 7h8 M4 14l2 2 3-3 M12 15h8",
+  cours: "M5 4h13v16H7a2 2 0 0 1-2-2z M9 4v16 M12 8h4",
+  methodes: "M4 20h5v-5h5v-5h6 M16 5l4 0 0 4",
+  exemples: "M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z",
+  types: "M4 5h16v11H9l-5 4z M10 9.5a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5 M12 14.6h.01",
+  glossaire: "M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z M9 9h6 M9 13h4",
+  cartes: "M7 6h11v13H7z M4 9v12h11 M10 11h5 M10 15h3",
+  auto: "M12 7v5l3 2 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M9 1h6",
+  accueil: "M4 11l8-7 8 7 M6 10v10h12V10"
+};
+/* Icône SVG 24 × 24 */
+function icone(nom) {
+  const s = sv("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+  s.appendChild(sv("path", { d: ICONES[nom] || ICONES.fiche }));
+  return s;
+}
+
+/* ===== SECTION : Réglages (taille du texte) ===== */
+/* Applique une taille de texte entre 14 et 26 px et la mémorise */
+function appliquerTaille(px) {
+  const t = Math.min(26, Math.max(14, px));
+  document.documentElement.style.setProperty("--taille", t + "px");
+  ecrire(CLE_PREFS, { v: 1, taille: t });
+  return t;
+}
+function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille === "number" ? p.taille : 17; }
+
+/* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
+/* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+function monterBarre(cle, titre, racine) {
+  document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
+  const b = el("header", "barre");
+  const haut = el("div", "haut");
+  const retour = el("a", "retour", cle === "hub" ? "‹ Accueil" : "‹ " + CHAP.court);
+  retour.href = cle === "hub" ? racine : "../";
+  const t = el("div", "titre-barre", titre);
+  const tai = el("div", "taille");
+  [["A−", -1, "Réduire le texte"], ["A+", 1, "Agrandir le texte"]].forEach(([lib, sens, nom]) => {
+    const bt = el("button", null, lib); bt.type = "button"; bt.setAttribute("aria-label", nom);
+    bt.addEventListener("click", () => { appliquerTaille(tailleSauvee() + sens); });
+    tai.appendChild(bt);
+  });
+  haut.appendChild(retour); haut.appendChild(t); haut.appendChild(tai);
+  b.appendChild(haut);
+  /* rangée des tuiles : mêmes pages que sur l’accueil du chapitre, la page ouverte est marquée */
+  const nav = el("nav", "onglets"); nav.setAttribute("aria-label", "Pages du chapitre");
+  PAGES.forEach(p => {
+    const a = el("a", "onglet p-" + p.cle); a.href = (cle === "hub" ? "" : "../") + p.dossier;
+    a.appendChild(icone(p.icone)); a.appendChild(el("span", null, p.court));
+    if (p.cle === cle) a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  });
+  b.appendChild(nav);
+  document.body.insertBefore(b, document.body.firstChild);
+}
+/* Plus de navigation en bas : tout est dans l’en-tête fixe (fonction gardée vide pour les pages) */
+function monterNavigation() { /* rien */ }
+/* Lit le bloc JSON de la page */
+function donneesPage() { return JSON.parse(document.getElementById("donnees").textContent); }
+
+/* ===== SECTION : Suivi léger (pages ouvertes) ===== */
+function suivi() { const s = lire(CLE_SUIVI); return s && s.v === 1 && typeof s.pages === "object" ? s : { v: 1, pages: {}, cochees: {} }; }
+function noterPage(cle) { const s = suivi(); s.pages[cle] = Date.now(); ecrire(CLE_SUIVI, s); }
+
+/* ===== SECTION : Erreur imprévue : message clair, jamais d’écran figé ===== */
+window.addEventListener("error", () => {
+  const app = document.getElementById("app");
+  if (app && !document.getElementById("msg-erreur")) { const m = el("p", "attention", "Un problème est survenu. Recharge la page."); m.id = "msg-erreur"; app.insertBefore(m, app.firstChild); }
+});
+
+/* ===== SECTION : Service worker (mode hors ligne) ===== */
+function enregistrerHorsLigne(chemin) {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register(chemin).catch(() => { /* hors ligne indisponible : sans gravité */ });
+}
+
+/* ===== SECTION : Formules LaTeX (KaTeX) : conversion de tout le texte de la page, y compris ce qui s’affiche plus tard ===== */
+(function () {
+  const app = document.getElementById("app");
+  if (!app || !window.MathTex || typeof MutationObserver === "undefined") return;
+  let prevu = false;
+  /* Regroupe les changements de la page en un seul passage de conversion */
+  const passer = () => { prevu = false; window.MathTex.rendre(app, true); };
+  new MutationObserver(() => { if (!prevu) { prevu = true; requestAnimationFrame(passer); } }).observe(app, { childList: true, subtree: true, characterData: true });
+})();
+
+/* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
+if (typeof module !== "undefined") module.exports = { PAGES };
+
+/*
+  Projet : Réviser (chapitre 1 : modèles de questions du QCM)  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Thèmes et modèles de questions du chapitre 1. Utilise qcm_core.js et maths.js.
+*/
+"use strict";
+
+/* ===== SECTION : Thèmes ===== */
+/* Thèmes du QCM (clé, libellé) */
+THEMES.push(
+  ["div", "Multiples et diviseurs"], ["crit", "Critères de divisibilité"], ["prem", "Nombres premiers"],
+  ["dec", "Décomposition en facteurs premiers"], ["frac", "Fractions irréductibles"], ["lots", "Lots identiques et PGCD"]
+);
+
+/* ===== SECTION : Modèles de questions ===== */
 
 /* Diviseur de n (Flash Maths) */
 modele("div", "diviseur", r => {
@@ -673,320 +921,6 @@ modele("lots", "pgcd", r => {
     a + " = " + g + " × " + p + " et " + b + " = " + g + " × " + q + " : le plus grand diviseur commun est " + g + ".");
 });
 
-/* ===== SECTION : Fabrication d’une série ===== */
-/* Retourne n questions différentes. theme = clé d’un thème, ou « tous » pour mélanger les 6 thèmes. */
-function fabriquerSerie(graine, theme, n) {
-  const r = generateur(graine), liste = [], vus = {};
-  const modeles = theme === "tous" ? MODELES : MODELES.filter(m => m.theme === theme);
-  let ordre = [], garde = 0;
-  while (liste.length < n && garde++ < 600) {
-    if (!ordre.length) ordre = theme === "tous" ? melanger(r, THEMES.map(t => t[0])).map(t => tirer(r, modeles.filter(m => m.theme === t))) : melanger(r, modeles);
-    const m = ordre.shift(), q = m.fabrique(r);
-    const cle = q ? q.q + "|" + q.choix.map(c => c.v).sort().join(",") : ""; /* même énoncé mais autres nombres : accepté */
-    if (!q || vus[cle]) continue;
-    vus[cle] = 1;
-    q.id = m.id;
-    q.choix = q.vf ? q.choix : melanger(r, q.choix.slice(0, 4));
-    liste.push(q);
-  }
-  return liste;
-}
-
-/* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
-if (typeof module !== "undefined") module.exports = { generateur, MODELES, THEMES, fabriquerSerie };
-
-/* ============================================================
-   Projet : Maths en LaTeX (KaTeX embarqué)  ·  Version : 1.1.0  ·  Date : 01/12/2026
-   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
-   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
-   Rôle : dans les éléments de classe « mt », transforme le texte en formules LaTeX affichées par KaTeX (fichiers locaux, aucun CDN) :
-     - $…$                : LaTeX écrit à la main, ex. $\dfrac{3}{4}$, $\sqrt{49}$, $2^{5}\times 5^{2}$ ;
-     - a/b (entiers)      : fraction ;
-     - 2³ × 3² , m² , x²  : puissances ;
-     - √49                : racine carrée.
-   Si KaTeX ne se charge pas, le texte reste affiché tel quel. Aucun innerHTML : KaTeX construit des éléments.
-   ============================================================ */
-"use strict";
-(function () {
-  const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
-  /* Une puissance ou un produit de puissances : « 2³ × 3² », « m² », « x² » */
-  const PUIS = "[A-Za-z0-9]+[" + SUP + "]+(?: [×·] [A-Za-z0-9]+[" + SUP + "]*)*";
-  /* Un nombre : 1 350 (milliers), 3,5 (décimal), 12 */
-  const NB = "\\d{1,3}(?:[\\s\\u00a0\\u202f]\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?";
-  /* Unité facultative collée au nombre (cm², kg, %, €…) */
-  const UN = "(?:[\\s\\u00a0]?(?:mm|cm|dm|km|m|kg|g|cL|mL|L|min|h|s|€|%|°)[" + SUP + "]*(?![A-Za-zÀ-ÿ’']))?";
-  /* Un terme de calcul : fraction a/b, puissance 3², nombre (avec unité), ou lettre seule (a, b, k, x…) ; parenthèses autorisées */
-  const TERME = "\\(*(?:\\d+/\\d+|(?:" + NB + ")[" + SUP + "]*" + UN + "|[A-Za-z][" + SUP + "]*|…)\\)*";
-  /* Un opérateur entouré d’espaces */
-  const OPER = "[\\s\\u00a0]+(?:×|÷|\\+|−|=|≤|≥|≈|·)[\\s\\u00a0]+";
-  /* Un calcul entier : au moins deux termes reliés par des opérateurs (« 360 = 2³ × 3² × 5 », « a = b × k ») */
-  const UN_CALCUL = TERME + "(?:" + OPER + TERME + ")+";
-  /* Une liste de calculs séparés par des virgules (« 1 × 36, 2 × 18, 3 × 12 ») reste une seule formule */
-  const CALCUL = UN_CALCUL + "(?:,[\\s\\u00a0]+" + UN_CALCUL + ")*";
-  /* Motif général : 1 = LaTeX libre ; 2-3 = {{a/b}} ; 4 = calcul entier ; 5-6 = a/b ; 7 = puissances ; 8 = racine */
-  const MOTIF = new RegExp("\\$([^$]+)\\$|\\{\\{([^}/]+)/([^}]+)\\}\\}|(?<![\\wÀ-ÿ])(" + CALCUL + ")(?![\\wÀ-ÿ])|(?<![\\d/])(\\d+)/(\\d+)(?![\\d/])|(" + PUIS + ")|√(\\d+)", "g");
-  const UNITES = /^(mm|cm|dm|m|km|ha)$/;
-  /* Exposant en chiffres Unicode → entier ASCII */
-  const exposant = s => s.replace(new RegExp("[" + SUP + "]", "g"), c => String(SUP.indexOf(c)));
-  /* Un terme « base + exposant » → LaTeX ; les unités (m², cm³…) restent droites */
-  function terme(t) {
-    const m = t.match(new RegExp("^([A-Za-z0-9]+?)([" + SUP + "]*)$")); if (!m) return t;
-    const b = UNITES.test(m[1]) ? "\\mathrm{" + m[1] + "}" : m[1];
-    return m[2] ? b + "^{" + exposant(m[2]) + "}" : b;
-  }
-  /* × et ÷ du texte → commandes LaTeX (dans les fractions écrites {{a ÷ d/b ÷ d}}) */
-  const symboles = t => t.replace(/×/g, "\\times ").replace(/÷/g, "\\div ").replace(/−/g, "-");
-  /* Un calcul entier du texte → une seule expression LaTeX (rien ne reste en texte ordinaire dans le calcul) */
-  function calcul(t) {
-    let x = t.replace(/(\d+)\/(\d+)/g, "\\dfrac{$1}{$2}");
-    x = x.replace(new RegExp("([\\d" + SUP + "])[\\s\\u00a0]?(mm|cm|dm|km|m|kg|g|cL|mL|L|min|h|s)([" + SUP + "]*)(?![A-Za-zÀ-ÿ’'])", "g"), (_, d, u, e) => d + "\\,\\mathrm{" + u + "}" + (e ? "^{" + exposant(e) + "}" : ""));
-    x = x.replace(/(\d)[\s\u00a0]?%/g, "$1\\,\\%").replace(/(\d)[\s\u00a0]?€/g, "$1\\,\\text{€}").replace(/(\d)[\s\u00a0]?°/g, "$1^{\\circ}");
-    x = x.replace(new RegExp("([A-Za-z0-9)])([" + SUP + "]+)", "g"), (_, b, e) => b + "^{" + exposant(e) + "}");
-    x = x.replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g, "$1\\,").replace(/(\d),(\d)/g, "$1{,}$2").replace(/,[\s\u00a0]+/g, ",\\;").replace(/…/g, "\\ldots ");
-    return symboles(x).replace(/·/g, "\\cdot ").replace(/≤/g, "\\leq ").replace(/≥/g, "\\geq ").replace(/≈/g, "\\approx ").replace(/[\s\u00a0]+/g, " ");
-  }
-  /* Découpe un texte en morceaux : { txt } ou { tex } */
-  function convertir(texte) {
-    const out = []; let dernier = 0, m; MOTIF.lastIndex = 0;
-    while ((m = MOTIF.exec(texte))) {
-      let tex;
-      if (m[1] != null) tex = m[1];
-      else if (m[4] != null) tex = calcul(m[4]);
-      else if (m[2] != null) tex = "\\dfrac{" + symboles(m[2]) + "}{" + symboles(m[3]) + "}";
-      else if (m[5] != null) tex = "\\dfrac{" + m[5] + "}{" + m[6] + "}";
-      else if (m[7] != null) tex = m[7].split(/ ([×·]) /).map(x => x === "×" ? "\\times" : x === "·" ? "\\cdot" : terme(x)).join(" ");
-      else tex = "\\sqrt{" + m[8] + "}";
-      if (m.index > dernier) out.push({ txt: texte.slice(dernier, m.index) });
-      out.push({ tex }); dernier = MOTIF.lastIndex;
-    }
-    if (dernier < texte.length) out.push({ txt: texte.slice(dernier) });
-    return out;
-  }
-  /* Affiche les formules dans les éléments « .mt » de la racine ; avec tout = true, dans tout le texte de la racine
-     (sauf champs, figures SVG et éléments « .nomath »). Sans effet si déjà fait ou si KaTeX est absent. */
-  function rendre(racine, tout) {
-    if (typeof window === "undefined" || !window.katex || !racine) return;
-    (tout ? [racine] : racine.querySelectorAll(".mt")).forEach(zone => {
-      const noeuds = [], tw = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
-      while (tw.nextNode()) { const n = tw.currentNode; if (!n.parentNode.closest(".katex, svg, .nomath, input, textarea, script, style")) noeuds.push(n); }
-      noeuds.forEach(n => {
-        const parts = convertir(n.nodeValue); if (!parts.some(p => p.tex != null)) return;
-        const frag = document.createDocumentFragment();
-        parts.forEach(p => {
-          if (p.tex == null) { frag.appendChild(document.createTextNode(p.txt)); return; }
-          const s = document.createElement("span"); s.className = "mf";
-          try { window.katex.render(p.tex, s, { throwOnError: false, displayMode: false }); } catch (e) { s.textContent = p.tex; }
-          frag.appendChild(s);
-        });
-        n.parentNode.replaceChild(frag, n);
-      });
-    });
-  }
-  const API = { convertir, rendre };
-  if (typeof window !== "undefined") window.MathTex = API;
-  if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
-})();
-
-/*
-  Projet : Réviser (outils communs aux pages)  ·  Version : 1.0.0  ·  Date : 29/11/2026
-  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
-  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
-  Rôle : stockage protégé, création d’éléments sans innerHTML, texte enrichi, icônes, barre du haut et navigation.
-*/
-"use strict";
-
-/* ===== SECTION : Constantes ===== */
-const PREFIXE = "revise-v1:";            /* préfixe de toutes les clés : application + version du schéma */
-const CLE_PREFS = PREFIXE + "prefs";     /* réglages (taille du texte) */
-const CLE_QCM = PREFIXE + "qcm";         /* résultats du QCM */
-const CLE_SUIVI = PREFIXE + "suivi";     /* pages ouvertes, réponses cochées */
-const CLE_CARTES = PREFIXE + "cartes";   /* cartes flash : je savais / à revoir */
-const CLE_AUTO = PREFIXE + "auto";       /* automatismes : meilleurs scores */
-/* Les 9 pages du chapitre : clé, titre, texte court (une idée), dossier relatif au chapitre */
-const PAGES = [
-  { cle: "fiche", titre: "Fiche", court: "Fiche", dossier: "fiche/", icone: "fiche", texte: "Les formules à imprimer." },
-  { cle: "glossaire", titre: "Glossaire", court: "Glossaire", dossier: "glossaire/", icone: "glossaire", texte: "7 mots, 1 exemple chacun." },
-  { cle: "cartes", titre: "Cartes flash", court: "Cartes", dossier: "cartes/", icone: "cartes", texte: "Retourne, vérifie, recommence." },
-  { cle: "cours", titre: "Cours", court: "Cours", dossier: "cours/", icone: "cours", texte: "Le cours complet." },
-  { cle: "methodes", titre: "Méthodes", court: "Méthodes", dossier: "methodes/", icone: "methodes", texte: "Une recette par calcul." },
-  { cle: "exemples", titre: "Exemples", court: "Exemples", dossier: "exemples/", icone: "exemples", texte: "Rédigés en entier." },
-  { cle: "qcm", titre: "QCM", court: "QCM", dossier: "qcm/", icone: "qcm", texte: "10 questions, erreurs expliquées." },
-  { cle: "auto", titre: "Automatismes", court: "Auto", dossier: "automatismes/", icone: "auto", texte: "Sans calculatrice, chrono !" },
-  { cle: "types", titre: "Questions types", court: "Types", dossier: "types/", icone: "types", texte: "Comme au brevet." }
-];
-
-/* ===== SECTION : Stockage protégé (try/catch + repli en mémoire) ===== */
-const memoire = {};
-/* Lit une valeur JSON ; renvoie null si absente ou si le stockage est indisponible */
-function lire(cle) {
-  try { const v = localStorage.getItem(cle); return v == null ? null : JSON.parse(v); }
-  catch (e) { return memoire[cle] === undefined ? null : memoire[cle]; }
-}
-/* Écrit une valeur JSON ; en cas d’échec (navigation privée, quota), la valeur reste en mémoire */
-function ecrire(cle, valeur) {
-  memoire[cle] = valeur;
-  try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) { /* stockage indisponible : on garde la mémoire */ }
-}
-
-/* ===== SECTION : Création d’éléments (jamais d’innerHTML) ===== */
-const NS = "http://www.w3.org/2000/svg";
-/* Crée un élément avec une classe et un texte facultatifs */
-function el(tag, classe, texte) {
-  const e = document.createElement(tag);
-  if (classe) e.className = classe;
-  if (texte != null) e.textContent = texte;
-  return e;
-}
-/* Bloque toute suggestion du navigateur (nom, carte bancaire, adresse…) sur un champ de saisie */
-function antiAuto(champ, nom) {
-  champ.setAttribute("autocomplete", "off"); champ.name = nom;
-  champ.setAttribute("data-lpignore", "true"); champ.setAttribute("data-1p-ignore", "true"); champ.setAttribute("data-form-type", "other");
-  return champ;
-}
-/* Crée un élément SVG avec ses attributs */
-function sv(tag, attrs) {
-  const e = document.createElementNS(NS, tag);
-  Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k]));
-  return e;
-}
-/* Texte enrichi → fragment : **gras**, ==surligné== ; les fractions {{a/b}} restent dans le texte (rendues en LaTeX après coup) */
-function riche(texte) {
-  const f = document.createDocumentFragment();
-  String(texte).split(/(\*\*[^*]+\*\*|==[^=]+==|\{\{[^}]+\}\})/).forEach(part => {
-    if (!part) return;
-    if (part.startsWith("**")) f.appendChild(el("b", null, part.slice(2, -2)));
-    else if (part.startsWith("==")) f.appendChild(el("mark", "hl", part.slice(2, -2)));
-    else f.appendChild(document.createTextNode(part));   /* texte et fractions {{a/b}} : mathtex.js les convertit en LaTeX (KaTeX) */
-  });
-  return f;
-}
-/* Élément de type tag contenant un texte enrichi */
-function rt(tag, classe, texte) { const e = el(tag, classe); e.appendChild(riche(texte)); return e; }
-
-/* ===== SECTION : Icônes (traits simples, couleur héritée) ===== */
-const ICONES = {
-  fiche: "M6 3h9l4 4v14H6z M15 3v4h4 M9 12h6 M9 16h6",
-  qcm: "M4 6l2 2 3-3 M12 7h8 M4 14l2 2 3-3 M12 15h8",
-  cours: "M5 4h13v16H7a2 2 0 0 1-2-2z M9 4v16 M12 8h4",
-  methodes: "M4 20h5v-5h5v-5h6 M16 5l4 0 0 4",
-  exemples: "M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z",
-  types: "M4 5h16v11H9l-5 4z M10 9.5a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5 M12 14.6h.01",
-  glossaire: "M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z M9 9h6 M9 13h4",
-  cartes: "M7 6h11v13H7z M4 9v12h11 M10 11h5 M10 15h3",
-  auto: "M12 7v5l3 2 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M9 1h6",
-  accueil: "M4 11l8-7 8 7 M6 10v10h12V10"
-};
-/* Icône SVG 24 × 24 */
-function icone(nom) {
-  const s = sv("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
-  s.appendChild(sv("path", { d: ICONES[nom] || ICONES.fiche }));
-  return s;
-}
-
-/* ===== SECTION : Réglages (taille du texte) ===== */
-/* Applique une taille de texte entre 14 et 26 px et la mémorise */
-function appliquerTaille(px) {
-  const t = Math.min(26, Math.max(14, px));
-  document.documentElement.style.setProperty("--taille", t + "px");
-  ecrire(CLE_PREFS, { v: 1, taille: t });
-  return t;
-}
-function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille === "number" ? p.taille : 17; }
-
-/* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
-/* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
-function monterBarre(cle, titre, racine) {
-  document.body.classList.add("ch1");   /* couleur du chapitre 1 (fond, barre, bandeau) */
-  const b = el("header", "barre");
-  const haut = el("div", "haut");
-  const retour = el("a", "retour", cle === "hub" ? "‹ Accueil" : "‹ Diviseurs");
-  retour.href = cle === "hub" ? racine : "../";
-  const t = el("div", "titre-barre", titre);
-  const tai = el("div", "taille");
-  [["A−", -1, "Réduire le texte"], ["A+", 1, "Agrandir le texte"]].forEach(([lib, sens, nom]) => {
-    const bt = el("button", null, lib); bt.type = "button"; bt.setAttribute("aria-label", nom);
-    bt.addEventListener("click", () => { appliquerTaille(tailleSauvee() + sens); });
-    tai.appendChild(bt);
-  });
-  haut.appendChild(retour); haut.appendChild(t); haut.appendChild(tai);
-  b.appendChild(haut);
-  /* rangée des tuiles : mêmes pages que sur l’accueil du chapitre, la page ouverte est marquée */
-  const nav = el("nav", "onglets"); nav.setAttribute("aria-label", "Pages du chapitre");
-  PAGES.forEach(p => {
-    const a = el("a", "onglet p-" + p.cle); a.href = (cle === "hub" ? "" : "../") + p.dossier;
-    a.appendChild(icone(p.icone)); a.appendChild(el("span", null, p.court));
-    if (p.cle === cle) a.setAttribute("aria-current", "page");
-    nav.appendChild(a);
-  });
-  b.appendChild(nav);
-  document.body.insertBefore(b, document.body.firstChild);
-}
-/* Plus de navigation en bas : tout est dans l’en-tête fixe (fonction gardée vide pour les pages) */
-function monterNavigation() { /* rien */ }
-/* Lit le bloc JSON de la page */
-function donneesPage() { return JSON.parse(document.getElementById("donnees").textContent); }
-
-/* ===== SECTION : Suivi léger (pages ouvertes) ===== */
-function suivi() { const s = lire(CLE_SUIVI); return s && s.v === 1 && typeof s.pages === "object" ? s : { v: 1, pages: {}, cochees: {} }; }
-function noterPage(cle) { const s = suivi(); s.pages[cle] = Date.now(); ecrire(CLE_SUIVI, s); }
-
-/* ===== SECTION : Erreur imprévue : message clair, jamais d’écran figé ===== */
-window.addEventListener("error", () => {
-  const app = document.getElementById("app");
-  if (app && !document.getElementById("msg-erreur")) { const m = el("p", "attention", "Un problème est survenu. Recharge la page."); m.id = "msg-erreur"; app.insertBefore(m, app.firstChild); }
-});
-
-/* ===== SECTION : Service worker (mode hors ligne) ===== */
-function enregistrerHorsLigne(chemin) {
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register(chemin).catch(() => { /* hors ligne indisponible : sans gravité */ });
-}
-
-/* ===== SECTION : Formules LaTeX (KaTeX) : conversion de tout le texte de la page, y compris ce qui s’affiche plus tard ===== */
-(function () {
-  const app = document.getElementById("app");
-  if (!app || !window.MathTex || typeof MutationObserver === "undefined") return;
-  let prevu = false;
-  /* Regroupe les changements de la page en un seul passage de conversion */
-  const passer = () => { prevu = false; window.MathTex.rendre(app, true); };
-  new MutationObserver(() => { if (!prevu) { prevu = true; requestAnimationFrame(passer); } }).observe(app, { childList: true, subtree: true, characterData: true });
-})();
-
-/* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
-if (typeof module !== "undefined") module.exports = { PAGES };
-
-/* ===== SECTION : Figures partagées (cours et méthodes) ===== */
-/* Arbre de décomposition de n : à chaque étage, le plus petit facteur premier sort à gauche, le quotient continue à droite */
-function arbreSVG(n) {
-  const fact = []; decomp(n).forEach(([p, e]) => { for (let i = 0; i < e; i++) fact.push(p); });
-  const k = fact.length, y = i => 24 + i * 46, H = y(k - 1) + 30;
-  const s = sv("svg", { viewBox: "0 0 260 " + H, width: "260", class: "arbre", role: "img", "aria-label": "Arbre de décomposition de " + n + " : " + fact.join(" × ") });
-  /* nœud arrondi (premier = fond plein) */
-  const noeud = (x, yy, txt, premier) => {
-    const g = sv("g");
-    g.appendChild(sv("rect", { x: x - 30, y: yy - 15, width: 60, height: 30, rx: 10, class: "noeud" + (premier ? " premier" : "") }));
-    const t = sv("text", { x: x, y: yy + 5, class: premier ? "premier-t" : "" }); t.textContent = txt; g.appendChild(t); return g;
-  };
-  let reste = n;
-  for (let i = 0; i < k - 1; i++) {
-    s.appendChild(sv("line", { x1: 170, y1: y(i) + 15, x2: 90, y2: y(i + 1) - 15 }));
-    s.appendChild(sv("line", { x1: 170, y1: y(i) + 15, x2: 170, y2: y(i + 1) - 15 }));
-    s.appendChild(noeud(170, y(i), fm(reste), false));
-    s.appendChild(noeud(90, y(i + 1), String(fact[i]), true));
-    reste = reste / fact[i];
-  }
-  s.appendChild(noeud(170, y(k - 1), String(fact[k - 1]), true));
-  return s;
-}
-/* Tableau des critères de divisibilité (cours et fiche) */
-function tableauCriteres() {
-  const dv = el("div", "tableau-defile"), tb = el("table", "tab"), th = el("thead"), tr = el("tr");
-  ["Divisible par", "2", "3", "5", "9", "10"].forEach((e, i) => tr.appendChild(el("th", i ? null : "g", e))); th.appendChild(tr); tb.appendChild(th);
-  const body = el("tbody");
-  [["Il faut", "dernier chiffre pair", "somme des chiffres dans la table de 3", "dernier chiffre 0 ou 5", "somme des chiffres dans la table de 9", "dernier chiffre 0"],
-   ["Exemple", "128", "123 (1 + 2 + 3 = 6)", "245", "783 (7 + 8 + 3 = 18)", "470"]].forEach(l => { const r = el("tr"); l.forEach((x, i) => r.appendChild(el(i ? "td" : "th", i ? null : "g", x))); body.appendChild(r); });
-  tb.appendChild(body); dv.appendChild(tb); return dv;
-}
-
 /*
   Projet : Réviser (QCM interactif)  ·  Version : 1.0.0  ·  Date : 29/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
@@ -1015,10 +949,10 @@ function noterSerie(theme, score, total) {
 /* ===== SECTION : Construction de la page ===== */
 (function () {
   document.body.classList.add("p-qcm");
-  monterBarre("qcm", "QCM interactif", "../../../");
+  monterBarre("qcm", "QCM · " + CHAP.court, "../../../");
   const app = document.getElementById("app");
   const tete = el("section", "entete-page");
-  tete.appendChild(el("span", "pastille", "QCM · 3e Prépa-Métiers · Chapitre 1"));
+  tete.appendChild(el("span", "pastille", "QCM · 3e Prépa-Métiers · Chapitre " + CHAP.n));
   tete.appendChild(el("h1", null, "QCM interactif"));
   tete.appendChild(el("p", null, "10 questions par série. Les nombres changent à chaque série. Après chaque réponse, tu vois pourquoi c’est juste ou faux."));
   app.appendChild(tete);
