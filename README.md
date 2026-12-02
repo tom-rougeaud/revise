@@ -1,10 +1,10 @@
-# Réviser en maths (version 1.5.1)
+# Réviser en maths (version 1.5.2)
 
-Pages de révision pour la voie professionnelle. Aujourd’hui : **3PM · chapitre 1 · Nombres entiers et arithmétique** (diviseurs, nombres premiers, décomposition, fractions irréductibles, lots identiques).
+Pages de révision pour la voie professionnelle : **3e Prépa-Métiers, les 10 chapitres** (nombres entiers, fractions et puissances, calcul littéral, proportionnalité, fonctions, statistiques, probabilités, Pythagore et trigonométrie, échelles et Thalès, espace et transformations). Chaque chapitre a sa couleur et ses neuf pages.
 
 👉 En ligne : https://tom-rougeaud.github.io/revise/
 
-Neuf pages, toujours accessibles depuis l’en-tête : **fiche** (à imprimer), **glossaire** (7 mots du manuel), **cartes flash** (je savais / à revoir, progression gardée), **automatismes sans calculatrice** (séries chronométrées de 10 questions, correction expliquée, meilleur score gardé), **QCM interactif** (nombres tirés au hasard, erreurs expliquées), **cours complet**, **méthodes pas à pas** (essai avec ses propres nombres), **exemples** (solution rédigée, nombres qui changent), **questions types** (+ 3 problèmes complets).
+Neuf pages par chapitre, toujours accessibles depuis l’en-tête : **fiche** (à imprimer), **glossaire** (7 mots du manuel), **cartes flash** (je savais / à revoir, progression gardée), **automatismes sans calculatrice** (séries chronométrées de 10 questions, correction expliquée, meilleur score gardé), **QCM interactif** (nombres tirés au hasard, erreurs expliquées), **cours complet**, **méthodes pas à pas** (essai avec ses propres nombres), **exemples** (solution rédigée, nombres qui changent), **questions types** (+ 3 problèmes complets).
 
 - Le contenu reprend le manuel de 3e Prépa-Métiers (l’original n’est pas modifié). Les familles de questions du QCM s’inspirent de Flash Maths.
 - Aucune donnée ne quitte l’appareil : scores, pages vues et taille du texte restent dans le navigateur (export, import et effacement dans « Confidentialité »).
@@ -36,3 +36,9 @@ Formules : fractions, puissances et racines sont rendues en LaTeX avec **KaTeX**
 ## Version 1.5.1 : pièges mis en avant
 - Fiches : les erreurs fréquentes passent en gras dans les encadrés « Attention » (par exemple « 1 n’est pas premier », « jamais en soustrayant ») ; six sections n’avaient aucun encadré, elles en ont un (signe devant une parenthèse, diviseur ou multiple, échelle, division par 3 des volumes, image et antécédent, calcul d’un pourcentage).
 - Formules : remesurées quand les polices KaTeX ont fini de charger ; un calcul trop large passe sur plusieurs lignes plus tôt, au lieu de rétrécir à l’excès ou d’être coupé.
+
+## Version 1.5.2 : audit des fenêtres et des formules
+- Testé de 240 à 1920 px de large (101 pages, plus de 2 600 formules) : aucune formule coupée, aucun LaTeX brut, aucune erreur KaTeX, aucune erreur de console.
+- Corrigé : débordement horizontal sous 300 px (glossaire, cours, méthodes, crible, étapes en colonnes, barre de taille du texte).
+- Convertisseur de formules : exposants négatifs (10⁻²), mots accentués (côté²), racines de sommes (√(a² + b²)), puissances de parenthèses ((2 × 3)²), polynômes écrits d’un bloc (x² + 4x + 3).
+- Limite connue : sous 250 px, une seule page (fiche des statistiques) garde un défilement horizontal pour une formule très longue.
