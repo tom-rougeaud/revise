@@ -1,4 +1,4 @@
-# Réviser en maths (version 1.4.0)
+# Réviser en maths (version 1.5.0)
 
 Pages de révision pour la voie professionnelle. Aujourd’hui : **3PM · chapitre 1 · Nombres entiers et arithmétique** (diviseurs, nombres premiers, décomposition, fractions irréductibles, lots identiques).
 
@@ -27,3 +27,8 @@ Formules : fractions, puissances et racines sont rendues en LaTeX avec **KaTeX**
 - Boutons « Manuel de 3e » (accueil, page de chapitre, cours) : lien vers le manuel, au bon chapitre.
 - Bouton « QR code » sur la page de chapitre : plein écran à projeter au tableau (bibliothèque qrcode-generator, MIT, embarquée).
 - Figures : étiquettes placées pour ne jamais chevaucher une courbe ni un autre texte.
+
+## Version 1.5.0 : des couleurs qui guident l’œil
+- Couleurs employées avec parcimonie, sans changer le contenu : un même ton relie la lettre et la valeur qui la remplace (calcul littéral, fonctions), chaque produit d’un développement a sa couleur, l’hypoténuse (rouge brique) se distingue des côtés de l’angle droit (violet) dans Pythagore.
+- Calcul littéral : nouvelle figure à flèches colorées dans le cours (développer (x + 5)(x + 2)), arcs emboîtés sans chevauchement.
+- Fiches et cours : quelques formules clés colorées (même code de couleurs que les exemples).

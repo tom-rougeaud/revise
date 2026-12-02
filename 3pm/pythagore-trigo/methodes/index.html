@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gsFCDE6rPDs1N+v959wWpVyQYMvPw2CQUpYHA+ssJY4='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r7y8oVIXtHnk6jVTkZH8Pe6jD/2p/0bCCzGf1/OulMg='; style-src 'self' 'sha256-N8JrDtT7+q0Bnxd4B5tWy7ggRwo3aVu8byTpdAMDi4Y='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Méthodes · Pythagore</title>
 <!--
-  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.5.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -170,6 +170,13 @@ input[type="number"], input[type="text"] { min-height: 48px; padding: 0 12px; bo
 .arbre text { font-family: inherit; font-weight: 700; font-size: 15px; text-anchor: middle; fill: var(--encre); }
 .arbre .premier-t { fill: #fff; }
 .arbre line { stroke: var(--accent); stroke-width: 1.8; }
+
+/* flèches de développement (SVG) : une couleur par produit, le texte reprend le ton de sa flèche */
+.fl { max-width: 100%; height: auto; }
+.fl text { font-family: inherit; font-weight: 800; font-size: 20px; text-anchor: middle; fill: var(--encre); }
+.fl path { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.fl .pA { stroke: #7438C0; } .fl .pB { stroke: #B05200; } .fl .pC { stroke: #0E7C86; } .fl .pR { stroke: #B4332A; }
+.fl .tA { fill: #7438C0; } .fl .tB { fill: #B05200; } .fl .tC { fill: #0E7C86; } .fl .tR { fill: #B4332A; }
 
 /* sommaire du cours */
 .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
@@ -796,6 +803,9 @@ FIGURES.cah = { place: "retiens", creer: () => { const b = el("div"), f = el("di
 
 /* ===== SECTION : Outils d’écriture ===== */
 /* Nombre écrit en texte (virgule, espaces fines) → LaTeX : « 14 835,24 » → 14\,835{,}24 */
+/* Couleurs d’aide (KaTeX \textcolor) : rouge brique = hypoténuse (le plus grand côté), violet = côtés de l’angle droit */
+function pytriH(tex) { return "\\textcolor{#B4332A}{" + tex + "}"; }
+function pytriK(tex) { return "\\textcolor{#7438C0}{" + tex + "}"; }
 function pytriL(s) { return String(s).replace(/,/g, "{,}").replace(/\s/g, "\\,"); }
 /* Unité en LaTeX, à coller après un nombre : \text{ cm } (vide si pas d’unité) */
 function pytriU(u) { return u ? "\\text{ " + u + "}" : ""; }
@@ -829,12 +839,12 @@ function pytriEtapesHypo(a, b, u, L) {
   const P = L[0], Q = L[1], R = L[2], pq = pytriSeg(P, Q), pr = pytriSeg(P, R), qr = pytriSeg(Q, R);
   const A = a * a, B = b * b, S = A + B, r = Math.round(Math.sqrt(S)), exact = r * r === S, t = pytriRacineDix(S);
   const val = exact ? String(r) : pytriDix(t);
-  const fin = "$" + qr + " = \\sqrt{" + pytriL(fm(S)) + "}" + (exact ? " = " + r : " \\approx " + pytriL(val)) + pytriU(u) + "$";
+  const fin = "$" + pytriH(qr) + " = \\sqrt{" + pytriL(fm(S)) + "}" + (exact ? " = " + r : " \\approx " + pytriL(val)) + pytriU(u) + "$";
   const etapes = [
     { t: "Je repère l’hypoténuse", c: "Le triangle est rectangle en " + P + " : l’hypoténuse est [" + qr + "], le côté opposé à l’angle droit.", p: "Le triangle " + L.join("") + " est rectangle en " + P + " : [" + qr + "] est l’hypoténuse." },
-    { t: "J’écris le théorème de Pythagore", c: "$" + qr + "^2 = " + pq + "^2 + " + pr + "^2$", p: "D’après le théorème de Pythagore : $" + qr + "^2 = " + pq + "^2 + " + pr + "^2$." },
-    { t: "Je remplace par les valeurs", c: "$" + qr + "^2 = " + pytriL(a) + "^2 + " + pytriL(b) + "^2$", p: "$" + qr + "^2 = " + pytriL(a) + "^2 + " + pytriL(b) + "^2$." },
-    { t: "Je calcule les carrés", c: "$" + qr + "^2 = " + pytriL(fm(A)) + " + " + pytriL(fm(B)) + " = " + pytriL(fm(S)) + "$", p: "$" + qr + "^2 = " + pytriL(fm(A)) + " + " + pytriL(fm(B)) + " = " + pytriL(fm(S)) + "$." },
+    { t: "J’écris le théorème de Pythagore", c: "$" + pytriH(qr + "^2") + " = " + pytriK(pq + "^2") + " + " + pytriK(pr + "^2") + "$", p: "D’après le théorème de Pythagore : $" + pytriH(qr + "^2") + " = " + pytriK(pq + "^2") + " + " + pytriK(pr + "^2") + "$." },
+    { t: "Je remplace par les valeurs", c: "$" + pytriH(qr + "^2") + " = " + pytriK(pytriL(a) + "^2") + " + " + pytriK(pytriL(b) + "^2") + "$", p: "$" + pytriH(qr + "^2") + " = " + pytriK(pytriL(a) + "^2") + " + " + pytriK(pytriL(b) + "^2") + "$." },
+    { t: "Je calcule les carrés", c: "$" + pytriH(qr + "^2") + " = " + pytriK(pytriL(fm(A))) + " + " + pytriK(pytriL(fm(B))) + " = " + pytriH(pytriL(fm(S))) + "$", p: "$" + pytriH(qr + "^2") + " = " + pytriK(pytriL(fm(A))) + " + " + pytriK(pytriL(fm(B))) + " = " + pytriH(pytriL(fm(S))) + "$." },
     { t: "Je prends la racine carrée", c: fin, p: "Donc " + fin + (exact ? "." : ", arrondi au dixième.") },
     { t: "Je conclus", c: "L’hypoténuse [" + qr + "] mesure " + (exact ? "" : "environ ") + "**" + val + " " + u + "**.", p: "L’hypoténuse [" + qr + "] mesure " + (exact ? "" : "environ ") + val + " " + u + "." }
   ];
@@ -849,12 +859,12 @@ function pytriEtapesCote(c, a, u, L) {
   if (c <= a) return { titre: "Côté de l’angle droit", etapes: [{ t: "Je vérifie", c: "L’hypoténuse doit être le plus grand côté : choisis un nombre plus grand pour l’hypoténuse.", p: "L’hypoténuse doit être le plus grand côté." }], reponse: { erreur: true } };
   const C = c * c, A = a * a, S = C - A, r = Math.round(Math.sqrt(S)), exact = r * r === S, t = pytriRacineDix(S);
   const val = exact ? String(r) : pytriDix(t);
-  const fin = "$" + pr + " = \\sqrt{" + pytriL(fm(S)) + "}" + (exact ? " = " + r : " \\approx " + pytriL(val)) + pytriU(u) + "$";
+  const fin = "$" + pytriK(pr) + " = \\sqrt{" + pytriL(fm(S)) + "}" + (exact ? " = " + r : " \\approx " + pytriL(val)) + pytriU(u) + "$";
   const etapes = [
     { t: "Je repère l’hypoténuse", c: "Le triangle est rectangle en " + P + " : l’hypoténuse est [" + qr + "] (" + c + " " + u + "). Je cherche [" + pr + "], un côté de l’angle droit.", p: "Le triangle " + L.join("") + " est rectangle en " + P + " : [" + qr + "] est l’hypoténuse." },
-    { t: "J’écris Pythagore, côté cherché seul", c: "$" + pr + "^2 = " + qr + "^2 - " + pq + "^2$", p: "D’après le théorème de Pythagore : $" + pr + "^2 = " + qr + "^2 - " + pq + "^2$." },
-    { t: "Je remplace par les valeurs", c: "$" + pr + "^2 = " + pytriL(c) + "^2 - " + pytriL(a) + "^2$", p: "$" + pr + "^2 = " + pytriL(c) + "^2 - " + pytriL(a) + "^2$." },
-    { t: "Je calcule les carrés", c: "$" + pr + "^2 = " + pytriL(fm(C)) + " - " + pytriL(fm(A)) + " = " + pytriL(fm(S)) + "$", p: "$" + pr + "^2 = " + pytriL(fm(C)) + " - " + pytriL(fm(A)) + " = " + pytriL(fm(S)) + "$." },
+    { t: "J’écris Pythagore, côté cherché seul", c: "$" + pytriK(pr + "^2") + " = " + pytriH(qr + "^2") + " - " + pytriK(pq + "^2") + "$", p: "D’après le théorème de Pythagore : $" + pytriK(pr + "^2") + " = " + pytriH(qr + "^2") + " - " + pytriK(pq + "^2") + "$." },
+    { t: "Je remplace par les valeurs", c: "$" + pytriK(pr + "^2") + " = " + pytriH(pytriL(c) + "^2") + " - " + pytriK(pytriL(a) + "^2") + "$", p: "$" + pytriK(pr + "^2") + " = " + pytriH(pytriL(c) + "^2") + " - " + pytriK(pytriL(a) + "^2") + "$." },
+    { t: "Je calcule les carrés", c: "$" + pytriK(pr + "^2") + " = " + pytriH(pytriL(fm(C))) + " - " + pytriK(pytriL(fm(A))) + " = " + pytriK(pytriL(fm(S))) + "$", p: "$" + pytriK(pr + "^2") + " = " + pytriH(pytriL(fm(C))) + " - " + pytriK(pytriL(fm(A))) + " = " + pytriK(pytriL(fm(S))) + "$." },
     { t: "Je prends la racine carrée", c: fin, p: "Donc " + fin + (exact ? "." : ", arrondi au dixième.") },
     { t: "Je conclus", c: "Le côté [" + pr + "] mesure " + (exact ? "" : "environ ") + "**" + val + " " + u + "**.", p: "Le côté [" + pr + "] mesure " + (exact ? "" : "environ ") + val + " " + u + "." }
   ];
@@ -869,9 +879,9 @@ function pytriEtapesRec(x, y, z, u) {
   const G = g * g, A = p1 * p1, B = p2 * p2, S = A + B, rect = G === S;
   const etapes = [
     { t: "Je repère le plus grand côté", c: "Le plus grand côté mesure **" + g + " " + u + "**.", p: "Le plus grand côté mesure " + g + " " + u + "." },
-    { t: "Je calcule son carré", c: "$" + g + "^2 = " + pytriL(fm(G)) + "$", p: "$" + g + "^2 = " + pytriL(fm(G)) + "$." },
-    { t: "Je calcule la somme des carrés des deux autres côtés", c: "$" + p1 + "^2 + " + p2 + "^2 = " + pytriL(fm(A)) + " + " + pytriL(fm(B)) + " = " + pytriL(fm(S)) + "$", p: "$" + p1 + "^2 + " + p2 + "^2 = " + pytriL(fm(A)) + " + " + pytriL(fm(B)) + " = " + pytriL(fm(S)) + "$." },
-    { t: "Je compare", c: rect ? "$" + pytriL(fm(G)) + " = " + pytriL(fm(S)) + "$ : il y a **égalité**." : "$" + pytriL(fm(G)) + " \\neq " + pytriL(fm(S)) + "$ : il n’y a **pas égalité**.", p: rect ? "$" + g + "^2 = " + p1 + "^2 + " + p2 + "^2$ : il y a égalité." : "$" + g + "^2 \\neq " + p1 + "^2 + " + p2 + "^2$ : il n’y a pas égalité." },
+    { t: "Je calcule son carré", c: "$" + pytriH(g + "^2") + " = " + pytriH(pytriL(fm(G))) + "$", p: "$" + pytriH(g + "^2") + " = " + pytriH(pytriL(fm(G))) + "$." },
+    { t: "Je calcule la somme des carrés des deux autres côtés", c: "$" + pytriK(p1 + "^2") + " + " + pytriK(p2 + "^2") + " = " + pytriK(pytriL(fm(A))) + " + " + pytriK(pytriL(fm(B))) + " = " + pytriK(pytriL(fm(S))) + "$", p: "$" + pytriK(p1 + "^2") + " + " + pytriK(p2 + "^2") + " = " + pytriK(pytriL(fm(A))) + " + " + pytriK(pytriL(fm(B))) + " = " + pytriK(pytriL(fm(S))) + "$." },
+    { t: "Je compare", c: rect ? "$" + pytriH(pytriL(fm(G))) + " = " + pytriK(pytriL(fm(S))) + "$ : il y a **égalité**." : "$" + pytriH(pytriL(fm(G))) + " \\neq " + pytriK(pytriL(fm(S))) + "$ : il n’y a **pas égalité**.", p: rect ? "$" + g + "^2 = " + p1 + "^2 + " + p2 + "^2$ : il y a égalité." : "$" + g + "^2 \\neq " + p1 + "^2 + " + p2 + "^2$ : il n’y a pas égalité." },
     { t: "Je conclus", c: rect ? "D’après la réciproque du théorème de Pythagore, le triangle est **rectangle**. L’angle droit est en face du côté de " + g + " " + u + "." : "Le triangle n’est **pas rectangle**.", p: rect ? "D’après la réciproque du théorème de Pythagore, le triangle est rectangle : l’angle droit est opposé au côté de " + g + " " + u + "." : "Le triangle n’est pas rectangle." }
   ];
   return { titre: "Le triangle de côtés " + s.join(", ") + " " + u + " est-il rectangle ?", etapes, reponse: { rectangle: rect, G, S } };

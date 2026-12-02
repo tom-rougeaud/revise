@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-54Lc5NPjM2JjFGFqO5AjLCXWSnXQ9zloHik9hr2kogI='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-54Lc5NPjM2JjFGFqO5AjLCXWSnXQ9zloHik9hr2kogI='; style-src 'self' 'sha256-N8JrDtT7+q0Bnxd4B5tWy7ggRwo3aVu8byTpdAMDi4Y='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Exemples · Espace</title>
 <!--
-  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.5.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -170,6 +170,13 @@ input[type="number"], input[type="text"] { min-height: 48px; padding: 0 12px; bo
 .arbre text { font-family: inherit; font-weight: 700; font-size: 15px; text-anchor: middle; fill: var(--encre); }
 .arbre .premier-t { fill: #fff; }
 .arbre line { stroke: var(--accent); stroke-width: 1.8; }
+
+/* flèches de développement (SVG) : une couleur par produit, le texte reprend le ton de sa flèche */
+.fl { max-width: 100%; height: auto; }
+.fl text { font-family: inherit; font-weight: 800; font-size: 20px; text-anchor: middle; fill: var(--encre); }
+.fl path { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.fl .pA { stroke: #7438C0; } .fl .pB { stroke: #B05200; } .fl .pC { stroke: #0E7C86; } .fl .pR { stroke: #B4332A; }
+.fl .tA { fill: #7438C0; } .fl .tB { fill: #B05200; } .fl .tC { fill: #0E7C86; } .fl .tR { fill: #B4332A; }
 
 /* sommaire du cours */
 .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }

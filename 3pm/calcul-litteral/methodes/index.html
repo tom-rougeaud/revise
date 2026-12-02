@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-euKx/QvI9+UPR+8Pe7pmRtWGQr/DB1DOlCV7pX26o8E='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CUuFWdvuUAKl6AD+nMIRH0GK8RC9vxh8Y+hLGyxpA9o='; style-src 'self' 'sha256-N8JrDtT7+q0Bnxd4B5tWy7ggRwo3aVu8byTpdAMDi4Y='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Méthodes · Calcul littéral</title>
 <!--
-  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.5.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -170,6 +170,13 @@ input[type="number"], input[type="text"] { min-height: 48px; padding: 0 12px; bo
 .arbre text { font-family: inherit; font-weight: 700; font-size: 15px; text-anchor: middle; fill: var(--encre); }
 .arbre .premier-t { fill: #fff; }
 .arbre line { stroke: var(--accent); stroke-width: 1.8; }
+
+/* flèches de développement (SVG) : une couleur par produit, le texte reprend le ton de sa flèche */
+.fl { max-width: 100%; height: auto; }
+.fl text { font-family: inherit; font-weight: 800; font-size: 20px; text-anchor: middle; fill: var(--encre); }
+.fl path { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.fl .pA { stroke: #7438C0; } .fl .pB { stroke: #B05200; } .fl .pC { stroke: #0E7C86; } .fl .pR { stroke: #B4332A; }
+.fl .tA { fill: #7438C0; } .fl .tB { fill: #B05200; } .fl .tC { fill: #0E7C86; } .fl .tR { fill: #B4332A; }
 
 /* sommaire du cours */
 .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
@@ -780,8 +787,36 @@ function programmeSVG(a, k) {
   return s;
 }
 
+/* ===== SECTION : Flèches du développement (x + 5)(x + 2) : une couleur par produit ===== */
+/* Chaque terme de la 1re parenthèse multiplie chaque terme de la 2e. Flèches au-dessus : x × x (violet) et x × 2 (orange) ;
+   en dessous : 5 × x (bleu-vert) et 5 × 2 (rouge). Les arcs sont emboîtés : aucun ne croise un autre ni un texte. */
+function flechesSVG() {
+  const s = sv("svg", { viewBox: "0 0 320 190", width: "320", class: "fl", role: "img", "aria-label": "Développement de x plus 5 fois x plus 2 : quatre flèches, x fois x, x fois 2, 5 fois x et 5 fois 2, donnent x au carré plus 2x plus 5x plus 10" });
+  /* jetons de la ligne de départ, centrés à ces abscisses (ligne de base y = 80) */
+  [[40, "("], [58, "x"], [78, "+"], [98, "5"], [114, ")"], [134, "("], [152, "x"], [172, "+"], [192, "2"], [208, ")"]].forEach(([x, t]) => { const e = sv("text", { x: x, y: 80 }); e.textContent = t; s.appendChild(e); });
+  /* arc de x1 à x2 : haut = true au-dessus du texte (pointe vers le bas), sinon en dessous (pointe vers le haut) ; h = hauteur de l’arc */
+  const arc = (x1, x2, haut, h, k) => {
+    const y = haut ? 62 : 94, d = haut ? -1 : 1;
+    s.appendChild(sv("path", { d: "M" + x1 + " " + y + " C " + x1 + " " + (y + d * h) + ", " + x2 + " " + (y + d * h) + ", " + x2 + " " + y, class: "p" + k }));
+    s.appendChild(sv("path", { d: "M" + (x2 - 5) + " " + (y + d * 8) + " L" + x2 + " " + y + " L" + (x2 + 5) + " " + (y + d * 8), class: "p" + k }));
+  };
+  arc(61, 152, true, 36, "A");   /* x × x */
+  arc(55, 192, true, 66, "B");   /* x × 2 (arc extérieur) */
+  arc(101, 152, false, 28, "C"); /* 5 × x */
+  arc(95, 192, false, 54, "R");  /* 5 × 2 (arc extérieur) */
+  /* résultat : chaque produit reprend la couleur de sa flèche */
+  const r = sv("text", { x: 160, y: 172 });
+  /* l’exposant 2 est un petit tspan relevé (dy = -8), suivi d’un tspan qui redescend (dy = 8) : pas d’exposant Unicode */
+  [["= ", "", 0, 20], ["x", "tA", 0, 20], ["2", "tA", -8, 13], [" + ", "", 8, 20], ["2x", "tB", 0, 20], [" + ", "", 0, 20], ["5x", "tC", 0, 20], [" + ", "", 0, 20], ["10", "tR", 0, 20]].forEach(([t, c, dy, fs]) => {
+    const at = { "font-size": String(fs) }; if (c) at.class = c; if (dy) at.dy = String(dy);
+    const sp = sv("tspan", at); sp.textContent = t; r.appendChild(sp);
+  });
+  s.appendChild(r);
+  return s;
+}
+
 /* ===== SECTION : Enregistrement des figures (voir FIGURES dans commun.js) ===== */
-FIGURES.rectangle = { place: "methode", creer: () => { const f = el("div", "ligne"); f.appendChild(rectangleSVG(5, 2)); return f; } };
+FIGURES.rectangle = { place: "methode", creer: () => { const f = el("div", "ligne"); f.appendChild(rectangleSVG(5, 2)); f.appendChild(flechesSVG()); return f; } };
 FIGURES.programme = { place: "methode", creer: () => { const f = el("div", "ligne"); f.appendChild(programmeSVG(3, 4)); return f; } };
 
 /*
@@ -837,24 +872,48 @@ function clFrac(p, q) {
 }
 /* <<< OUTILS CL */
 
+/* ===== SECTION : Couleurs d’aide (KaTeX \textcolor), à employer avec parcimonie ===== */
+/* Teintes sobres du site : violet = 1er produit / valeur mise à la place de la lettre, orange, bleu-vert, rouge brique */
+const CL_COUL = { A: "#7438C0", B: "#B05200", C: "#0E7C86", R: "#B4332A" };
+/* Colore un morceau de LaTeX : clCoul("A", "3x") */
+function clCoul(k, tex) { return "\\textcolor{" + CL_COUL[k] + "}{" + tex + "}"; }
+/* Comme clSuite, mais chaque terme prend la couleur de sa clé (le signe reste noir) : clSuiteCoul([[1,2],[5,1]], ["A","B"]) */
+function clSuiteCoul(termes, cles) {
+  let s = "";
+  termes.forEach(([a, p], i) => { const t = clCoul(cles[i], clTerme(a, p)); s += s ? (a < 0 ? " - " : " + ") + t : (a < 0 ? "-" : "") + t; });
+  return s || "0";
+}
+/* Comme clSub, mais la valeur mise à la place de x est en couleur A : « 3 \times 4 + 5 » avec le 4 en violet */
+function clSubC(a, b, v) { return (a === 1 ? "" : clPar(a) + " \\times ") + clCoul("A", clPar(v)) + (b === 0 ? "" : (b < 0 ? " - " : " + ") + clNum(Math.abs(b))); }
+/* Comme clSubst, mais chaque valeur mise à la place de x est en couleur A */
+function clSubstC(c, v) {
+  const n = c.length - 1; let s = "";
+  c.forEach((a, i) => {
+    const k = n - i; if (a === 0) return;
+    const t = k === 0 ? clNum(Math.abs(a)) : (Math.abs(a) === 1 ? "" : clNum(Math.abs(a)) + " \\times ") + (k === 1 ? clCoul("A", String(v)) : clCoul("A", String(v)) + "^{" + k + "}");
+    s += s ? (a < 0 ? " - " : " + ") + t : (a < 0 ? "-" : "") + t;
+  });
+  return s || "0";
+}
+
 /* ===== SECTION : Méthode 1 · développer (px + a)(x + b) ===== */
 /* Quatre produits, réduction, vérification avec x = 2 */
 function etapesDevelopper(p, a, b) {
   const prod = "(" + clPoly([p, a]) + ")(" + clPoly([1, b]) + ")", px = clPoly([p, 0]);
-  const brut = clSuite([[p, 2], [p * b, 1], [a, 1], [a * b, 0]]);
+  const brut = clSuite([[p, 2], [p * b, 1], [a, 1], [a * b, 0]]), brutC = clSuiteCoul([[p, 2], [p * b, 1], [a, 1], [a * b, 0]], ["A", "B", "C", "R"]);
   const red = clMul([p, a], [1, b]), redTxt = clPoly(red);
   const regroupe = clSuite([[p * b, 1], [a, 1]]) + " = " + clPoly([p * b + a, 0]);
   const x0 = 2, v1 = p * x0 + a, v2 = x0 + b;
-  const gauche = "(" + clSub(p, a, x0) + ")(" + clSub(1, b, x0) + ") = " + clPar(v1) + " \\times " + clPar(v2) + " = " + clNum(v1 * v2);
-  const droite = clSubst(red, x0) + " = " + clNum(red[0] * x0 * x0 + red[1] * x0 + red[2]);
-  const quatre = clD(px + " \\times x") + ", " + clD(px + " \\times " + clPar(b)) + ", " + clD(clPar(a) + " \\times x") + ", " + clD(clPar(a) + " \\times " + clPar(b));
+  const gauche = "(" + clSubC(p, a, x0) + ")(" + clSubC(1, b, x0) + ") = " + clPar(v1) + " \\times " + clPar(v2) + " = " + clNum(v1 * v2);
+  const droite = clSubstC(red, x0) + " = " + clNum(red[0] * x0 * x0 + red[1] * x0 + red[2]);
+  const quatre = clD(clCoul("A", px + " \\times x")) + ", " + clD(clCoul("B", px + " \\times " + clPar(b))) + ", " + clD(clCoul("C", clPar(a) + " \\times x")) + ", " + clD(clCoul("R", clPar(a) + " \\times " + clPar(b)));
   return {
     titre: "Développer " + clD(prod),
     etapes: [
       { t: "Je repère les quatre produits", c: quatre + ".", p: "Chaque terme de la première parenthèse multiplie chaque terme de la seconde : " + quatre + "." },
-      { t: "J’écris la somme des quatre produits", c: clD(brut) + ".", p: "J’écris la somme des quatre produits : " + clD(prod + " = " + brut) + "." },
+      { t: "J’écris la somme des quatre produits", c: clD(brutC) + ".", p: "J’écris la somme des quatre produits : " + clD(prod + " = " + brutC) + "." },
       { t: "Je réduis", c: clD(regroupe) + ", donc **" + clD(redTxt) + "**.", p: "Je regroupe les termes en $x$ : " + clD(regroupe) + ". Donc " + clD(prod + " = " + redTxt) + "." },
-      { t: "Je vérifie avec 2", c: "Avec $x = 2$, les deux côtés valent **" + clNum(v1 * v2) + "**.", p: "Je vérifie avec $x = 2$ : " + clD(gauche) + " et " + clD(droite) + ". Les deux résultats sont égaux." }
+      { t: "Je vérifie avec 2", c: "Avec " + clD(clCoul("A", "x = 2")) + ", les deux côtés valent **" + clNum(v1 * v2) + "**.", p: "Je vérifie avec " + clD(clCoul("A", "x = 2")) + " : " + clD(gauche) + " et " + clD(droite) + ". Les deux résultats sont égaux." }
     ],
     reponse: { coefs: red, texte: redTxt }
   };
@@ -934,9 +993,9 @@ function etapesEquation(a, b, c, d) {
   const div = ent ? clD("x = " + clNum(F) + " \\div " + E + " = " + sol) : clD("x = \\dfrac{" + clNum(F) + "}{" + E + "}" + (sol !== "\\dfrac{" + clNum(F) + "}{" + E + "}" ? " = " + sol : ""));
   etapes.push({ t: "Je divise par " + E, c: div + ".", p: "Je divise les deux côtés par " + E + " : " + div + "." });
   if (ent) {
-    const s = F / E, g1 = clSub(a, b, s), g2 = clSub(c, d, s), val = clNum(a * s + b);
+    const s = F / E, g1 = clSubC(a, b, s), g2 = clSubC(c, d, s), val = clNum(a * s + b);
     const ver = clD(g1 + " = " + val) + " et " + clD(g2 + " = " + clNum(c * s + d));
-    etapes.push({ t: "Je vérifie", c: ver + ".", p: "Je vérifie en remplaçant $x$ par " + clD(clNum(s)) + " : " + ver + ". Les deux côtés sont égaux." });
+    etapes.push({ t: "Je vérifie", c: ver + ".", p: "Je vérifie en remplaçant " + clD(clCoul("A", "x")) + " par " + clD(clCoul("A", clNum(s))) + " : " + ver + ". Les deux côtés sont égaux." });
   }
   etapes.push({ t: "Je conclus", c: "La solution est **" + clD("x = " + sol) + "**.", p: "La solution de l’équation est " + clD("x = " + sol) + "." });
   return { titre, etapes, reponse: { num: F / (pgcd(Math.abs(F), Math.abs(E)) || 1), den: E / (pgcd(Math.abs(F), Math.abs(E)) || 1), entier: ent } };
@@ -982,7 +1041,7 @@ function etapesNul(p1, q1, p2, q2) {
     { t: "Je résous le second facteur", c: resout(p2, q2, r2) + ".", p: "Second facteur : " + resout(p2, q2, r2) + "." }
   ];
   if (ent1 && ent2) {
-    const ve = r => { const u = clSub(p1, q1, r), w = clSub(p2, q2, r), a1 = p1 * r + q1, a2 = p2 * r + q2; return clD("(" + u + ")(" + w + ") = " + clPar(a1) + " \\times " + clPar(a2) + " = 0"); };
+    const ve = r => { const u = clSubC(p1, q1, r), w = clSubC(p2, q2, r), a1 = p1 * r + q1, a2 = p2 * r + q2; return clD("(" + u + ")(" + w + ") = " + clPar(a1) + " \\times " + clPar(a2) + " = 0"); };
     const v1 = ve(-q1 / p1), v2 = ve(-q2 / p2);
     etapes.push({ t: "Je vérifie", c: v1 + " et " + v2 + ".", p: "Je vérifie les valeurs dans le produit de départ : " + v1 + " et " + v2 + "." });
   }

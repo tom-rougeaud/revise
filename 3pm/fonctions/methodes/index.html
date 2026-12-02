@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5l9xSteEC12XYw7iin9rR/qK4u5f5ZsvIXwJH8vygJY='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nfGMXnpEazKo4YVkTPzGtYayXBVAz6ugYuZHt88/2iQ='; style-src 'self' 'sha256-N8JrDtT7+q0Bnxd4B5tWy7ggRwo3aVu8byTpdAMDi4Y='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Méthodes · Fonctions</title>
 <!--
-  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.5.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -170,6 +170,13 @@ input[type="number"], input[type="text"] { min-height: 48px; padding: 0 12px; bo
 .arbre text { font-family: inherit; font-weight: 700; font-size: 15px; text-anchor: middle; fill: var(--encre); }
 .arbre .premier-t { fill: #fff; }
 .arbre line { stroke: var(--accent); stroke-width: 1.8; }
+
+/* flèches de développement (SVG) : une couleur par produit, le texte reprend le ton de sa flèche */
+.fl { max-width: 100%; height: auto; }
+.fl text { font-family: inherit; font-weight: 800; font-size: 20px; text-anchor: middle; fill: var(--encre); }
+.fl path { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.fl .pA { stroke: #7438C0; } .fl .pB { stroke: #B05200; } .fl .pC { stroke: #0E7C86; } .fl .pR { stroke: #B4332A; }
+.fl .tA { fill: #7438C0; } .fl .tB { fill: #B05200; } .fl .tC { fill: #0E7C86; } .fl .tR { fill: #B4332A; }
 
 /* sommaire du cours */
 .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
@@ -843,6 +850,12 @@ function foncNb(x) { const v = Math.round(x * 100) / 100; return String(v).repla
 function foncForm(a, b) { return (a === 1 ? "x" : foncNb(a) + "x") + (b ? " + " + foncNb(b) : ""); }
 /* Formule « ax + b » avec x remplacé par une valeur : (5, 30, 6) → 5 \times 6 + 30 */
 function foncRemplace(a, b, x) { return foncNb(a) + " \\times " + foncNb(x) + (b ? " + " + foncNb(b) : ""); }
+/* Couleur d’aide (KaTeX \textcolor) : la lettre x et la valeur qui la remplace prennent le même violet, pour voir la correspondance */
+function foncCoul(tex) { return "\\textcolor{#7438C0}{" + tex + "}"; }
+/* Comme foncForm, avec la lettre x en violet : 3x + 2 */
+function foncFormC(a, b) { return (a === 1 ? "" : foncNb(a)) + foncCoul("x") + (b ? " + " + foncNb(b) : ""); }
+/* Comme foncRemplace, avec la valeur mise à la place de x en violet : 3 \times 5 + 2 */
+function foncRemplaceC(a, b, x) { return foncNb(a) + " \\times " + foncCoul(foncNb(x)) + (b ? " + " + foncNb(b) : ""); }
 
 /* ===== SECTION : Méthode 1 · calculer une image ===== */
 /* Image de x par f(x) = ax + b */
@@ -851,8 +864,8 @@ function etapesImage(a, b, x) {
   return {
     titre: "Image de " + x + " par $f(x) = " + F + "$",
     etapes: [
-      { t: "J’écris la formule", c: "$f(x) = " + F + "$", p: "La fonction est $f(x) = " + F + "$." },
-      { t: "Je remplace $x$ par " + x, c: "$f(" + x + ") = " + foncRemplace(a, b, x) + "$", p: "Je remplace $x$ par " + x + " : $f(" + x + ") = " + foncRemplace(a, b, x) + "$." },
+      { t: "J’écris la formule", c: "$f(x) = " + foncFormC(a, b) + "$", p: "La fonction est $f(x) = " + foncFormC(a, b) + "$." },
+      { t: "Je remplace $" + foncCoul("x") + "$ par $" + foncCoul(x) + "$", c: "$f(" + foncCoul(x) + ") = " + foncRemplaceC(a, b, x) + "$", p: "Je remplace $" + foncCoul("x") + "$ par $" + foncCoul(x) + "$ : $f(" + foncCoul(x) + ") = " + foncRemplaceC(a, b, x) + "$." },
       { t: "Je calcule", c: "$f(" + x + ") = " + (b ? foncNb(prod) + " + " + foncNb(b) + " = " : "") + "\\mathbf{" + foncNb(res) + "}$", p: "La multiplication d’abord : $f(" + x + ") = " + (b ? foncNb(prod) + " + " + foncNb(b) + " = " : "") + foncNb(res) + "$." },
       { t: "Je conclus", c: "L’image de " + x + " est **" + res + "**.", p: "L’image de " + x + " par $f$ est " + res + "." }
     ],
@@ -870,7 +883,7 @@ function etapesAntecedent(a, b, y) {
   ];
   if (b === 0) { etapes.shift(); etapes.unshift({ t: "Je traduis par une équation", c: "$" + foncNb(a) + "x = " + y + "$", p: "Je cherche $x$ tel que $" + foncNb(a) + "x = " + y + "$." }); etapes.splice(1, 1); }
   etapes.push({ t: "Je divise par " + a, c: "$x = " + foncNb(d) + " \\div " + foncNb(a) + " = \\mathbf{" + foncNb(x) + "}$" + (exact ? "" : " (valeur arrondie au centième)"), p: "Je divise par " + a + " : $x = " + foncNb(d) + " \\div " + foncNb(a) + " = " + foncNb(x) + "$" + (exact ? "." : " (valeur arrondie).") });
-  if (exact && x >= 0) etapes.push({ t: "Je vérifie", c: "$f(" + foncNb(x) + ") = " + foncRemplace(a, b, x) + " = " + y + "$ ✓", p: "Vérification : $f(" + foncNb(x) + ") = " + foncRemplace(a, b, x) + " = " + y + "$." });
+  if (exact && x >= 0) etapes.push({ t: "Je vérifie", c: "$f(" + foncCoul(foncNb(x)) + ") = " + foncRemplaceC(a, b, x) + " = " + y + "$ ✓", p: "Vérification : $f(" + foncCoul(foncNb(x)) + ") = " + foncRemplaceC(a, b, x) + " = " + y + "$." });
   etapes.push({ t: "Je conclus", c: d < 0 ? "$x$ est négatif : dans une situation de prix, il n’y a pas d’antécédent." : "L’antécédent de " + y + " est **" + foncNb(x).replace("{,}", ",") + "**.", p: d < 0 ? "L’antécédent de " + y + " est négatif : il n’a pas de sens ici." : "L’antécédent de " + y + " est " + foncNb(x).replace("{,}", ",") + "." });
   return { titre: "Antécédent de " + y + " par $f(x) = " + F + "$", etapes, reponse: { x, exact, d } };
 }
@@ -896,8 +909,8 @@ function etapesTracer(a, b, x) {
   return {
     titre: "Tracer la droite de $f(x) = " + F + "$",
     etapes: [
-      { t: "Premier point : $x = 0$", c: "$f(0) = " + foncRemplace(a, b, 0) + " = " + b + "$ : le point $(0\\,;\\," + b + ")$", p: "$f(0) = " + b + "$ : premier point $(0\\,;\\," + b + ")$." },
-      { t: "Deuxième point : $x = " + x + "$", c: "$f(" + x + ") = " + foncRemplace(a, b, x) + " = " + y + "$ : le point $(" + x + "\\,;\\," + y + ")$", p: "$f(" + x + ") = " + foncRemplace(a, b, x) + " = " + y + "$ : deuxième point $(" + x + "\\,;\\," + y + ")$." },
+      { t: "Premier point : $x = 0$", c: "$f(" + foncCoul("0") + ") = " + foncRemplaceC(a, b, 0) + " = " + b + "$ : le point $(0\\,;\\," + b + ")$", p: "$f(0) = " + b + "$ : premier point $(0\\,;\\," + b + ")$." },
+      { t: "Deuxième point : $x = " + x + "$", c: "$f(" + foncCoul(x) + ") = " + foncRemplaceC(a, b, x) + " = " + y + "$ : le point $(" + x + "\\,;\\," + y + ")$", p: "$f(" + foncCoul(x) + ") = " + foncRemplaceC(a, b, x) + " = " + y + "$ : deuxième point $(" + x + "\\,;\\," + y + ")$." },
       { t: "Je place les points", c: "Je place $(0\\,;\\," + b + ")$ et $(" + x + "\\,;\\," + y + ")$ dans le repère.", p: "Je place les deux points dans le repère." },
       { t: "Je trace la droite", c: "Je trace la droite qui passe par les deux points.", p: "Je trace la droite qui passe par ces deux points." }
     ],
