@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vv4cTYMkM6VygYCe9K6seaGJnr0vqhBsfoIx+SNnhVs='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-v8giX99CMz+ZqokXO2sy1IW4rG3BSI9/RTSPIYtK6hE='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Cours · Diviseurs</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "chapitre": "Nombres entiers et arithmétique", "objectifs": ["Je sais reconnaître un multiple et un diviseur, avec les critères de divisibilité.", "Je sais dire si un nombre est premier.", "Je sais décomposer un nombre en produit de facteurs premiers.", "Je sais rendre une fraction irréductible.", "Je sais partager deux quantités en lots identiques."], "travail": "Ton classeur range ==9 cartes par page==. Tu as ==360 cartes==, dont ==252 brillantes==. Les pages seront-elles toutes pleines ? Quelle part de ta collection brille ? Tu sauras répondre avec les notions 1 et 4.", "notions": [{"n": 1, "titre": "Multiples, diviseurs et critères de divisibilité", "figure": "criteres", "decouvre": "Un classeur range ==9 cartes par page==. Avec ==360 cartes==, les pages sont-elles toutes pleines ? Et avec ==365 cartes== ?", "methode": ["Je divise 360 par 9 : 360 = 9 × 40, le reste vaut 0. La division tombe juste.", "Je divise 365 par 9 : 365 = 9 × 40 + 5. Le reste vaut 5 : la division ne tombe pas juste.", "Pour aller plus vite, j’additionne les chiffres : si la somme est dans la table de 9, le nombre est divisible par 9."], "solution": ["Avec 360 cartes, les 40 pages sont pleines : 360 est un **multiple** de 9, et 9 est un **diviseur** de 360.", "Avec 365 cartes, il y a 40 pages pleines et une 41e page avec seulement 5 cartes."], "retiens": ["a est un **multiple** de b, et b est un **diviseur** de a, si $a = b \\times k$ avec $k$ entier : le reste de a ÷ b vaut 0.", "**Critères** · par 2 : dernier chiffre pair ; par 5 : 0 ou 5 ; par 10 : 0 ; par 3 ou 9 : la somme des chiffres est dans la table de 3 ou de 9."], "attention": "Divisible par 3 ne veut pas dire divisible par 9 : 15 est divisible par 3, mais pas par 9.", "amoi": [["465 est-il divisible par 3 ? par 9 ?", "Par 3 oui, par 9 non (4 + 6 + 5 = 15)."], ["Combien de pages pleines font 252 cartes ?", "252 ÷ 9 = 28 pages."]]}, {"n": 2, "titre": "Nombres premiers", "figure": "premiers", "decouvre": "Au Japon, le ==tome 114== de One Piece est sorti le 4 mars 2026. Peut-on ranger 114 tomes en piles égales, de plusieurs façons ? Et 113 tomes ?", "methode": ["J’essaie de diviser 114 par 2 : 114 = 2 × 57. La division tombe juste.", "J’essaie de diviser 113 par les nombres premiers 2, 3, 5 et 7 : il reste toujours quelque chose.", "Je m’arrête quand le diviseur multiplié par lui-même dépasse 113 : 11 × 11 = 121.", "Je conclus : 113 n’a que deux diviseurs, 1 et 113."], "solution": ["114 tomes se rangent en piles égales : 2 piles de 57, 3 piles de 38, 6 piles de 19… 114 n’est pas premier.", "113 tomes ne se rangent qu’en une pile de 113, ou en 113 piles d’un tome : 113 est un **nombre premier**."], "retiens": ["Un nombre est **premier** s’il a exactement deux diviseurs : 1 et lui-même.", "Les nombres premiers jusqu’à 30 : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29."], "attention": "1 n’est pas premier, et 2 est le seul nombre premier pair. Un seul contre-exemple suffit : 9 est impair, mais 9 = 3 × 3.", "amoi": [["91 est-il premier ?", "Non : 91 = 7 × 13."], ["97 est-il premier ?", "Oui : ni 2, ni 3, ni 5, ni 7 ; 11 × 11 = 121 dépasse 97."]]}, {"n": 3, "titre": "Décomposer en produit de facteurs premiers", "figure": "arbre", "decouvre": "Le ==7 décembre 2025==, les Simpson ont diffusé leur ==800e épisode==. Peut-on écrire 800 comme un produit de nombres premiers ?", "methode": ["Je divise 800 par 2, le plus petit nombre premier, tant que c’est possible : 5 fois. J’obtiens 25.", "25 est impair : j’essaie 3, puis 5. 25 ÷ 5 = 5, puis 5 ÷ 5 = 1.", "Je m’arrête quand j’arrive à 1.", "Je compte les facteurs : 5 fois le 2 et 2 fois le 5. J’écris les exposants."], "solution": ["800 = 2 × 2 × 2 × 2 × 2 × 5 × 5, soit **800 = 2⁵ × 5²**.", "Je vérifie : 2⁵ × 5² = 32 × 25 = 800."], "retiens": ["Tout nombre entier plus grand que 1 s’écrit comme un **produit de nombres premiers**. C’est sa **décomposition**, et elle est unique.", "On divise par 2, 3, 5, 7… tant que c’est possible : **360 = 2³ × 3² × 5**."], "attention": "L’exposant compte les facteurs : 2⁵ = 2 × 2 × 2 × 2 × 2 = 32. Ce n’est pas 2 × 5.", "amoi": [["Décompose 114.", "114 = 2 × 3 × 19."], ["Calcule 2³ × 5.", "2³ × 5 = 8 × 5 = 40."]]}, {"n": 4, "titre": "Rendre une fraction irréductible", "decouvre": "Dans une collection de ==360 cartes==, ==252== sont brillantes. Quelle part de la collection brille ? Peut-on l’écrire avec des nombres plus petits ?", "methode": ["J’écris la fraction : 252 cartes brillantes sur 360, soit {{252/360}}.", "Je décompose le numérateur et le dénominateur en facteurs premiers.", "Je barre les facteurs communs, en haut et en bas : 2² × 3² = 36.", "Je multiplie ce qui reste : 7 en haut, 2 × 5 = 10 en bas."], "solution": ["{{252/360}} = {{7/10}} : 7 cartes sur 10 brillent, soit 70 % de la collection.", "{{7/10}} est **irréductible** : 7 et 10 n’ont plus de diviseur commun, sauf 1."], "retiens": ["Une fraction est **irréductible** quand le numérateur et le dénominateur n’ont plus de diviseur commun, sauf 1.", "Pour la rendre irréductible, on divise en haut et en bas par tous les facteurs premiers communs."], "attention": "On simplifie en divisant, jamais en soustrayant : {{252/360}} n’est pas égal à {{250/358}}.", "amoi": [["Rends {{15/25}} irréductible.", "{{15/25}} = {{3/5}}."], ["{{13/800}} est-elle irréductible ?", "Oui : 13 est premier et ne divise pas 800."]]}, {"n": 5, "titre": "Partager en lots identiques", "decouvre": "Une boutique prépare des pochettes pour un tournoi avec ==126 cartes promo== et ==84 badges==. Les pochettes sont toutes identiques et tout est utilisé. Combien peut-elle en faire au maximum ?", "methode": ["J’écris tous les diviseurs de 126.", "J’écris tous les diviseurs de 84.", "Je repère les diviseurs communs aux deux listes.", "Le plus grand donne le nombre maximal de pochettes ; je divise pour connaître une pochette."], "solution": ["Les diviseurs communs de 126 et 84 sont 1, 2, 3, 6, 7, 14, 21 et 42. Le plus grand est 42.", "La boutique fait au maximum **42 pochettes**, chacune avec 126 ÷ 42 = 3 cartes et 84 ÷ 42 = 2 badges."], "retiens": ["Le nombre maximal de lots identiques est le **plus grand diviseur commun** des deux quantités.", "Avec les décompositions : 126 = 2 × 3² × 7 et 84 = 2² × 3 × 7. On garde les facteurs communs : 2 × 3 × 7 = 42."], "attention": "Le plus grand diviseur commun n’est pas le plus petit des deux nombres : 84 ne divise pas 126.", "amoi": [["90 cartes et 60 badges : combien de pochettes au maximum ?", "30 pochettes."], ["Que contient alors chaque pochette ?", "3 cartes et 2 badges."]]}], "mots": [["multiple", "nombre égal à un autre multiplié par un entier", "360 est un multiple de 9 : 360 = 9 × 40."], ["diviseur", "nombre qui en divise un autre, avec un reste nul", "9 est un diviseur de 360."], ["critère de divisibilité", "règle pour savoir si un nombre est divisible, sans poser la division", "3 + 6 + 0 = 9 : 360 est divisible par 9."], ["nombre premier", "nombre qui a exactement deux diviseurs : 1 et lui-même", "113 est premier."], ["décomposition en facteurs premiers", "écriture d’un nombre comme un produit de nombres premiers", "800 = 2⁵ × 5²."], ["fraction irréductible", "fraction qu’on ne peut plus simplifier", "{{252/360}} = {{7/10}}, irréductible."], ["diviseur commun", "nombre qui divise deux nombres à la fois", "42 divise 126 et 84."]], "source": "Données des situations : Wikipédia (épisodes des Simpson), Shueisha (One Piece). Les boutiques, clubs et jeux des exercices sont inventés."}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 1, "slug": "diviseurs", "court": "Diviseurs"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
@@ -687,7 +733,7 @@ function enregistrerHorsLigne(chemin) {
 if (typeof module !== "undefined") module.exports = { PAGES };
 
 /*
-  Projet : Réviser (chapitre 1 : figures)  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser (chapitre 1 : figures)  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Figures du cours du chapitre 1 : arbre de décomposition, tableau des critères, grille des nombres premiers. Utilise maths.js et commun.js.
@@ -758,7 +804,7 @@ FIGURES.premiers = { place: "retiens", creer: () => grillePremiers() };
   const app = document.getElementById("app");
   const tete = el("section", "entete-page");
   tete.appendChild(el("span", "pastille", "Cours · 3e Prépa-Métiers · Chapitre " + CHAP.n));
-  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous));
+  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous)); tete.appendChild(boutonManuel(CHAP.n, "📘 Voir ce chapitre dans le manuel"));
   app.appendChild(tete);
 
   /* sommaire */

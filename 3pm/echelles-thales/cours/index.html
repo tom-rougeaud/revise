@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FTjLEhvr5cDLa4dKr4HiMkP/vd4XJvFAINuEVakFYl8='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MMGjztUciW9H35pbUgG4fNOkofeC2OYy11mB92v7wTE='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Cours · Thalès</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "chapitre": "Échelles, agrandissements et Thalès", "objectifs": ["Je sais utiliser l’échelle d’un plan.", "Je sais calculer les longueurs d’un agrandissement ou d’une réduction.", "Je sais calculer les aires et les volumes avec k² et k³.", "Je sais utiliser le théorème de Thalès pour calculer une longueur."], "travail": "Une maquette au 1/144 de la statue géante de ==19,7 m== : quelle taille ? Une figurine au 1/6 demande combien de fois moins de peinture ? Et quelle image donne un projecteur reculé de 4 m à 10 m ? Tu sauras répondre avec les notions 2, 3 et 4.", "notions": [{"n": 1, "titre": "Utiliser une échelle", "figure": "echelle", "decouvre": "Sur le plan d’une salle de cinéma, à l’échelle ==1/200==, l’écran mesure ==7 cm== et la salle ==12 cm== de long. Quelles sont les vraies dimensions ?", "methode": ["Je lis le plan : l’écran fait 7 cm, la salle 12 cm de long.", "J’interprète l’échelle 1/200 : 1 cm sur le plan représente 200 cm en vrai.", "Je multiplie par 200, puis je convertis : 7 × 200 = 1 400 cm = 14 m.", "Même calcul pour la salle : 12 × 200 = 2 400 cm = 24 m."], "solution": ["L’écran mesure **14 m** de large et la salle **24 m** de long.", "Les longueurs réelles sont proportionnelles aux longueurs du plan, de coefficient 200."], "retiens": ["$\\text{échelle}=\\dfrac{\\text{longueur sur le plan}}{\\text{longueur réelle}}$, les deux longueurs dans la même unité.", "Une échelle 1/200 veut dire : 1 cm sur le plan représente 200 cm en vrai."], "attention": "On met les deux longueurs dans la même unité avant de calculer une échelle.", "amoi": [["Échelle 1/50 : 3 cm sur le plan. En vrai ?", "150 cm = 1,5 m"], ["5 m réels mesurent 2 cm sur le plan. Échelle ?", "2/500 = 1/250"]]}, {"n": 2, "titre": "Agrandir et réduire des longueurs", "decouvre": "La statue géante de robot d’Odaiba mesure ==19,7 m==. Une maquette en plastique est fabriquée à l’échelle ==1/144==. Quelle est la hauteur de la maquette ?", "methode": ["L’échelle 1/144 est une réduction de coefficient k = 1/144 : on divise les longueurs par 144.", "Je mets la hauteur dans une unité adaptée : 19,7 m = 1 970 cm.", "Je divise : 1 970 ÷ 144 ≈ 13,7 cm.", "La maquette a la même forme : les angles ne changent pas."], "solution": ["La maquette mesure environ **13,7 cm** de haut."], "retiens": ["Dans un **agrandissement** ou une **réduction** de rapport k, toutes les longueurs sont multipliées par k : $k>1$ pour un agrandissement, $0\u003ck\u003c1$ pour une réduction.", "Les angles et la forme sont conservés."], "attention": "Diviser par 144, c’est multiplier par 1/144 : le résultat est plus petit.", "amoi": [["Figurine au 1/10 d’une moto de 2,1 m ?", "21 cm"], ["Une image agrandie × 2,5 : 8 cm deviennent ?", "20 cm"]]}, {"n": 3, "titre": "Aires et volumes : k² et k³", "figure": "aires", "decouvre": "Une figurine de collection au ==1/6== représente un personnage de ==1,80 m== : elle mesure 30 cm. Combien de fois moins de peinture faut-il pour la colorier ? Et combien de fois moins de résine pour la fabriquer ?", "methode": ["Les longueurs sont divisées par 6 : k = 1/6, et 180 cm ÷ 6 = 30 cm.", "Une aire dépend de deux longueurs : elle est divisée par 6 × 6 = 6² = 36.", "Un volume dépend de trois longueurs : il est divisé par 6 × 6 × 6 = 6³ = 216.", "Peinture : aire. Résine : volume."], "solution": ["Il faut **36 fois moins de peinture** (aire ÷ 36) et **216 fois moins de résine** (volume ÷ 216)."], "retiens": ["Dans un agrandissement ou une réduction de rapport k : les longueurs sont multipliées par **k**, les aires par **k²**, les volumes par **k³**."], "attention": "Si les longueurs sont doublées, l’aire est multipliée par 4 et le volume par 8, pas par 2.", "amoi": [["Longueurs × 3 : l’aire est multipliée par ?", "9"], ["Longueurs × 2 : le volume est multiplié par ?", "8"]]}, {"n": 4, "titre": "Le théorème de Thalès", "figure": "thales", "decouvre": "Un vidéoprojecteur placé à ==4 m== du mur donne une image de ==1,5 m== de large. On le recule à ==10 m== du mur. Quelle sera la largeur de l’image ?", "methode": ["Je repère la configuration : les rayons partent du projecteur, les deux images sont parallèles.", "Je repère le sommet commun : le projecteur. Les distances 4 m et 10 m partent de lui.", "J’écris l’égalité des rapports (Thalès) : $\\dfrac{4}{10}=\\dfrac{1{,}5}{L}$.", "Je calcule avec un produit en croix : $L=\\dfrac{1{,}5\\times 10}{4}=3{,}75\\text{ m}$."], "solution": ["$\\dfrac{4}{10}=\\dfrac{1{,}5}{L}$ donc $L=\\dfrac{1{,}5\\times 10}{4}=3{,}75\\text{ m}$", "À 10 m, l’image mesure **3,75 m** de large."], "retiens": ["**Théorème de Thalès** : M est sur [AB], N sur [AC]. Si les droites $(MN)$ et $(BC)$ sont parallèles, alors $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$."], "attention": "Les longueurs des rapports partent toutes du sommet commun A. On ne mélange pas AM et MB.", "amoi": [["$AM = 3$, $AB = 9$ et $BC = 12$. Calcule $MN$.", "$MN=\\dfrac{12\\times 3}{9}=4$"], ["$AN = 5$ et $AC = 15$. Quel est le rapport $\\dfrac{AN}{AC}$ ?", "$\\dfrac{5}{15}=\\dfrac{1}{3}$"]]}], "mots": [["échelle", "longueur sur le plan ÷ longueur réelle, dans la même unité", "1/200"], ["agrandissement", "figure de même forme, longueurs × k avec $k>1$", "une fresque à partir d’une affiche"], ["réduction", "figure de même forme, longueurs × k avec $0\u003ck\u003c1$", "une maquette au 1/144"], ["rapport k", "le nombre par lequel on multiplie les longueurs", "k = 1/6"], ["aires et volumes", "$\\text{aires}\\times k^{2}$ et $\\text{volumes}\\times k^{3}$", "k = 2 : aires × 4, volumes × 8"], ["théorème de Thalès", "rapports égaux dans deux triangles emboîtés, côtés parallèles", "$\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$"]], "source": "Données des situations : Wikipédia (statue Unicorn Gundam d’Odaiba, 2026). Les plans, figurines, fresques et projecteurs des exercices sont inventés."}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 9, "slug": "echelles-thales", "court": "Thalès"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
@@ -709,10 +755,10 @@ function c9FigEchelle() {
   const s = sv("svg", { viewBox: "0 0 300 130", width: "300", class: "arbre", role: "img", "aria-label": "Échelle 1 sur 200 : 1 cm sur le plan représente 200 cm, soit 2 m, en vrai" });
   s.appendChild(c9Style(sv("rect", { x: 20, y: 24, width: 30, height: 22, rx: 6 }), "var(--accent-clair)", "var(--accent)", 1.8));
   c9Texte(s, 35, 38, "1 cm");
-  c9Texte(s, 35, 16, "sur le plan");
+  c9Texte(s, 35, 12, "sur le plan");
   s.appendChild(sv("line", { x1: 60, y1: 35, x2: 90, y2: 35 }));
   s.appendChild(c9Style(sv("path", { d: "M86 29 L96 35 L86 41 Z" }), "var(--accent)", "var(--accent)", 1));
-  c9Texte(s, 75, 26, "× 200");
+  c9Texte(s, 72, 28, "× 200");
   s.appendChild(c9Style(sv("rect", { x: 105, y: 24, width: 180, height: 22, rx: 6 }), "var(--accent)", "var(--accent)", 1.8));
   c9Texte(s, 195, 38, "200 cm = 2 m", "premier-t");
   c9Texte(s, 195, 16, "en vrai");
@@ -773,7 +819,7 @@ FIGURES.thales = { place: "retiens", creer: () => { const f = el("div", "ligne")
   const app = document.getElementById("app");
   const tete = el("section", "entete-page");
   tete.appendChild(el("span", "pastille", "Cours · 3e Prépa-Métiers · Chapitre " + CHAP.n));
-  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous));
+  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous)); tete.appendChild(boutonManuel(CHAP.n, "📘 Voir ce chapitre dans le manuel"));
   app.appendChild(tete);
 
   /* sommaire */

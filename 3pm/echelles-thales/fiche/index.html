@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Wfsax87bjixBNoUbmyPysDqB5UaA3bu27eBPNPb3dbY='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ASDOfF/C++yKI0LMx+95aurFo1OmuJxx5kd7142l6UA='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Fiche · Thalès</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "titre": "Échelles et Thalès en 6 points", "sous": "Plans, maquettes, aires, volumes : tout ce qu’il faut pour agrandir, réduire et calculer avec Thalès.", "legende": [["R, L", "des longueurs"], ["k", "le rapport d’agrandissement ou de réduction"], ["A", "le sommet commun du triangle"]], "sections": [{"lettre": "A", "titre": "Échelles, agrandissements et réductions", "formules": "points 1 à 4", "couleur": "bleu", "cartes": [{"n": 1, "titre": "Échelle", "formule": ["$\\text{échelle}=\\dfrac{\\text{longueur sur le plan}}{\\text{longueur réelle}}$"], "note": "Les deux longueurs sont dans la **même unité**. Une échelle 1/200 veut dire : 1 cm sur le plan représente 200 cm en vrai.", "exemples": ["Plan au 1/200 : 7 cm sur le plan, c’est 7 × 200 = 1 400 cm, soit 14 m en vrai.", "5 m réels, c’est 500 cm. Sur le plan : 2 cm. Échelle : 2/500 = 1/250."]}, {"n": 2, "titre": "Du plan à la réalité, et inversement", "formule": ["$\\text{réel}=\\text{plan}\\times e$", "$\\text{plan}=\\text{réel}\\div e$"], "note": "Pour l’échelle 1/e, **e** est le dénominateur (par exemple 200). On convertit ensuite (cm, m, km).", "exemples": ["Échelle 1/50 : 3 cm sur le plan. 3 × 50 = 150 cm = 1,5 m en vrai.", "Salle de 24 m, plan au 1/200 : 24 m = 2 400 cm, puis 2 400 ÷ 200 = 12 cm sur le plan."]}, {"n": 3, "titre": "Agrandissement et réduction", "formule": ["$\\text{nouvelle longueur}=k\\times\\text{longueur}$"], "note": "$k>1$ : **agrandissement**. $0\u003ck\u003c1$ : **réduction**. Les **angles** et la forme ne changent pas.", "exemples": ["Maquette au 1/144 d’une statue de 19,7 m : 19,7 m = 1 970 cm, puis 1 970 ÷ 144 ≈ 13,7 cm.", "Image agrandie × 2,5 : 8 cm deviennent 8 × 2,5 = 20 cm."]}, {"n": 4, "titre": "Aires et volumes", "formule": ["$\\text{aires}\\times k^{2}$", "$\\text{volumes}\\times k^{3}$"], "note": "Une aire dépend de **deux** longueurs, un volume de **trois**.", "exemples": ["Figurine au 1/6 : k = 1/6. L’aire est divisée par 6 × 6 = 36 (peinture), le volume par 6 × 6 × 6 = 216 (résine).", "Longueurs × 3 : aires × 9. Longueurs × 2 : volumes × 8."]}], "astuce": {"titre": "Astuce de prof · k, aires et volumes en un coup d’œil", "entetes": ["Si les longueurs sont…", "× 2", "× 3", "÷ 2", "÷ 6"], "lignes": [["l’aire est…", "× 4", "× 9", "÷ 4", "÷ 36"], ["le volume est…", "× 8", "× 27", "÷ 8", "÷ 216"]]}}, {"lettre": "B", "titre": "Le théorème de Thalès", "formules": "points 5 et 6", "couleur": "orange", "cartes": [{"n": 5, "titre": "Théorème de Thalès", "formule": ["$\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$"], "note": "M est sur [AB], N est sur [AC] et $(MN)\\parallel(BC)$. Toutes les longueurs partent du **sommet commun A**.", "exemples": ["Triangle ABC avec $(MN)\\parallel(BC)$ : on garde les deux rapports utiles, par exemple $\\dfrac{AM}{AB}=\\dfrac{MN}{BC}$.", "Un projecteur : les rayons partent d’un point et les images sont parallèles. On peut utiliser Thalès."]}, {"n": 6, "titre": "Calculer une longueur : le produit en croix", "formule": ["$\\dfrac{a}{b}=\\dfrac{c}{x}$ donc $x=\\dfrac{b\\times c}{a}$"], "note": "**Produit en croix** : on multiplie les deux nombres en diagonale, puis on divise par le troisième.", "exemples": ["$\\dfrac{4}{10}=\\dfrac{1{,}5}{L}$ donc $L=\\dfrac{1{,}5\\times 10}{4}=3{,}75\\text{ m}$ : à 10 m, l’image mesure 3,75 m.", "$AM = 6$, $AB = 15$, $BC = 10$ : $MN=\\dfrac{10\\times 6}{15}=4\\text{ cm}$."]}], "etapes": [["Repérer", "le sommet A et les parallèles"], ["Écrire", "les rapports de Thalès"], ["Remplacer", "par les longueurs connues"], ["Calculer", "avec le produit en croix"]], "verifie": "Je vérifie : les deux rapports sont égaux, par exemple $\\dfrac{4}{10}=0{,}4$ et $\\dfrac{1{,}5}{3{,}75}=0{,}4$ ✓", "attention": "Les longueurs des rapports partent toutes du sommet commun A : on ne mélange pas AM et MB. Pour une aire, on multiplie par k², pas par k. On met les deux longueurs dans la même unité avant de calculer une échelle."}], "pied": "Maths · 3e Prépa-Métiers · chapitre 9 // T. Rougeaud"}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 9, "slug": "echelles-thales", "court": "Thalès"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");

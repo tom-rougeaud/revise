@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JcOH4U6V85dNlLizhu+P0inL5jBkcH847C+qUF/jV5M='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iztSGwxj13nPRwXdUeFwdw0Ywpj+Rk+S8ODM95LblT0='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Cours · Pythagore</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "chapitre": "Pythagore et trigonométrie", "objectifs": ["Je sais calculer une longueur avec le théorème de Pythagore.", "Je sais prouver qu’un triangle est rectangle, ou qu’il ne l’est pas.", "Je sais calculer une longueur avec le cosinus, le sinus ou la tangente.", "Je sais calculer un angle avec la calculatrice."], "travail": "Un écran de ==55 pouces== mesure-t-il vraiment 139,7 cm en diagonale ? À quelle distance de la ==statue géante de 19,7 m== faut-il se placer pour voir son sommet sous un angle de 35° ? Tu sauras répondre avec les notions 1 et 3.", "notions": [{"n": 1, "titre": "Le théorème de Pythagore", "figure": "pythagore", "decouvre": "Un téléviseur annoncé « ==55 pouces== » a un écran de ==121,8 cm== de large et ==68,5 cm== de haut. Sa diagonale mesure-t-elle bien 55 pouces (1 pouce mesure 2,54 cm) ?", "methode": ["La diagonale coupe l’écran en deux triangles rectangles : elle en est l’hypoténuse.", "J’écris le théorème de Pythagore : $d^2 = 121{,}8^2 + 68{,}5^2$.", "Je calcule : $d^2 = 14\\,835{,}24 + 4\\,692{,}25 = 19\\,527{,}49$.", "Je prends la racine carrée, puis je convertis : $d \\approx 139{,}7\\text{ cm}$, et $139{,}7 \\div 2{,}54 = 55$."], "solution": ["$d = \\sqrt{121{,}8^2 + 68{,}5^2} = \\sqrt{19\\,527{,}49} \\approx 139{,}7\\text{ cm}$", "$139{,}7 \\div 2{,}54 = 55$ : c’est bien un écran de **55 pouces**."], "retiens": ["**Théorème de Pythagore** : si le triangle ABC est rectangle en A, alors $BC^2 = AB^2 + AC^2$.", "[BC] est l’**hypoténuse** : le côté opposé à l’angle droit, le plus long.", "**Arrondir** : on regarde le chiffre suivant. De 0 à 4, on garde ; de 5 à 9, on ajoute 1. Exemple : $\\sqrt{4\\,680{,}85} \\approx 68{,}4$ au dixième."], "attention": "Pour un côté de l’angle droit, on soustrait : $AC^2 = BC^2 - AB^2$. Et on n’oublie pas la racine carrée.", "amoi": [["Côtés de l’angle droit 6 et 8 : hypoténuse ?", "$6^2 + 8^2 = 100$, donc $\\sqrt{100} = 10$."], ["Hypoténuse 13, un côté 5 : l’autre côté ?", "$13^2 - 5^2 = 144$, donc $\\sqrt{144} = 12$."]]}, {"n": 2, "titre": "Prouver qu’un triangle est rectangle", "decouvre": "Pour accrocher un poster géant, un charpentier fabrique un cadre en bois. Il mesure un triangle de ==45 cm==, ==60 cm== et ==75 cm==. Son angle est-il droit ?", "methode": ["Je repère le plus grand côté : 75 cm.", "Je calcule son carré : $75^2 = 5\\,625$.", "Je calcule la somme des carrés des deux autres côtés : $45^2 + 60^2 = 2\\,025 + 3\\,600 = 5\\,625$.", "Il y a égalité : d’après la réciproque du théorème de Pythagore, le triangle est rectangle."], "solution": ["$75^2 = 45^2 + 60^2$ : le triangle est **rectangle**, l’angle opposé au côté de 75 cm est droit. Le cadre est d’équerre.", "Avec 46 cm au lieu de 45 : $46^2 + 60^2 = 5\\,716 \\neq 5\\,625$, le cadre ne serait pas d’équerre."], "retiens": ["**Réciproque** : si $BC^2 = AB^2 + AC^2$, alors le triangle ABC est rectangle en A.", "Si $BC^2 \\neq AB^2 + AC^2$ ([BC] étant le plus grand côté), le triangle n’est pas rectangle."], "attention": "On compare toujours le carré du plus grand côté à la somme des carrés des deux autres.", "amoi": [["5 ; 12 ; 13 : rectangle ?", "Oui : $5^2 + 12^2 = 25 + 144 = 169 = 13^2$."], ["6 ; 7 ; 9 : rectangle ?", "Non : $6^2 + 7^2 = 36 + 49 = 85$ et $9^2 = 81$."]]}, {"n": 3, "titre": "Calculer une longueur avec la trigonométrie", "figure": "cah", "decouvre": "À Tokyo, une ==statue géante de robot== mesure ==19,7 m== de haut. Depuis un point au sol, on voit son sommet sous un angle de ==35°==. À quelle distance de la statue est-on ?", "methode": ["Je repère le triangle rectangle : la statue (verticale), le sol (horizontal) et la ligne de visée.", "Par rapport à l’angle de 35° : la hauteur est le côté opposé, la distance d est le côté adjacent.", "Opposé et adjacent : j’utilise la tangente, $\\tan 35^\\circ = \\dfrac{19{,}7}{d}$.", "J’isole d : $d = \\dfrac{19{,}7}{\\tan 35^\\circ}$, avec la calculatrice en degrés."], "solution": ["$d = \\dfrac{19{,}7}{\\tan 35^\\circ} \\approx 28{,}1\\text{ m}$ : on est à environ **28,1 m** de la statue."], "retiens": ["Dans un triangle rectangle, pour un angle aigu : $\\cos = \\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$, $\\sin = \\dfrac{\\text{opposé}}{\\text{hypoténuse}}$, $\\tan = \\dfrac{\\text{opposé}}{\\text{adjacent}}$.", "Moyen mnémotechnique : **CAH SOH TOA**."], "attention": "La calculatrice doit être en mode degrés (D ou Deg à l’écran).", "amoi": [["Hypoténuse 10, angle 30° : côté opposé ?", "$10 \\times \\sin 30^\\circ = 10 \\times 0{,}5 = 5$."], ["Adjacent 8, angle 60° : hypoténuse ?", "$\\dfrac{8}{\\cos 60^\\circ} = \\dfrac{8}{0{,}5} = 16$."]]}, {"n": 4, "titre": "Calculer un angle", "decouvre": "Une rampe de skate monte de ==1,2 m== sur ==2 m== au sol. Quel angle fait-elle avec le sol ?", "methode": ["Je repère les côtés connus par rapport à l’angle x : 1,2 m est opposé, 2 m est adjacent.", "Opposé et adjacent : $\\tan x = \\dfrac{1{,}2}{2}$.", "Je calcule : $\\tan x = 0{,}6$.", "Je retrouve l’angle avec la touche $\\tan^{-1}$ (ou Arctan) : $x \\approx 31{,}0^\\circ$."], "solution": ["$x = \\tan^{-1}(0{,}6) \\approx 31{,}0^\\circ$ : la rampe fait un angle d’environ **31°** avec le sol."], "retiens": ["Pour calculer un angle, on choisit la formule qui utilise les **deux côtés connus**, puis on utilise la touche $\\cos^{-1}$, $\\sin^{-1}$ ou $\\tan^{-1}$ (souvent : 2nde ou Shift, puis cos, sin ou tan)."], "attention": "$\\tan^{-1}(0{,}6)$ n’est pas $\\dfrac{1}{\\tan(0{,}6)}$ : c’est l’angle dont la tangente vaut 0,6.", "amoi": [["$\\tan x = 1$. Combien vaut x ?", "$x = 45^\\circ$."], ["$\\cos x = 0{,}5$. Combien vaut x ?", "$x = 60^\\circ$."]]}], "mots": [["hypoténuse", "le côté opposé à l’angle droit, le plus long", "la diagonale de l’écran"], ["théorème de Pythagore", "dans un triangle rectangle en A : $BC^2 = AB^2 + AC^2$", "$121{,}8^2 + 68{,}5^2 = d^2$"], ["réciproque", "si $BC^2 = AB^2 + AC^2$, le triangle est rectangle en A", "$45^2 + 60^2 = 75^2$"], ["côté adjacent", "le côté de l’angle droit qui touche l’angle étudié", "la distance au sol"], ["côté opposé", "le côté en face de l’angle étudié", "la hauteur de la statue"], ["cosinus, sinus, tangente", "rapports de longueurs liés à un angle aigu", "$\\tan 35^\\circ = \\dfrac{19{,}7}{d}$"]], "source": "Source de la statue : Wikipédia, Unicorn Gundam (2026). Les autres situations (écran, cadre, rampe, échelle) sont inventées."}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 8, "slug": "pythagore-trigo", "court": "Pythagore"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
@@ -753,7 +799,7 @@ FIGURES.cah = { place: "retiens", creer: () => { const b = el("div"), f = el("di
   const app = document.getElementById("app");
   const tete = el("section", "entete-page");
   tete.appendChild(el("span", "pastille", "Cours · 3e Prépa-Métiers · Chapitre " + CHAP.n));
-  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous));
+  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous)); tete.appendChild(boutonManuel(CHAP.n, "📘 Voir ce chapitre dans le manuel"));
   app.appendChild(tete);
 
   /* sommaire */

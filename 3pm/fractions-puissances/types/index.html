@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dcftQ3fUQFhlO4S5XCgqFTfZUDwJ3A6omBf6M1DU50Y='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yS0v2u3bG2JDobxnnR8Uvtr6tiwgeTgqphzIIyjm61I='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Questions types · Fractions</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "types": [{"titre": "Additionner ou soustraire des fractions", "enonce": "Calculer 2/3 + 1/4 et donner le résultat sous forme irréductible.", "pense": "Je cherche un dénominateur commun, je convertis, puis j’additionne les numérateurs.", "modele": "Dénominateur commun : 12. 2/3 = 8/12 et 1/4 = 3/12. Donc 2/3 + 1/4 = 8/12 + 3/12 = 11/12. 11 est premier : la fraction est irréductible.", "mots": ["dénominateur commun", "numérateurs", "irréductible"], "piege": "On n’additionne jamais les dénominateurs : 2/3 + 1/4 n’est pas égal à 3/7."}, {"titre": "Prendre une fraction d’une quantité", "enonce": "Léa possède les 2/3 des 114 tomes d’une série. Combien de tomes possède-t-elle ?", "pense": "Je divise par le dénominateur, puis je multiplie par le numérateur.", "modele": "114 ÷ 3 = 38, puis 38 × 2 = 76. Léa possède 76 tomes.", "mots": ["je divise par", "je multiplie par", "donc"], "piege": "Écris l’unité dans la réponse (« 76 tomes »). Vérifie : 76 est plus petit que 114, comme 2/3 est plus petit que 1."}, {"titre": "Multiplier des fractions et simplifier", "enonce": "Calculer 3/4 × 2/3 et donner une fraction irréductible.", "pense": "Je multiplie les numérateurs, puis les dénominateurs, puis je simplifie.", "modele": "$\\dfrac{3}{4}\\times\\dfrac{2}{3}=\\dfrac{3\\times2}{4\\times3}=\\dfrac{6}{12}=\\dfrac{1}{2}$. J’ai divisé en haut et en bas par 6.", "mots": ["numérateurs", "dénominateurs", "je simplifie"], "piege": "Pour multiplier, on ne cherche pas de dénominateur commun."}, {"titre": "Écrire un nombre en écriture scientifique", "enonce": "Écrire 600 millions en écriture scientifique.", "pense": "Je place la virgule après le premier chiffre non nul et je compte les rangs.", "modele": "$600\\text{ millions}=600\\,000\\,000=6\\times10^{8}$. La virgule a reculé de 8 rangs.", "mots": ["virgule", "un seul chiffre avant la virgule", "exposant"], "piege": "Un seul chiffre avant la virgule : 60 × 10⁷ est juste, mais ce n’est pas l’écriture scientifique."}, {"titre": "Calculer avec des puissances de 10", "enonce": "Écrire 10⁶ × 10³ sous la forme d’une seule puissance de 10.", "pense": "Pour un produit, j’additionne les exposants.", "modele": "$10^{6}\\times10^{3}=10^{6+3}=10^{9}$.", "mots": ["j’additionne les exposants", "puissance de 10"], "piege": "On additionne les exposants, on ne les multiplie pas : 10⁶ × 10³ n’est pas 10¹⁸."}, {"titre": "Utiliser les préfixes kilo, méga, giga", "enonce": "Un débit est de 15 Mbit/s. Combien de bits arrivent en une seconde ?", "pense": "Méga veut dire million : 10⁶.", "modele": "$15\\,\\text{Mbit}=15\\times10^{6}\\,\\text{bits}=15\\,000\\,000\\,\\text{bits}$. Il arrive 15 000 000 bits par seconde.", "mots": ["méga", "million", "bits par seconde"], "piege": "10⁶ n’est pas 10 × 6 : c’est un 1 suivi de six zéros."}, {"titre": "Comparer deux grands nombres", "enonce": "Il y a 8,5 × 10¹⁰ cartes Pokémon produites et 6 × 10⁸ mangas One Piece imprimés. Combien de fois plus de cartes ? Arrondir à l’unité.", "pense": "Pour savoir « combien de fois plus », je divise le grand nombre par le petit.", "modele": "$\\dfrac{8{,}5\\times10^{10}}{6\\times10^{8}}=\\dfrac{8{,}5}{6}\\times10^{2}\\approx1{,}42\\times100=142$. Il y a environ 142 fois plus de cartes.", "mots": ["je divise", "environ", "fois plus"], "piege": "On compare en divisant, pas en soustrayant."}, {"titre": "Expliquer une erreur", "enonce": "Un ami écrit : « $85\\text{ milliards}=85\\times10^{6}$ ». Explique son erreur.", "pense": "Je regarde ce que vaut 1 milliard avec une puissance de 10.", "modele": "$1\\text{ milliard}=10^{9}$, pas $10^{6}$. Donc $85\\text{ milliards}=85\\times10^{9}=8{,}5\\times10^{10}$.", "mots": ["un milliard", "exposant", "puissance de 10"], "piege": "Donne la bonne valeur, pas seulement « c’est faux »."}], "problemes": [{"titre": "Les tomes de One Piece", "source": "Source : Shueisha, tome 114 (mars 2026).", "intro": "Le manga One Piece compte ==114 tomes== au Japon, et plus de ==600 millions d’exemplaires== dans le monde.", "pouce": "6 × 10⁸. Par tome : 600 ÷ 114 ≈ 5,3 millions, soit 5,3 × 10⁶. Différence : 100 millions, soit 10⁸.", "questions": [["a.", "Écris 600 millions en écriture scientifique.", "$600\\text{ millions}=600\\,000\\,000=6\\times10^{8}$"], ["b.", "En moyenne, combien d’exemplaires par tome ? Réponds en millions, arrondi au dixième.", "600 ÷ 114 ≈ 5,3 millions"], ["c.", "Écris ce nombre en écriture scientifique.", "$5{,}3\\text{ millions}=5\\,300\\,000=5{,}3\\times10^{6}$"], ["d.", "En août 2022, au tome 103, la série comptait environ 500 millions d’exemplaires. Environ combien d’exemplaires de plus en 2026 ? Écris-le avec une puissance de 10.", "600 − 500 = 100 millions, soit environ 10⁸."]]}, {"titre": "Dix milliards de cartes en un an", "source": "Source : The Pokémon Company (mars 2026).", "intro": "D’avril 2025 à mars 2026, environ ==10 milliards== de cartes Pokémon ont été produites. Au total, plus de ==85 milliards== ont été produites depuis le début.", "pouce": "10¹⁰ ÷ 365 ≈ 27 millions par jour ; en divisant encore par 86 400, environ 317 par seconde ; 10/85 = 2/17.", "questions": [["a.", "Écris 10 milliards avec une puissance de 10.", "$10\\text{ milliards}=10\\,000\\,000\\,000=10^{10}$"], ["b.", "En moyenne, combien de millions de cartes par jour ? Arrondis à l’unité.", "10¹⁰ ÷ 365 ≈ 27 millions"], ["c.", "Et combien de cartes par seconde ? (1 jour = 86 400 s) Arrondis à l’unité.", "10¹⁰ ÷ (365 × 86 400) ≈ 317 cartes"], ["d.", "Quelle fraction des 85 milliards a été produite en un an ? Simplifie-la.", "10/85 = 2/17"], ["e.", "Un ami écrit : « $85\\text{ milliards}=85\\times10^{6}$ ». Explique son erreur.", "$1\\text{ milliard}=10^{9}$ : $85\\text{ milliards}=85\\times10^{9}=8{,}5\\times10^{10}$."]]}, {"titre": "La médiathèque des mangas", "source": "", "intro": "Une médiathèque possède ==360 mangas==. Les ==5/12== sont des shōnen, ==1/4== des shōjo, et les autres des seinen.", "pouce": "5/12 de 360 : 360 ÷ 12 × 5. Les seinen : 12/12 − 5/12 − 3/12 = 4/12. Pour la fraction de la collection : 60 sur 360, à simplifier.", "questions": [["1.", "Calculer le nombre de shōnen.", "360 ÷ 12 × 5 = 150 shōnen"], ["2.", "Montrer que les seinen représentent 1/3 de la collection.", "$1-\\dfrac{5}{12}-\\dfrac{1}{4}=\\dfrac{12}{12}-\\dfrac{5}{12}-\\dfrac{3}{12}=\\dfrac{4}{12}=\\dfrac{1}{3}$"], ["3.", "Les 2/5 des shōnen sont empruntés. Calculer le nombre de shōnen empruntés.", "150 ÷ 5 × 2 = 60 shōnen"], ["4.", "Quelle fraction de toute la collection représentent les shōnen empruntés ? Donner une fraction irréductible.", "2/5 × 5/12 = 10/60 = 1/6, ou 60/360 = 1/6."], ["5.", "Un manga compte environ 200 pages. Écrire le nombre total de pages de la collection en écriture scientifique.", "$360\\times200=72\\,000=7{,}2\\times10^{4}\\text{ pages}$"]]}]}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 2, "slug": "fractions-puissances", "court": "Fractions"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");

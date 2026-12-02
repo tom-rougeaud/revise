@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3q9y5on5crOxfLyl3u3Njwqyr/lNCECplVFgBSBgCqs='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-OmDYp/0msUB0xBCOl7Xufj5O7cOYQNLVUJLaQm0XNUg='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Fiche · Proportionnalité</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "titre": "Proportionnalité et grandeurs en 8 points", "sous": "Recettes, prix en hausse, vitesse, débit et partages : tout ce qu’il faut pour calculer juste.", "legende": [["a, b, c", "les valeurs du tableau"], ["t", "le pourcentage"], ["v, d, t", "vitesse, distance, durée"]], "sections": [{"lettre": "A", "titre": "Proportionnalité et pourcentages", "formules": "points 1 à 4", "couleur": "bleu", "cartes": [{"n": 1, "titre": "Grandeurs proportionnelles", "formule": ["on multiplie toujours par le même nombre $k$"], "note": "Deux grandeurs sont **proportionnelles** si on passe de l’une à l’autre en multipliant toujours par le même nombre : le **coefficient de proportionnalité**.", "exemples": ["Un épisode dure 22 min : 4 × 22 = 88 min et 22 × 22 = 484 min. Le coefficient est **22**.", "Convertir d’abord : 1 h 28 min = 88 min, et non 1,28 h."]}, {"n": 2, "titre": "Quatrième proportionnelle", "formule": ["$\\dfrac{b \\times c}{a}$"], "note": "Si **a** correspond à **b**, alors **c** correspond à cette valeur (produit en croix). On peut aussi revenir à l’unité : ÷ a, puis × c.", "exemples": ["4 épisodes durent 88 min. 22 épisodes : 88 ÷ 4 × 22 = 484 min, soit **8 h 04 min**.", "3 places coûtent 27 €. 5 places : **27 ÷ 3 × 5 = 45 €**."]}, {"n": 3, "titre": "Taux d’évolution", "formule": ["$\\dfrac{\\text{arrivée} - \\text{départ}}{\\text{départ}} \\times 100$"], "note": "Le signe **+** donne une hausse, le signe **−** une baisse. On divise toujours par la valeur de **départ**.", "exemples": ["5,99 € → 7,99 € : 2 ÷ 5,99 × 100 ≈ 33,4 %, soit **+ 33,4 %**.", "60 € → 45 € : $\\dfrac{45 - 60}{60} = -0{,}25$, soit **− 25 %**."]}, {"n": 4, "titre": "Coefficient multiplicateur", "formule": ["hausse : $\\times \\left(1 + \\dfrac{t}{100}\\right)$", "baisse : $\\times \\left(1 - \\dfrac{t}{100}\\right)$"], "note": "On multiplie le prix de départ par le coefficient : un seul calcul donne le nouveau prix.", "exemples": ["40 € augmentés de 15 % : **40 × 1,15 = 46 €**.", "69,90 € soldés de 20 % : **69,90 × 0,8 = 55,92 €**."]}], "astuce": {"titre": "Astuce de prof · le coefficient en un coup d’œil", "entetes": ["Évolution", "+ 10 %", "+ 25 %", "− 20 %", "− 50 %"], "lignes": [["Coefficient", "× 1,1", "× 1,25", "× 0,8", "× 0,5"], ["40 € devient", "44 €", "50 €", "32 €", "20 €"]]}}, {"lettre": "B", "titre": "Grandeurs composées et ratio", "formules": "points 5 à 8", "couleur": "orange", "cartes": [{"n": 5, "titre": "Vitesse moyenne", "formule": ["$v = \\dfrac{d}{t}$", "$d = v \\times t$"], "note": "Les unités vont ensemble : des **km** avec des **heures**, des **m** avec des **secondes**.", "exemples": ["Un TGV parcourt 450 km en 1 h 30 : $450 \\div 1{,}5 = 300\\,\\mathrm{km/h}$.", "À 50 km/h pendant 3 h : **50 × 3 = 150 km**."]}, {"n": 6, "titre": "Conversions utiles", "formule": ["$1\\,\\mathrm{h} = 60\\,\\mathrm{min} = 3\\,600\\,\\mathrm{s}$", "km/h → m/s : ÷ 3,6"], "note": "On convertit **avant** de calculer. Pour des m/s, on divise les km/h par 3,6.", "exemples": ["$36\\,\\mathrm{km/h} = 36 \\div 3{,}6 = 10\\,\\mathrm{m/s}$.", "$1\\,\\mathrm{km} = 1\\,000\\,\\mathrm{m}$ et $1\\,\\mathrm{L} = 1\\,000\\,\\mathrm{mL}$."]}, {"n": 7, "titre": "Débit et données", "formule": ["$\\text{débit} = \\dfrac{\\text{données}}{\\text{durée}}$", "$\\text{données} = \\text{débit} \\times \\text{durée}$"], "note": "En Mbit/s, la durée est en **secondes**. Pour passer des Mbit aux Mo : on divise par 8.", "exemples": ["5 Mbit/s pendant 22 min : 22 × 60 = 1 320 s, puis **5 × 1 320 = 6 600** Mbit.", "**6 600 ÷ 8 = 825** Mo, soit environ 0,8 Go."]}, {"n": 8, "titre": "Partager selon un ratio", "formule": ["$a : b$ : partager en $a + b$ parts"], "note": "On calcule **une part**, puis on multiplie par $a$ et par $b$.", "exemples": ["35 € dans le ratio 3 : 4. Parts : 3 + 4 = 7 ; 35 ÷ 7 = 5 € ; donc **15 €** et **20 €**.", "30 élèves, garçons : filles = 2 : 3. Parts : 2 + 3 = 5 ; 30 ÷ 5 = 6 ; filles : **3 × 6 = 18**."]}], "etapes": [["Compter les parts", "a + b"], ["Calculer une part", "total ÷ parts"], ["Multiplier", "par a, puis par b"], ["Vérifier", "la somme redonne le total"]], "verifie": "Je vérifie : 15 + 20 = 35 € ✓ et 5 × 3 = 15 € ✓", "attention": "1 h 28 min n’est pas 1,28 h : convertis en minutes. Hausse de 10 % puis baisse de 10 % : 1,1 × 0,9 = 0,99, pas 1. Un ratio 5 : 1 ne veut pas dire 5 L et 1 L : ce sont des parts."}], "pied": "Maths · 3e Prépa-Métiers · chapitre 4 // T. Rougeaud"}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 4, "slug": "proportionnalite", "court": "Proportionnalité"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");

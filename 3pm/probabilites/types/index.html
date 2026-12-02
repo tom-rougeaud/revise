@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uT+U51c8MOXwY8+RiX6lB8kSQzqUT0ixO1ZklEn402w='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Vjtd9hq7sTrzaXhHnhTXmsnLyhKEZcS06MaxagC2ghc='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Questions types · Probabilités</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "types": [{"titre": "Calculer une probabilité (issues équiprobables)", "enonce": "On lance un dé équilibré à 20 faces. Quelle est la probabilité d’obtenir 15 ou plus ?", "pense": "Les issues sont équiprobables : j’utilise « favorables sur possibles ».", "modele": "Le dé est équilibré : les 20 issues sont équiprobables. Les issues favorables sont 15, 16, 17, 18, 19 et 20 : il y en a 6. $P(\\text{15 ou plus}) = \\dfrac{6}{20} = \\dfrac{3}{10} = 0{,}3$.", "mots": ["issues équiprobables", "issues favorables", "issues possibles"], "piege": "Écrire seulement « 6 » ne suffit pas : il faut la fraction (favorables sur possibles) et dire que les issues sont équiprobables."}, {"titre": "Utiliser l’événement contraire", "enonce": "Un échec critique arrive quand on obtient 1 avec un dé équilibré à 20 faces. Quelle est la probabilité de ne pas faire d’échec critique ?", "pense": "« Ne pas faire » : je pense à l’événement contraire.", "modele": "Soit A l’événement « obtenir 1 » : $P(A) = \\dfrac{1}{20} = 0{,}05$. L’événement contraire est « ne pas obtenir 1 » : $P(\\text{non }A) = 1 - 0{,}05 = 0{,}95$.", "mots": ["événement contraire", "je calcule P(A)", "donc"], "piege": "« Ne pas obtenir 1 » n’est pas « obtenir 20 » : c’est obtenir 2, 3, …, ou 20."}, {"titre": "Justifier qu’un événement est impossible ou certain", "enonce": "Avec un dé équilibré à 20 faces, quelle est la probabilité d’obtenir 21 ? Et celle d’obtenir un nombre entre 1 et 20 ?", "pense": "Impossible : aucune issue ne convient. Certain : toutes les issues conviennent.", "modele": "Aucune face ne porte 21 : c’est un événement impossible, sa probabilité est 0. Toutes les faces portent un nombre entre 1 et 20 : c’est un événement certain, sa probabilité est 1.", "mots": ["événement impossible", "événement certain", "probabilité 0 ou 1"], "piege": "Une probabilité n’est jamais négative et ne dépasse jamais 1 : 1,2 ou −0,3 est forcément faux."}, {"titre": "Construire un tableau à double entrée", "enonce": "On lance deux dés équilibrés à 6 faces et on additionne les deux nombres. Combien y a-t-il d’issues ? Construire le tableau.", "pense": "Un dé en ligne, l’autre en colonne : le nombre d’issues est le produit des deux nombres de faces.", "modele": "Je construis un tableau à double entrée : le premier dé en ligne, le second en colonne. Il y a 6 lignes et 6 colonnes, donc 6 × 6 = 36 issues équiprobables. Dans chaque case, j’écris la somme.", "mots": ["tableau à double entrée", "lignes et colonnes", "36 issues"], "piege": "On multiplie les nombres d’issues, on ne les additionne pas : 6 × 6 = 36, et non 6 + 6 = 12."}, {"titre": "Calculer une probabilité avec deux épreuves", "enonce": "Avec deux dés équilibrés à 6 faces, quelle est la probabilité d’obtenir une somme de 7 ?", "pense": "Je compte les cases du tableau où la somme vaut 7, sur les 36 cases.", "modele": "Dans le tableau des 36 issues équiprobables, 6 cases ont une somme de 7. $P(\\text{somme }7) = \\dfrac{6}{36} = \\dfrac{1}{6}$.", "mots": ["tableau à double entrée", "cases favorables", "36 issues équiprobables"], "piege": "Les sommes ne sont pas équiprobables : la somme 2 a 1 case, la somme 7 en a 6. Ne réponds pas « une chance sur 11 »."}, {"titre": "Calculer une fréquence", "enonce": "Sur 200 lancers, un événement s’est réalisé 42 fois. Quelle est la fréquence de cet événement ?", "pense": "Fréquence = nombre de succès divisé par nombre de lancers.", "modele": "La fréquence est $f = \\dfrac{42}{200} = 0{,}21$, soit 21 % des lancers.", "mots": ["fréquence", "nombre de succès", "nombre de lancers"], "piege": "On divise par le nombre total de lancers, pas par le nombre de succès."}, {"titre": "Comparer une fréquence et une probabilité", "enonce": "La probabilité d’un événement est 0,3. Sur 1 000 lancers simulés, il se réalise 322 fois. La simulation est-elle cohérente ?", "pense": "Je calcule la fréquence, puis je la compare à la probabilité.", "modele": "La fréquence est $f = \\dfrac{322}{1\\,000} = 0{,}322$. Elle est proche de la probabilité 0,3 : la simulation est cohérente. Avec beaucoup de lancers, la fréquence se rapproche de la probabilité.", "mots": ["fréquence", "probabilité", "proche"], "piege": "Ne dis pas « c’est faux » parce que 0,322 n’est pas égal à 0,3 : la fréquence est proche de la probabilité, elle n’y est pas égale."}, {"titre": "Prévoir un nombre de réalisations", "enonce": "On lance 10 000 fois un dé équilibré à 20 faces. Environ combien de fois obtiendra-t-on 20 ?", "pense": "La fréquence se rapproche de la probabilité : j’utilise la probabilité de 20, qui vaut 0,05.", "modele": "$10\\,000 \\times \\dfrac{1}{20} = 500$. On obtiendra le 20 environ 500 fois.", "mots": ["environ", "probabilité", "grand nombre de lancers"], "piege": "Le résultat est une estimation : on écrit « environ », on ne promet pas exactement 500."}], "problemes": [{"titre": "Le dé du maître du jeu", "source": "", "intro": "Dans une partie de jeu de rôle, on lance un ==dé équilibré à 20 faces==.", "pouce": "18 ou plus : 3 issues sur 20. « Moins de 18 » est le contraire. Multiples de 5 : 5, 10, 15, 20.", "questions": [["a.", "Quelle est la probabilité d’obtenir 18 ou plus ?", "18, 19, 20 : $\\dfrac{3}{20} = 0{,}15$"], ["b.", "Quelle est la probabilité d’obtenir moins de 18 ?", "$1 - 0{,}15 = 0{,}85$"], ["c.", "Quelle est la probabilité d’obtenir un multiple de 5 ?", "5, 10, 15, 20 : $\\dfrac{4}{20} = \\dfrac{1}{5} = 0{,}2$"], ["d.", "Une attaque réussit avec 11 ou plus. Est-ce « une chance sur deux » ? Justifie.", "Oui : 11 à 20, c’est 10 issues sur 20, soit $\\dfrac{10}{20} = \\dfrac{1}{2}$."]]}, {"titre": "Deux boosters", "source": "", "intro": "Dans un jeu de cartes, chaque booster contient une carte rare avec une probabilité de $\\dfrac{1}{5}$, indépendamment des autres boosters. On ouvre ==deux boosters==.", "pouce": "Pas rare : $1 - \\dfrac{1}{5}$. Sur un arbre, on multiplie les probabilités le long d’une branche. « Au moins une rare » est le contraire de « aucune rare ».", "questions": [["a.", "Quelle est la probabilité qu’un booster ne contienne pas de carte rare ?", "$1 - \\dfrac{1}{5} = \\dfrac{4}{5}$"], ["b.", "Quelle est la probabilité d’avoir deux cartes rares ?", "$\\dfrac{1}{5} \\times \\dfrac{1}{5} = \\dfrac{1}{25} = 0{,}04$"], ["c.", "Quelle est la probabilité de n’avoir aucune carte rare ?", "$\\dfrac{4}{5} \\times \\dfrac{4}{5} = \\dfrac{16}{25} = 0{,}64$"], ["d.", "Déduis-en la probabilité d’avoir au moins une carte rare.", "$1 - 0{,}64 = 0{,}36$"], ["e.", "Sur 500 paires de boosters, combien de fois environ aura-t-on au moins une rare ?", "$500 \\times 0{,}36 = 180$ fois environ"]]}, {"titre": "La simulation de deux dés", "source": "", "intro": "Un programme Scratch a simulé ==600 lancers== de deux dés équilibrés à 6 faces. Effectifs des sommes obtenues : somme 2 : 20 ; somme 3 : 39 ; somme 4 : 39 ; somme 5 : 63 ; somme 6 : 84 ; somme 7 : 109 ; somme 8 : 71 ; somme 9 : 69 ; somme 10 : 50 ; somme 11 : 37 ; somme 12 : 19. Le programme a aussi compté ==93 doubles==.", "pouce": "Probabilité de la somme 7 : 6 cases sur 36. Fréquence : effectif sur 600. Doubles : 6 cases sur 36, et 93 sur 600.", "questions": [["1.", "Calculer la probabilité d’obtenir une somme de 7 avec deux dés. Construire le tableau à double entrée pour justifier.", "6 cases sur 36 : $\\dfrac{6}{36} = \\dfrac{1}{6} \\approx 0{,}167$"], ["2.", "Calculer la fréquence observée de la somme 7, au millième.", "$\\dfrac{109}{600} \\approx 0{,}182$"], ["3.", "La fréquence des doubles est-elle proche de la probabilité d’obtenir un double ? Justifier.", "La probabilité est $\\dfrac{6}{36} = \\dfrac{1}{6} \\approx 0{,}167$ ; la fréquence est $\\dfrac{93}{600} \\approx 0{,}155$ : c’est proche."], ["4.", "D’après les effectifs, quelle somme est la plus fréquente ? Est-ce aussi la somme la plus probable ?", "La somme 7 est la plus fréquente ; c’est aussi la plus probable (6 cases sur 36)."], ["5.", "Que faut-il changer dans la simulation pour que les fréquences se rapprochent encore plus des probabilités ?", "Augmenter le nombre de lancers simulés (par exemple 10 000)."]]}]}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 7, "slug": "probabilites", "court": "Probabilités"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-g8KjkfWk9s/LAolIBMF1vaRyqR9P1wgqeWtROo6pddo='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-OY2RYwFhegePWJuJQ6rortvtE7pKLvfaPruftwgFEc4='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Cours · Fractions</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "chapitre": "Fractions, puissances, écriture scientifique", "objectifs": ["Je sais additionner et soustraire des fractions.", "Je sais prendre une fraction d’une quantité et multiplier des fractions.", "Je sais calculer avec des puissances de 10 et utiliser les préfixes kilo, méga, giga.", "Je sais écrire un nombre en écriture scientifique et comparer de très grands nombres."], "travail": "Plus de ==85 milliards== de cartes Pokémon produites, plus de ==600 millions== de mangas One Piece imprimés, ==15 Mbit/s== pour regarder en Ultra HD : comment écrire, calculer et comparer ces nombres ? Tu sauras répondre avec les notions 3 et 4.", "notions": [{"n": 1, "titre": "Additionner et soustraire des fractions", "figure": "bandes", "decouvre": "Dans un booster de 10 cartes, ==la moitié== sont des cartes énergie et ==un cinquième== des cartes dresseur. Quelle fraction du booster reste-t-il pour les autres cartes ?", "methode": ["J’écris les deux fractions : 1/2 et 1/5.", "Je les écris avec le même dénominateur, 10 : 1/2 = 5/10 et 1/5 = 2/10.", "J’additionne les numérateurs : 5/10 + 2/10 = 7/10.", "Le booster entier vaut 10/10 : il reste 10/10 − 7/10 = 3/10."], "solution": ["1/2 + 1/5 = 5/10 + 2/10 = 7/10 : les cartes énergie et dresseur font 7/10 du booster.", "Il reste 1 − 7/10 = 3/10 : 3 cartes sur 10 sont d’une autre famille."], "retiens": ["Pour additionner ou soustraire des fractions, on les écrit avec le **même dénominateur**, puis on additionne ou on soustrait les numérateurs.", "$\\dfrac{a}{d}+\\dfrac{b}{d}=\\dfrac{a+b}{d}$"], "attention": "On n’additionne jamais les dénominateurs : 1/2 + 1/5 n’est pas égal à 2/7.", "amoi": [["Calcule 2/3 + 1/6.", "2/3 + 1/6 = 4/6 + 1/6 = 5/6"], ["Calcule 1 − 3/8.", "1 − 3/8 = 8/8 − 3/8 = 5/8"]]}, {"n": 2, "titre": "Prendre une fraction d’une quantité", "decouvre": "One Piece compte ==114 tomes==. Léa en possède ==les 2/3==, et elle a lu ==les 3/4== de ses tomes. Combien de tomes a-t-elle lus ? Quelle fraction de la série cela fait-il ?", "methode": ["2/3 de 114 : je divise par 3, puis je multiplie par 2. 114 ÷ 3 × 2 = 76 tomes.", "3/4 de 76 : 76 ÷ 4 × 3 = 57 tomes lus.", "Pour la fraction de la série, je multiplie les fractions : 3/4 × 2/3 = 6/12.", "Je simplifie : 6/12 = 1/2. Je vérifie : 114 ÷ 2 = 57."], "solution": ["Léa possède 76 tomes et en a lu **57**.", "3/4 × 2/3 = 6/12 = 1/2 : elle a lu la moitié de la série."], "retiens": ["Prendre la fraction {{a/b}} d’une quantité, c’est la multiplier par {{a/b}} : on divise par b, puis on multiplie par a.", "Pour multiplier deux fractions : $\\dfrac{a}{b}\\times\\dfrac{c}{d}=\\dfrac{a\\times c}{b\\times d}$"], "attention": "Pour multiplier, on ne met pas au même dénominateur : on multiplie les numérateurs entre eux et les dénominateurs entre eux.", "amoi": [["Calcule 3/5 de 40.", "40 ÷ 5 × 3 = 24"], ["Calcule 2/7 × 3/4.", "2/7 × 3/4 = 6/28 = 3/14"]]}, {"n": 3, "titre": "Puissances de 10 et préfixes", "figure": "prefixes", "decouvre": "Pour regarder en ==Ultra HD==, Netflix recommande un débit de ==15 Mbit/s== : 15 mégabits par seconde. Combien de bits arrivent en une seconde ? Et en une heure ?", "methode": ["« Méga » veut dire million : $1\\,\\text{Mbit}=10^{6}\\,\\text{bits}$. Kilo : 10³, giga : 10⁹.", "En une seconde : $15\\,\\text{Mbit}=15\\times10^{6}\\,\\text{bits}=15\\,000\\,000\\,\\text{bits}$.", "Une heure dure 3 600 secondes : $1\\,\\text{h}=3\\,600\\,\\text{s}=3{,}6\\times10^{3}\\,\\text{s}$.", "Je multiplie les nombres et j’additionne les exposants : 15 × 3,6 = 54 et 10⁶ × 10³ = 10⁹."], "solution": ["En une seconde : **15 000 000 bits**. En une heure : $15\\times10^{6}\\times3\\,600=54\\times10^{9}\\,\\text{bits}$, soit 54 gigabits.", "Comme $1\\,\\text{octet}=8\\,\\text{bits}$, cela fait environ 6,75 gigaoctets par heure."], "retiens": ["Une puissance de 10 s’écrit avec un 1 suivi de **n** zéros : 10³ = 1 000. Avec un exposant négatif, on divise : $10^{-3}=\\dfrac{1}{10^{3}}=0{,}001$.", "$10^{a}\\times10^{b}=10^{a+b}$ et $10^{a}\\div10^{b}=10^{a-b}$. Kilo : 10³, méga : 10⁶, giga : 10⁹, milli : $10^{-3}$."], "attention": "10⁶ n’est pas 10 × 6 = 60 : c’est 10 × 10 × 10 × 10 × 10 × 10 = 1 000 000.", "amoi": [["Écris 10³ × 10⁴ sous la forme d’une seule puissance de 10.", "On additionne les exposants : 10³ × 10⁴ = 10⁷."], ["Écris $10^{-2}$ en écriture décimale.", "$10^{-2}=\\dfrac{1}{100}=0{,}01$"]]}, {"n": 4, "titre": "L’écriture scientifique", "decouvre": "Plus de ==85 milliards== de cartes Pokémon ont été produites (mars 2026), et plus de ==600 millions== d’exemplaires de One Piece imprimés. Comment écrire simplement ces nombres, et combien de fois l’un est-il plus grand que l’autre ?", "methode": ["J’écris le nombre en entier : $85\\text{ milliards}=85\\,000\\,000\\,000$.", "Je place la virgule après le premier chiffre non nul : 8,5.", "Je compte de combien de rangs la virgule a reculé : 10 rangs, donc je multiplie par 10¹⁰.", "Je compare en divisant : 8,5 × 10¹⁰ ÷ (6 × 10⁸) ≈ 142."], "solution": ["$85\\text{ milliards}=8{,}5\\times10^{10}$ et $600\\text{ millions}=6\\times10^{8}$.", "Il y a environ **142 fois** plus de cartes produites que de mangas One Piece imprimés."], "retiens": ["L’**écriture scientifique** d’un nombre est $a\\times10^{n}$, avec un seul chiffre non nul avant la virgule de $a$ ($1\\le a\u003c10$).", "Grand nombre : $n$ positif. Nombre plus petit que 1 : $n$ négatif. Exemple : $0{,}0007=7\\times10^{-4}$."], "attention": "85 × 10⁹ est juste, mais ce n’est pas l’écriture scientifique : 85 a deux chiffres avant la virgule.", "amoi": [["Écris 3 400 000 en écriture scientifique.", "$3\\,400\\,000=3{,}4\\times10^{6}$"], ["Écris 0,0007 en écriture scientifique.", "$0{,}0007=7\\times10^{-4}$"]]}], "mots": [["fraction", "{{a/b}} : on partage en b parts égales et on en prend a", "3/4 : trois parts sur quatre."], ["dénominateur commun", "un même dénominateur pour plusieurs fractions", "1/2 = 5/10 et 1/5 = 2/10 : 10 est commun."], ["puissance de 10", "10 multiplié par lui-même plusieurs fois", "10³ = 10 × 10 × 10 = 1 000."], ["exposant", "le petit nombre en haut, qui compte les facteurs", "dans 10⁶, l’exposant est 6."], ["préfixe", "kilo, méga, giga… placé devant une unité", "15 Mbit : 15 millions de bits."], ["écriture scientifique", "$a\\times10^{n}$, avec un seul chiffre non nul avant la virgule", "$85\\text{ milliards}=8{,}5\\times10^{10}$."]], "source": "Sources : The Pokémon Company (mars 2026), Shueisha (One Piece, tome 114, mars 2026), centre d’aide Netflix (2026). La médiathèque et les exercices sont inventés."}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 2, "slug": "fractions-puissances", "court": "Fractions"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
@@ -759,7 +805,7 @@ FIGURES.prefixes = { place: "retiens", creer: () => { const f = el("div", "ligne
   const app = document.getElementById("app");
   const tete = el("section", "entete-page");
   tete.appendChild(el("span", "pastille", "Cours · 3e Prépa-Métiers · Chapitre " + CHAP.n));
-  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous));
+  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous)); tete.appendChild(boutonManuel(CHAP.n, "📘 Voir ce chapitre dans le manuel"));
   app.appendChild(tete);
 
   /* sommaire */

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-h1sF6JJwrevvBQa4gYOCUQKplLdhHOnlDvzkK7WfrKg='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lelp7AJmU3+m/yJIQ0fHgSwk09qI6vA6gNVzrepGHuo='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Fiche · Statistiques</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "titre": "Les statistiques en 8 points", "sous": "Résumer une série de nombres, la lire dans un diagramme, la comparer.", "legende": [["valeur", "un nombre de la série"], ["effectif", "nombre de fois qu’une valeur apparaît"], ["total", "effectif total de la série"]], "sections": [{"lettre": "A", "titre": "Résumer une série", "formules": "points 1 à 4", "couleur": "bleu", "cartes": [{"n": 1, "titre": "Moyenne", "formule": ["$\\text{moyenne} = \\dfrac{\\text{somme des valeurs}}{\\text{nombre de valeurs}}$"], "note": "On **additionne** toutes les valeurs, puis on **divise** par leur nombre. La moyenne n’est pas forcément une valeur de la série.", "exemples": ["Saisons 1 à 10 des Simpson : 13 + 22 + 24 + 22 + 22 + 25 + 25 + 25 + 25 + 23 = 226 épisodes, puis 226 ÷ 10 = 22,6. **Moyenne : 22,6 épisodes.**", "12, 15 et 18 : (12 + 15 + 18) ÷ 3 = **15**."]}, {"n": 2, "titre": "Moyenne pondérée", "formule": ["$\\dfrac{v_1\\times n_1+v_2\\times n_2+\\dots}{n_1+n_2+\\dots}$"], "note": "Chaque valeur est **multipliée par son effectif** (ou son coefficient). On divise par la **somme des effectifs** (ou des coefficients).", "exemples": ["Notes 10 (coefficient 1) et 16 (coefficient 2) : (10 × 1 + 16 × 2) ÷ 3 = **14**.", "Notes 8 (coefficient 2) et 14 (coefficient 3) : (8 × 2 + 14 × 3) ÷ 5 = **11,6**."]}, {"n": 3, "titre": "Médiane", "formule": ["effectif impair : la valeur du milieu", "effectif pair : la moyenne des deux valeurs du milieu"], "note": "On **range** d’abord les valeurs dans l’ordre croissant. La médiane partage la série en deux groupes de même effectif.", "exemples": ["4 ; 9 ; 2 ; 7 ; 5 rangée : 2 ; 4 ; 5 ; 7 ; 9. La médiane est la 3e valeur : **5**.", "Top 10 de 2025 : 10 valeurs, entre la 5e et la 6e. (2,95 + 2,97) ÷ 2 = **2,96 millions**."]}, {"n": 4, "titre": "Étendue", "formule": ["$\\text{étendue} = \\text{plus grande valeur} - \\text{plus petite valeur}$"], "note": "Elle mesure la **dispersion** de la série : l’écart entre les valeurs extrêmes.", "exemples": ["Top 10 de 2025 : 6,18 − 2,46 = **3,72 millions**.", "4 ; 9 ; 2 ; 7 ; 5 : 9 − 2 = **7**."]}], "astuce": {"titre": "Astuce de prof · trois indicateurs en un coup d’œil", "entetes": ["Indicateur", "Moyenne", "Médiane", "Étendue"], "lignes": [["Calcul", "somme ÷ nombre de valeurs", "valeur du milieu (série rangée)", "plus grande − plus petite"], ["Top 10 de 2025", "3,54 millions", "2,96 millions", "3,72 millions"]]}, "etapes": [["Ranger", "les valeurs dans l’ordre croissant"], ["Compter", "le nombre de valeurs"], ["Calculer", "moyenne, médiane, étendue"], ["Conclure", "une phrase, avec l’unité"]], "verifie": "Je vérifie : la moyenne est entre la plus petite et la plus grande valeur → 22,6 est entre 13 et 25 ✓", "attention": "La moyenne n’est pas forcément une valeur de la série. Il faut **ranger** avant de chercher la médiane. Effectif pair : on fait la moyenne des deux valeurs du milieu."}, {"lettre": "B", "titre": "Lire et traiter des données", "formules": "points 5 à 8", "couleur": "orange", "cartes": [{"n": 5, "titre": "Lire un diagramme", "formule": ["avant de lire : titre · axes · unité · légende"], "note": "**Barres** : comparer des effectifs. **Courbe** : suivre une évolution. **Circulaire** : voir une répartition.", "exemples": ["Entrées 2025 : le meilleur mois est décembre, **20,73 millions**.", "Seuls janvier et décembre 2025 dépassent les entrées de 2024."]}, {"n": 6, "titre": "Effectif", "formule": ["$\\text{effectif total} = n_1 + n_2 + \\dots$"], "note": "On compte combien de fois chaque valeur apparaît, dans un **tableau des effectifs**. Le total des effectifs est le nombre de valeurs.", "exemples": ["Simpson : 22 épisodes apparaît **21 fois** sur 36 saisons.", "Total : 1 + 1 + 1 + 4 + 21 + 3 + 1 + 4 = **36**."]}, {"n": 7, "titre": "Fréquence", "formule": ["$\\text{fréquence} = \\dfrac{\\text{effectif}}{\\text{effectif total}}$"], "note": "Une fréquence est entre 0 et 1. En **pourcentage**, on multiplie par 100. La somme des fréquences vaut 1.", "exemples": ["21 saisons sur 36 : 21 ÷ 36 ≈ 0,583, soit **58,3 %**.", "12 saisons sur 36 : 12 ÷ 36 × 100 ≈ **33,3 %**."]}, {"n": 8, "titre": "Tableur", "formule": ["=MOYENNE(B2:B37)", "=MEDIANE(B2:B37)", "=MAX(B2:B37)-MIN(B2:B37)", "=NB.SI(B2:B37;22)"], "note": "La plage **B2:B37** doit contenir toutes les valeurs, et seulement elles. Une formule commence par **=**.", "exemples": ["=NB.SI(B2:B37;22) compte les saisons de 22 épisodes : **21**.", "=MOYENNE(B2:B37) donne environ **21,94** épisodes par saison."]}], "verifie": "Je vérifie : la somme des effectifs doit faire l’effectif total → 1 + 1 + 1 + 4 + 21 + 3 + 1 + 4 = 36 ✓", "attention": "Si l’axe vertical ne commence pas à 0, les différences paraissent plus grandes qu’elles ne le sont. Une fréquence se calcule avec l’effectif **total** au dénominateur."}], "pied": "Maths · 3e Prépa-Métiers · chapitre 6 // T. Rougeaud"}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 6, "slug": "statistiques", "court": "Statistiques"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");

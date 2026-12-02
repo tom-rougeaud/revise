@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NVAuc82xI9YB+fefAaylfJs9QG5p++UJMedS9DYN0/M='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-mSOA4tlhxDi1ifdLRWnTxGtrAyqVRgyg5YnS9Aiw4us='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Questions types · Calcul littéral</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "types": [{"titre": "Développer une expression", "enonce": "Développer et réduire $(x + 5)(x + 2)$.", "pense": "Double distributivité : quatre produits, puis je regroupe les termes en $x$.", "modele": "$(x + 5)(x + 2) = x^{2} + 2x + 5x + 10 = x^{2} + 7x + 10$.", "mots": ["je développe", "je réduis", "quatre produits"], "piege": "$(x + 5)^{2}$ n’est pas $x^{2} + 25$ : il y a des produits croisés."}, {"titre": "Factoriser une expression", "enonce": "Factoriser $6x - 18$.", "pense": "Je cherche le plus grand nombre qui divise $6$ et $18$ : c’est $6$.", "modele": "$6x - 18 = 6 \\times x - 6 \\times 3 = 6(x - 3)$. Je vérifie : $6(x - 3) = 6x - 18$.", "mots": ["facteur commun", "je factorise", "je vérifie en développant"], "piege": "Ne pas oublier le signe $-$ dans la parenthèse."}, {"titre": "Prouver avec une lettre", "enonce": "Choisis un nombre, ajoute 3, multiplie par 4, puis enlève 12. Montre que tu obtiens toujours 4 fois le nombre choisi.", "pense": "Je pose $x$ le nombre choisi, j’écris le programme avec des parenthèses, puis je développe.", "modele": "Je choisis $x$. J’ajoute 3 : $x + 3$. Je multiplie par 4 : $4(x + 3)$. J’enlève 12 : $4(x + 3) - 12 = 4x + 12 - 12 = 4x$. Le résultat est toujours 4 fois le nombre choisi.", "mots": ["je pose $x$", "je développe", "quel que soit le nombre"], "piege": "Un exemple numérique ne prouve rien : il faut le calcul avec $x$."}, {"titre": "Montrer qu’une égalité est fausse", "enonce": "Léa dit : « $(x + 5)^{2} = x^{2} + 25$ pour tous les nombres ». A-t-elle raison ?", "pense": "Un seul contre-exemple suffit : je teste avec une valeur simple.", "modele": "Pour $x = 1$ : $(1 + 5)^{2} = 36$ et $1^{2} + 25 = 26$. $36$ n’est pas égal à $26$ : l’égalité est fausse.", "mots": ["pour $x = 1$", "contre-exemple", "l’égalité est fausse"], "piege": "Pour montrer que c’est faux, un contre-exemple suffit ; pour montrer que c’est vrai, il faut un calcul avec une lettre."}, {"titre": "Mettre un problème en équation", "enonce": "Un pass coûte 12 € par mois, avec 30 € de frais d’inscription. Écrire le prix de $x$ mois, puis une équation pour un budget de 186 €.", "pense": "Prix = prix par mois × nombre de mois + frais payés une seule fois.", "modele": "Soit $x$ le nombre de mois. Le prix est $12x + 30$. L’équation est $12x + 30 = 186$.", "mots": ["soit $x$", "le prix est", "l’équation est"], "piege": "Les frais ne se paient qu’une fois : ils ne sont pas multipliés par $x$."}, {"titre": "Résoudre une équation du premier degré", "enonce": "Résoudre $5x - 7 = 2x + 8$ et vérifier.", "pense": "Je regroupe les $x$ d’un côté, les nombres de l’autre, puis je divise.", "modele": "$5x - 2x = 8 + 7$, donc $3x = 15$, donc $x = 5$. Je vérifie : $5 \\times 5 - 7 = 18$ et $2 \\times 5 + 8 = 18$. La solution est $x = 5$.", "mots": ["je regroupe", "je divise par", "je vérifie"], "piege": "Même opération des deux côtés. Pour isoler $x$ dans $3x = 15$, on divise par $3$ : on ne soustrait pas $3$."}, {"titre": "Résoudre une équation produit nul", "enonce": "Résoudre $(x - 3)(2x + 8) = 0$.", "pense": "Un produit est nul si l’un de ses facteurs est nul : je ne développe pas.", "modele": "Un produit est nul si un facteur est nul. $x - 3 = 0$ donne $x = 3$. $2x + 8 = 0$ donne $2x = -8$, donc $x = -4$. Les solutions sont $3$ et $-4$.", "mots": ["un produit est nul si", "un facteur est nul", "deux solutions"], "piege": "Ne pas oublier la seconde solution."}, {"titre": "Exprimer une aire avec x", "enonce": "Un poster de 60 cm sur 40 cm est entouré d’un cadre de largeur $x$ cm. Écrire l’aire du cadre seul.", "pense": "Aire du cadre = aire de l’ensemble − aire du poster.", "modele": "L’ensemble mesure $(60 + 2x)$ cm sur $(40 + 2x)$ cm. Aire du cadre : $(60 + 2x)(40 + 2x) - 60 \\times 40 = 4x^{2} + 200x + 2\\,400 - 2\\,400 = 4x^{2} + 200x$.", "mots": ["aire de l’ensemble", "moins l’aire du poster", "je développe"], "piege": "Le cadre ajoute $x$ de chaque côté : $2x$ en tout, pas $x$."}], "problemes": [{"titre": "Le pass de jeux vidéo", "source": "", "intro": "Un service de jeux vidéo coûte ==12 € par mois==, avec ==30 €== de frais d’inscription payés une seule fois.", "pouce": "Prix de $x$ mois : $12x + 30$. Équation : $12x + 30 = 186$, donc $12x = 156$.", "questions": [["a.", "Combien coûtent 5 mois, inscription comprise ?", "$30 + 12 \\times 5 = 90\\,\\text{euros}$"], ["b.", "Écris le prix de $x$ mois, inscription comprise.", "$12x + 30$"], ["c.", "Inès a un budget de 186 €. Écris une équation, puis trouve combien de mois elle peut payer.", "$12x + 30 = 186$, donc $12x = 156$ et $x = 13$ mois."], ["d.", "Vérifie ta réponse.", "$12 \\times 13 + 30 = 156 + 30 = 186$ ✓"]]}, {"titre": "Le cadre du poster", "source": "", "intro": "Un poster de film mesure ==60 cm== sur ==40 cm==. On l’entoure d’un cadre de largeur ==$x$ cm==, tout autour.", "pouce": "$(60 + 2x)(40 + 2x) = 4x^{2} + 200x + 2\\,400$ ; cadre : $4x^{2} + 200x$ ; pour $x = 5$ : $100 + 1\\,000$.", "questions": [["a.", "Explique pourquoi l’ensemble, cadre compris, mesure $(60 + 2x)$ cm sur $(40 + 2x)$ cm.", "Le cadre ajoute $x$ à gauche et $x$ à droite : $60 + 2x$ ; de même en hauteur : $40 + 2x$."], ["b.", "Développe $(60 + 2x)(40 + 2x)$.", "$(60 + 2x)(40 + 2x) = 2\\,400 + 120x + 80x + 4x^{2} = 4x^{2} + 200x + 2\\,400$"], ["c.", "Déduis-en l’aire du cadre seul, en fonction de $x$.", "$4x^{2} + 200x + 2\\,400 - 2\\,400 = 4x^{2} + 200x$"], ["d.", "Calcule l’aire du cadre pour $x = 5$ cm.", "$4 \\times 5^{2} + 200 \\times 5 = 100 + 1\\,000 = 1\\,100\\,\\mathrm{cm}^{2}$"], ["e.", "Vérifie avec les dimensions : 70 cm sur 50 cm, moins le poster.", "$70 \\times 50 - 60 \\times 40 = 3\\,500 - 2\\,400 = 1\\,100\\,\\mathrm{cm}^{2}$ ✓"]]}, {"titre": "Trois formules de streaming", "source": "Source : tarifs Netflix France, depuis le 18 avril 2025.", "intro": "Netflix coûte ==7,99 €== par mois en Standard avec pub, ==14,99 €== en Standard et ==21,99 €== en Premium.", "pouce": "Écart : $14x$. $14x = 98$ donc $x = 7$. Moyenne : $\\dfrac{7{,}99x + 21{,}99x}{2} = 14{,}99x$.", "questions": [["1.", "Calculer le prix d’une année de Premium.", "$21{,}99 \\times 12 = 263{,}88\\,\\text{euros}$"], ["2.", "Écrire, avec le nombre de mois $x$, une expression de l’écart entre le prix de $x$ mois de Premium et le prix de $x$ mois de Standard avec pub.", "$21{,}99x - 7{,}99x = 14x$"], ["3.", "Au bout de combien de mois cet écart atteint-il 98 € ? Résoudre une équation.", "$14x = 98$, donc $x = 7$ mois."], ["4.", "Vérifier le résultat de la question 3 avec les prix.", "$21{,}99 \\times 7 = 153{,}93$ et $7{,}99 \\times 7 = 55{,}93$ ; $153{,}93 - 55{,}93 = 98$ ✓"], ["5.", "Montrer que, pour $x$ mois, le prix du Standard est la moyenne du prix du Standard avec pub et du prix du Premium.", "$\\dfrac{7{,}99x + 21{,}99x}{2} = \\dfrac{29{,}98x}{2} = 14{,}99x$"]]}]}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 3, "slug": "calcul-litteral", "court": "Calcul littéral"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aKa/8uPB2rYAzlvk0+g5T/OYn2TNLvP385620fgzmOU='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gsFCDE6rPDs1N+v959wWpVyQYMvPw2CQUpYHA+ssJY4='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Méthodes · Pythagore</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "intro": "Chaque méthode est une recette en étapes. Lis la recette, puis essaie avec tes propres nombres : les étapes s’affichent une par une.", "methodes": [{"cle": "hypotenuse", "titre": "Calculer l’hypoténuse (Pythagore)", "quand": "Quand on connaît les deux côtés de l’angle droit et qu’on cherche le plus long côté.", "recette": ["Je repère l’**hypoténuse** : le côté opposé à l’angle droit.", "J’écris $BC^2 = AB^2 + AC^2$ et je remplace par les valeurs.", "Je calcule les carrés et je les **additionne**.", "Je prends la **racine carrée** et j’arrondis si besoin."], "champs": [{"id": "a", "label": "Côté AB (cm)", "min": 1, "max": 999, "def": 9}, {"id": "b", "label": "Côté AC (cm)", "min": 1, "max": 999, "def": 12}]}, {"cle": "cote", "titre": "Calculer un côté de l’angle droit (Pythagore)", "quand": "Quand on connaît l’hypoténuse et un côté de l’angle droit, et qu’on cherche l’autre côté.", "recette": ["Je repère l’**hypoténuse** : le plus long côté.", "J’écris le côté cherché seul : $AC^2 = BC^2 - AB^2$.", "Je calcule les carrés et je les **soustrais**.", "Je prends la **racine carrée** et j’arrondis si besoin."], "champs": [{"id": "c", "label": "Hypoténuse BC (cm)", "min": 2, "max": 999, "def": 13}, {"id": "a", "label": "Côté AB (cm)", "min": 1, "max": 998, "def": 5}]}, {"cle": "reciproque", "titre": "Prouver qu’un triangle est rectangle (ou non)", "quand": "Quand on connaît les trois côtés et qu’on te demande « le triangle est-il rectangle ? ».", "recette": ["Je repère le **plus grand côté** et je calcule son carré.", "Je calcule la **somme des carrés** des deux autres côtés.", "Je **compare** les deux résultats.", "Égalité : le triangle est **rectangle** (réciproque). Pas d’égalité : il n’est **pas rectangle**."], "champs": [{"id": "a", "label": "Premier côté (cm)", "min": 1, "max": 999, "def": 45}, {"id": "b", "label": "Deuxième côté (cm)", "min": 1, "max": 999, "def": 60}, {"id": "c", "label": "Troisième côté (cm)", "min": 1, "max": 999, "def": 75}]}, {"cle": "longueur", "titre": "Calculer une longueur avec la tangente", "quand": "Quand on connaît un angle et un côté, et qu’on cherche un autre côté. Ici : le côté opposé est connu, le côté adjacent est cherché (comme pour la statue).", "recette": ["Je repère l’angle et les côtés : **opposé**, **adjacent**, **hypoténuse**.", "Je choisis la formule avec CAH SOH TOA : avec opposé et adjacent, c’est la **tangente**.", "J’écris $\\tan \\alpha = \\dfrac{\\text{opposé}}{\\text{adjacent}}$ et j’isole le côté cherché.", "Je calcule avec la calculatrice **en degrés**."], "champs": [{"id": "alpha", "label": "Angle (°)", "min": 1, "max": 89, "def": 35}, {"id": "h", "label": "Côté opposé (m)", "min": 1, "max": 999, "def": 20}]}, {"cle": "angle", "titre": "Calculer un angle avec la tangente", "quand": "Quand on connaît le côté opposé et le côté adjacent à l’angle, et qu’on cherche l’angle (comme pour la rampe).", "recette": ["Je repère les côtés connus par rapport à l’angle x.", "Avec opposé et adjacent : $\\tan x = \\dfrac{\\text{opposé}}{\\text{adjacent}}$.", "Je calcule le rapport.", "J’utilise la touche $\\tan^{-1}$, calculatrice en degrés."], "champs": [{"id": "o", "label": "Côté opposé (m)", "min": 1, "max": 999, "def": 12}, {"id": "a", "label": "Côté adjacent (m)", "min": 1, "max": 999, "def": 20}]}]}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 8, "slug": "pythagore-trigo", "court": "Pythagore"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
@@ -750,7 +796,7 @@ FIGURES.cah = { place: "retiens", creer: () => { const b = el("div"), f = el("di
 
 /* ===== SECTION : Outils d’écriture ===== */
 /* Nombre écrit en texte (virgule, espaces fines) → LaTeX : « 14 835,24 » → 14\,835{,}24 */
-function pytriL(s) { return String(s).replace(/\s/g, "\\,").replace(/,/g, "{,}"); }
+function pytriL(s) { return String(s).replace(/,/g, "{,}").replace(/\s/g, "\\,"); }
 /* Unité en LaTeX, à coller après un nombre : \text{ cm } (vide si pas d’unité) */
 function pytriU(u) { return u ? "\\text{ " + u + "}" : ""; }
 /* Nom d’un segment : les deux lettres dans l’ordre alphabétique (AB, jamais BA) */

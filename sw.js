@@ -1,5 +1,5 @@
 /*
-  Projet : Réviser (service worker, mode hors ligne)  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser (service worker, mode hors ligne)  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 */
@@ -7,7 +7,7 @@
 
 /* ===== SECTION : Constantes ===== */
 /* Nom du cache : à changer à chaque mise à jour, sinon les anciens fichiers restent servis */
-const NOM_CACHE = "revise-v1.3.0";
+const NOM_CACHE = "revise-v1.4.0";
 /* Fichiers gardés pour le mode hors ligne (chemins relatifs : l’appli vit dans un sous-dossier GitHub Pages) */
 const FICHIERS = [
   "index.html",
@@ -221,6 +221,7 @@ const FICHIERS = [
   "katex/katex.min.js",
   "katex/katex.min.css",
   "katex/LICENSE",
+  "qrcode/qrcode.js",
   "katex/fonts/KaTeX_AMS-Regular.woff2",
   "katex/fonts/KaTeX_Caligraphic-Bold.woff2",
   "katex/fonts/KaTeX_Caligraphic-Regular.woff2",

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-xwVc6rMbSyvlz8vMqQ0C1HfPzLLfsZOTkU/k9954TNA='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6jewJmz1iKzMxss8l5Hka/lhA8ACPuCT3T6C8bjOFl4='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Cours · Fonctions</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "chapitre": "Fonctions linéaires et affines", "objectifs": ["Je sais lire et calculer une image et un antécédent.", "Je sais reconnaître une fonction linéaire et la relier à la proportionnalité.", "Je sais représenter une fonction affine et interpréter $a$ et $b$.", "Je sais comparer deux formules avec un graphique ou une équation."], "travail": "Dans un jeu de plateforme, à quelle hauteur saute le personnage, et quand ? Au cinéma, une carte à ==30 €== puis ==5 € la séance== est-elle plus intéressante que ==11 € la séance== ? Tu sauras répondre avec les notions 1 et 4.", "notions": [{"n": 1, "titre": "Image, antécédent, lecture graphique", "figure": "saut", "decouvre": "Dans un jeu de plateforme, la hauteur $h$ du saut, en cases, dépend du temps $t$ : $h(t) = 4t - 0{,}5t^{2}$. À quelle hauteur est-il pour $t = 2$ ? Quand est-il à 6 cases ? Quelle est sa hauteur maximale ?", "methode": ["Je repère les axes : le temps $t$ en abscisse, la hauteur $h(t)$ en ordonnée.", "L’image de 2 : je pars de 2 sur l’axe horizontal, je monte jusqu’à la courbe, je lis sur l’axe vertical.", "Les antécédents de 6 : je pars de 6 sur l’axe vertical, je rejoins la courbe, je lis sur l’axe horizontal.", "Le maximum : le point le plus haut de la courbe."], "solution": ["$h(2) = 4 \\times 2 - 0{,}5 \\times 2^{2} = 8 - 2 = 6$ : à $t = 2$, le personnage est à 6 cases.", "Il est à 6 cases deux fois, pour $t = 2$ et $t = 6$. Sa hauteur maximale est 8 cases, pour $t = 4$."], "retiens": ["Une **fonction** $f$ associe à chaque nombre $x$ un seul nombre : son **image** $f(x)$. On note $f : x \\mapsto f(x)$.", "Si $f(a) = b$, $a$ est un **antécédent** de $b$. Les images se lisent sur l’axe vertical, les antécédents sur l’axe horizontal."], "attention": "Un nombre n’a qu’une seule image, mais il peut avoir plusieurs antécédents : 6 en a deux, 2 et 6.", "amoi": [["Calcule $h(1)$.", "$h(1) = 4 - 0{,}5 = 3{,}5$"], ["Calcule $h(5)$.", "$h(5) = 20 - 12{,}5 = 7{,}5$"]]}, {"n": 2, "titre": "Fonction linéaire et proportionnalité", "figure": "lineaire", "decouvre": "Netflix Standard coûte ==14,99 € par mois==. Le prix payé pour $x$ mois est $p(x) = 14{,}99x$. Combien pour 4 mois ? À quoi ressemble le graphique ?", "methode": ["Je reconnais la forme $p(x) = ax$ avec $a = 14{,}99$ : c’est une fonction linéaire.", "Je calcule quelques images : $p(2) = 29{,}98$ ; $p(4) = 59{,}96$ ; $p(6) = 89{,}94$.", "Je place les points : ils sont alignés avec l’origine.", "Le coefficient $a = 14{,}99$ est le prix d’un mois : quand $x$ augmente de 1, $p(x)$ augmente de 14,99."], "solution": ["4 mois coûtent **59,96 €**.", "La représentation est une droite qui passe par l’origine : le prix est proportionnel au nombre de mois."], "retiens": ["Une **fonction linéaire** s’écrit $f(x) = ax$. Elle traduit une situation de proportionnalité, de coefficient $a$.", "Sa représentation graphique est une **droite qui passe par l’origine**."], "attention": "$f(x) = 14{,}99x + 5$ n’est pas linéaire : sa droite ne passe pas par l’origine.", "amoi": [["$f(x) = 3x$. Calcule $f(7)$.", "$f(7) = 21$"], ["$f(x) = 2{,}5x$. Quel est l’antécédent de 10 ?", "$2{,}5x = 10$, donc $x = 4$"]]}, {"n": 3, "titre": "Fonction affine", "figure": "affine", "decouvre": "Une carte de cinéma coûte ==30 € par an==, puis ==5 € la séance==. Le prix pour $x$ séances est $g(x) = 5x + 30$. Comment représenter $g$ ?", "methode": ["Je reconnais la forme $g(x) = ax + b$ avec $a = 5$ et $b = 30$ : c’est une fonction affine.", "$b = 30 = g(0)$ : la droite coupe l’axe vertical en 30 (le prix de la carte seule).", "$a = 5$ : quand $x$ augmente de 1, $g(x)$ augmente de 5 (une séance de plus).", "Je calcule un second point, $g(10) = 80$, et je trace la droite."], "solution": ["La représentation de $g$ est la droite qui passe par $(0\\,;\\,30)$ et $(10\\,;\\,80)$.", "Avec la carte, 10 séances coûtent **80 €**."], "retiens": ["Une **fonction affine** s’écrit $f(x) = ax + b$. Sa représentation est une droite.", "$b$ est l’**ordonnée à l’origine** : $f(0) = b$. $a$ est le **coefficient directeur** : quand $x$ augmente de 1, $f(x)$ varie de $a$."], "attention": "Dans $5x + 30$, la pente est 5 et le départ est 30 : ne pas les échanger. Une fonction linéaire est une fonction affine avec $b = 0$.", "amoi": [["$g(x) = 5x + 30$. Calcule $g(6)$.", "$g(6) = 30 + 30 = 60$"], ["Pour quel $x$ a-t-on $g(x) = 75$ ?", "$5x = 45$, donc $x = 9$"]]}, {"n": 4, "titre": "Comparer deux formules", "figure": "comparer", "decouvre": "Sans carte, la séance coûte ==11 €== : $f(x) = 11x$. Avec la carte : $g(x) = 5x + 30$. À partir de combien de séances la carte devient-elle intéressante ?", "methode": ["Je trace les deux droites dans le même repère.", "Je cherche le point où elles se coupent, par le calcul : $11x = 5x + 30$, donc $6x = 30$ et $x = 5$.", "Je regarde quelle droite est en dessous, avant et après $x = 5$.", "Je conclus avec un nombre entier de séances."], "solution": ["Pour 5 séances, les deux formules coûtent 55 €.", "Dès **6 séances**, la carte est moins chère : 60 € contre 66 € sans carte."], "retiens": ["Pour comparer deux formules $f$ et $g$, on résout l’équation $f(x) = g(x)$ : on trouve l’abscisse du point d’intersection des deux droites.", "Ensuite, la droite la plus basse indique la formule la moins chère."], "attention": "La lecture du graphique donne une valeur approchée ; l’équation donne la valeur exacte.", "amoi": [["Résous $11x = 5x + 30$.", "$6x = 30$, donc $x = 5$"], ["Pour 8 séances, quelle formule choisir ?", "La carte : 70 € contre 88 €."]]}], "mots": [["fonction", "procédé qui associe à chaque nombre un seul nombre", "$h : t \\mapsto 4t - 0{,}5t^{2}$"], ["image", "le nombre associé à $x$, noté $f(x)$", "$h(2) = 6$ : l’image de 2 est 6."], ["antécédent", "nombre de départ qui donne une image donnée", "2 et 6 sont des antécédents de 6."], ["fonction linéaire", "$f(x) = ax$ ; droite qui passe par l’origine", "$p(x) = 14{,}99x$"], ["fonction affine", "$f(x) = ax + b$ ; une droite", "$g(x) = 5x + 30$"], ["ordonnée à l’origine", "$b = f(0)$, là où la droite coupe l’axe vertical", "$g(0) = 30$"], ["coefficient directeur", "$a$ : la variation de $f(x)$ quand $x$ augmente de 1", "$a = 5$ : + 5 € par séance"]], "source": "Données des situations : Netflix (tarif Standard). Les jeux, garages et cinémas des exercices sont inventés."}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 5, "slug": "fonctions", "court": "Fonctions"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
@@ -712,16 +758,51 @@ function foncRepere(xmax, ymax, courbes, points, pasX, pasY, titre) {
   /* axes */
   s.appendChild(sv("line", { x1: X(0), y1: Y(0), x2: X(xmax), y2: Y(0), stroke: "#222", "stroke-width": "2" }));
   s.appendChild(sv("line", { x1: X(0), y1: Y(0), x2: X(0), y2: Y(ymax), stroke: "#222", "stroke-width": "2" }));
-  /* courbes : points reliés, valeurs au-dessus de ymax ignorées */
+  /* courbes : points reliés, valeurs au-dessus de ymax ignorées ; on garde les points en pixels pour éviter que les étiquettes les recouvrent */
+  const obst = [];   /* points d’obstacle (courbes et points marqués) */
+  const places = []; /* rectangles déjà occupés par des étiquettes */
   courbes.forEach(c => {
-    let d = "";
-    for (let i = 0; i <= 120; i++) { const x = xmax * i / 120, y = c.f(x); if (y < -1e-9 || y > ymax + 1e-9) continue; d += (d ? "L" : "M") + X(x).toFixed(1) + " " + Y(y).toFixed(1); }
+    let d = "", prec = null;
+    for (let i = 0; i <= 120; i++) {
+      const x = xmax * i / 120, y = c.f(x); if (y < -1e-9 || y > ymax + 1e-9) { prec = null; continue; }
+      const px = X(x), py = Y(y); d += (d ? "L" : "M") + px.toFixed(1) + " " + py.toFixed(1);
+      if (prec) { const n = Math.ceil(Math.hypot(px - prec[0], py - prec[1]) / 2); for (let k = 1; k <= n; k++) obst.push([prec[0] + (px - prec[0]) * k / n, prec[1] + (py - prec[1]) * k / n]); } else obst.push([px, py]);
+      prec = [px, py];
+    }
     s.appendChild(sv("path", { d, fill: "none", stroke: c.c, "stroke-width": "2.6", "stroke-linecap": "round" }));
-    if (c.nom) { const t = sv("text", { x: X(xmax) - 4, y: Y(Math.min(ymax, c.f(xmax))) + (c.dy || 12), "text-anchor": "end", "font-size": "12", "font-weight": "700", fill: c.c }); t.textContent = c.nom; s.appendChild(t); }
   });
+  points.forEach(p => obst.push([X(p[0]), Y(p[1])]));
+  /* Choisit la position d’une étiquette (largeur w, hauteur h) parmi plusieurs candidates : la moins recouverte par les courbes, les autres étiquettes, les axes et les bords */
+  function placer(cx, cy, w, h, candidats) {
+    let meilleur = null, coutMin = Infinity;
+    candidats.forEach(([dx, dy], i) => {
+      const r = { x: cx + dx, y: cy + dy - h + 3, w, h };   /* (x, y) = coin haut gauche ; le texte est posé sur la ligne de base y + h - 3 */
+      let cout = i * 0.01;
+      obst.forEach(o => { if (o[0] > r.x - 3 && o[0] < r.x + w + 3 && o[1] > r.y - 3 && o[1] < r.y + h + 3) cout += 1; });
+      places.forEach(q => { if (r.x < q.x + q.w + 2 && r.x + w > q.x - 2 && r.y < q.y + q.h + 2 && r.y + h > q.y - 2) cout += 40; });
+      if (r.x < ml + 2 || r.x + w > L - 2 || r.y < 2 || r.y + h > H - mb - 2) cout += 60;
+      if (cout < coutMin) { coutMin = cout; meilleur = r; }
+    });
+    places.push(meilleur); return meilleur;
+  }
+  /* noms des courbes (f, g…) : près de l’extrémité droite, au-dessus ou au-dessous de la courbe */
+  courbes.forEach(c => {
+    if (!c.nom) return;
+    const ex = X(xmax), ey = Y(Math.min(ymax, c.f(xmax)));
+    const cand = []; [14, 22, 30].forEach(d => { cand.push([-16, d], [-16, -d + 8], [-26, d], [-26, -d + 8]); });
+    const r = placer(ex, ey, 10, 14, cand);
+    const t = sv("text", { x: r.x, y: r.y + r.h - 3, "font-size": "12", "font-weight": "700", fill: c.c }); t.textContent = c.nom; s.appendChild(t);
+  });
+  /* points marqués : disque + coordonnées placées sans recouvrir une courbe ; liseré blanc pour rester lisible sur le quadrillage */
   points.forEach(p => {
-    s.appendChild(sv("circle", { cx: X(p[0]), cy: Y(p[1]), r: "4.5", fill: p[3] || "#222" }));
-    if (p[2]) { const t = sv("text", { x: X(p[0]) + 7, y: Y(p[1]) - 6, "font-size": "11", "font-weight": "700", fill: "#222" }); t.textContent = p[2]; s.appendChild(t); }
+    const px = X(p[0]), py = Y(p[1]);
+    s.appendChild(sv("circle", { cx: px, cy: py, r: "4.5", fill: p[3] || "#222" }));
+    if (p[2]) {
+      const w = p[2].length * 6.3 + 4, h = 13, cand = [];
+      [10, 18, 28, 38].forEach(d => { cand.push([8, -d + 8], [8, d], [-8 - w, -d + 8], [-8 - w, d], [-w / 2, -d - 2], [-w / 2, d + 10]); });
+      const r = placer(px, py, w, h, cand);
+      const t = sv("text", { x: r.x + 2, y: r.y + r.h - 3, "font-size": "11", "font-weight": "700", fill: "#222", stroke: "#fff", "stroke-width": "3", "paint-order": "stroke", "stroke-linejoin": "round" }); t.textContent = p[2]; s.appendChild(t);
+    }
   });
   return s;
 }
@@ -762,7 +843,7 @@ FIGURES.comparer = { place: "methode", creer: () => { const f = el("div", "ligne
   const app = document.getElementById("app");
   const tete = el("section", "entete-page");
   tete.appendChild(el("span", "pastille", "Cours · 3e Prépa-Métiers · Chapitre " + CHAP.n));
-  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous));
+  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous)); tete.appendChild(boutonManuel(CHAP.n, "📘 Voir ce chapitre dans le manuel"));
   app.appendChild(tete);
 
   /* sommaire */

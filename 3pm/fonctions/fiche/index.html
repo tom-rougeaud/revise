@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-r7u9eCcaL06pU8vRg/m5YHmwSlf1xnXUbVFS3XEPcPw='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-A+AtzhV1T21R33RsIO/nHNKNsw2XuDXWzeNuyx/xhGY='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Fiche · Fonctions</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "titre": "Les fonctions en 6 points", "sous": "Image, antécédent, droite, comparaison : tout ce qu’il faut pour lire et utiliser une formule.", "legende": [["$f(x)$", "l’image de $x$"], ["$a$", "le coefficient directeur"], ["$b$", "l’ordonnée à l’origine"]], "sections": [{"lettre": "A", "titre": "Fonction, image et antécédent", "formules": "points 1 à 3", "couleur": "bleu", "cartes": [{"n": 1, "titre": "Fonction et image", "formule": ["$f : x \\mapsto f(x)$"], "note": "Une **fonction** associe à chaque nombre $x$ **un seul** nombre : son **image** $f(x)$.", "exemples": ["$h(t) = 4t - 0{,}5t^{2}$ : $h(2) = 4 \\times 2 - 0{,}5 \\times 2^{2} = 8 - 2 = 6$. **L’image de 2 est 6.**", "$f(x) = 3x$ : $f(7) = 3 \\times 7 = 21$."]}, {"n": 2, "titre": "Antécédent", "formule": ["$f(a) = b$ : $a$ est un antécédent de $b$"], "note": "Un nombre a **une seule image**, mais il peut avoir **plusieurs antécédents**, ou aucun.", "exemples": ["$h(2) = 6$ et $h(6) = 6$ : **2 et 6** sont les antécédents de 6.", "$f(x) = 2{,}5x$ : antécédent de 10 ? $2{,}5x = 10$, donc $x = 4$."]}, {"n": 3, "titre": "Lecture graphique", "formule": ["image : axe vertical", "antécédent : axe horizontal"], "note": "**Image** : je pars de $x$, je monte à la courbe, je lis en hauteur. **Antécédent** : je pars de $f(x)$, je rejoins la courbe, je lis sur l’axe horizontal.", "exemples": ["Courbe de $h$ : à $t = 2$, la hauteur est 6 cases.", "Le point le plus haut : **maximum 8 cases**, pour $t = 4$."]}], "astuce": {"titre": "Astuce de prof · image ou antécédent ?", "entetes": ["On cherche", "On connaît", "On fait"], "lignes": [["Une image", "$x$", "je remplace $x$ dans la formule"], ["Un antécédent", "$f(x)$", "je résous l’équation $f(x) = \\ldots$"]]}}, {"lettre": "B", "titre": "Fonctions linéaires, affines, comparer", "formules": "points 4 à 6", "couleur": "orange", "cartes": [{"n": 4, "titre": "Fonction linéaire", "formule": ["$f(x) = ax$"], "note": "Proportionnalité de coefficient $a$. Graphique : une **droite qui passe par l’origine**.", "exemples": ["$p(x) = 14{,}99x$ : 4 mois coûtent $14{,}99 \\times 4 = 59{,}96$ €.", "$f(x) = 14{,}99x + 5$ n’est **pas** linéaire."]}, {"n": 5, "titre": "Fonction affine", "formule": ["$f(x) = ax + b$", "$b = f(0)$ ; $x + 1$ donne $f(x) + a$"], "note": "Graphique : une **droite**. $b$ est le départ, $a$ la variation pour une unité de plus. Deux points suffisent pour la tracer.", "exemples": ["$g(x) = 5x + 30$ : $g(0) = 30$ et $g(10) = 5 \\times 10 + 30 = 80$.", "Antécédent de 85 : $5x + 30 = 85$, $5x = 55$, $x = 11$."]}, {"n": 6, "titre": "Comparer deux formules", "formule": ["on résout $f(x) = g(x)$"], "note": "La solution est l’abscisse du point d’intersection. Ensuite, la droite la plus **basse** donne la formule la moins chère.", "exemples": ["$11x = 5x + 30$ : $6x = 30$, donc $x = 5$ (55 € dans les deux cas).", "Pour 8 séances : $5 \\times 8 + 30 = 70$ € avec carte, $11 \\times 8 = 88$ € sans carte."]}], "etapes": [["Écrire les formules", "$f(x)$ et $g(x)$"], ["Poser l’équation", "$f(x) = g(x)$"], ["Résoudre", "trouver $x$"], ["Conclure", "avant / après $x$"]], "verifie": "Je vérifie : je remplace $x$ dans les deux formules, je dois trouver le même prix → $11 \\times 5 = 55$ et $5 \\times 5 + 30 = 55$ ✓", "attention": "Dans $5x + 30$, la pente est 5 et le départ est 30 : ne pas les échanger. Un nombre a une seule image mais parfois plusieurs antécédents. Le graphique donne une valeur approchée ; l’équation donne la valeur exacte."}], "pied": "Maths · 3e Prépa-Métiers · chapitre 5 // T. Rougeaud"}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 5, "slug": "fonctions", "court": "Fonctions"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");

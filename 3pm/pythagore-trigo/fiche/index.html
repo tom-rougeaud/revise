@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-LyQWPwRbcCJ9j2EHPzWsZ/NtKzLyjgwPdMzdbohEHsY='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oeDYyev10De1DLtaXlv3+juRNWT1J9P/mcHqAfMctNY='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Fiche · Pythagore</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "titre": "Pythagore et trigonométrie en 4 points", "sous": "Un triangle rectangle, une formule : calculer des longueurs et des angles.", "legende": [["[BC]", "l’hypoténuse"], ["α, x", "un angle aigu"], ["CAH SOH TOA", "cosinus, sinus, tangente"]], "sections": [{"lettre": "A", "titre": "Le théorème de Pythagore", "formules": "points 1 et 2", "couleur": "bleu", "cartes": [{"n": 1, "titre": "Théorème de Pythagore", "formule": ["$BC^2 = AB^2 + AC^2$"], "note": "Dans un triangle ABC **rectangle en A**, [BC] est l’**hypoténuse** : le côté opposé à l’angle droit, le plus long. Pour un côté de l’angle droit, on **soustrait** : $AC^2 = BC^2 - AB^2$. Puis on prend la racine carrée.", "exemples": ["Écran de 121,8 cm sur 68,5 cm : $d^2 = 121{,}8^2 + 68{,}5^2 = 19\\,527{,}49$, donc $d \\approx 139{,}7\\text{ cm}$ (**55 pouces**).", "Échelle de 5 m, pied à 1,4 m du mur : $h^2 = 5^2 - 1{,}4^2 = 25 - 1{,}96 = 23{,}04$, donc $h = 4{,}8\\text{ m}$."]}, {"n": 2, "titre": "Réciproque de Pythagore", "formule": ["$BC^2 = AB^2 + AC^2$ ⇒ ABC rectangle en A"], "note": "On compare le carré du **plus grand côté** à la somme des carrés des deux autres. **Égalité** : rectangle. **Pas d’égalité** : pas rectangle.", "exemples": ["45 ; 60 ; 75 : $75^2 = 5\\,625$ et $45^2 + 60^2 = 2\\,025 + 3\\,600 = 5\\,625$. Égalité : le cadre est **rectangle**.", "46 ; 60 ; 75 : $46^2 + 60^2 = 5\\,716 \\neq 5\\,625$. **Pas rectangle**."]}], "astuce": {"titre": "Astuce de prof · hypoténuse ou côté ?", "entetes": ["Je cherche", "L’hypoténuse", "Un côté de l’angle droit"], "lignes": [["Formule", "$BC^2 = AB^2 + AC^2$", "$AC^2 = BC^2 - AB^2$"], ["Opération", "j’additionne les carrés", "je soustrais les carrés"], ["Ensuite", "racine carrée", "racine carrée"]]}, "verifie": "Je vérifie : l’hypoténuse est le plus long côté → 139,7 est plus grand que 121,8 et que 68,5 ✓", "attention": "On n’oublie pas la **racine carrée**. Pour la réciproque, on compare le carré du **plus grand** côté."}, {"lettre": "B", "titre": "Cosinus, sinus, tangente", "formules": "points 3 et 4", "couleur": "orange", "cartes": [{"n": 3, "titre": "Calculer une longueur", "formule": ["$\\cos = \\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$", "$\\sin = \\dfrac{\\text{opposé}}{\\text{hypoténuse}}$", "$\\tan = \\dfrac{\\text{opposé}}{\\text{adjacent}}$"], "note": "Moyen mnémotechnique : **CAH SOH TOA**. Calculatrice en **mode degrés** (D ou Deg à l’écran).", "exemples": ["Statue de 19,7 m vue sous 35° : $\\tan 35^\\circ = \\dfrac{19{,}7}{d}$, donc $d = \\dfrac{19{,}7}{\\tan 35^\\circ} \\approx 28{,}1\\text{ m}$.", "Hypoténuse 10 et angle de 30° : côté opposé $10 \\times \\sin 30^\\circ = 10 \\times 0{,}5 = 5$."]}, {"n": 4, "titre": "Calculer un angle", "formule": ["$\\tan x = \\dfrac{\\text{opposé}}{\\text{adjacent}}$", "$x = \\tan^{-1}\\left(\\dfrac{\\text{opposé}}{\\text{adjacent}}\\right)$"], "note": "On choisit la formule avec les **deux côtés connus**, puis la touche $\\cos^{-1}$, $\\sin^{-1}$ ou $\\tan^{-1}$ (souvent 2nde ou Shift).", "exemples": ["Rampe de 1,2 m de haut sur 2 m au sol : $\\tan x = \\dfrac{1{,}2}{2} = 0{,}6$, donc $x = \\tan^{-1}(0{,}6) \\approx 31{,}0^\\circ$.", "À connaître : $\\tan x = 1$ donne $x = 45^\\circ$ ; $\\cos x = 0{,}5$ donne $x = 60^\\circ$."]}], "etapes": [["Repérer", "l’angle, l’opposé, l’adjacent, l’hypoténuse"], ["Choisir", "cos, sin ou tan avec CAH SOH TOA"], ["Écrire", "l’égalité, puis isoler x"], ["Calculer", "en mode degrés, puis arrondir"]], "verifie": "Je vérifie : l’hypoténuse est le plus grand côté → avec 10 et 30°, le côté opposé vaut 5, plus petit que 10 ✓", "attention": "Calculatrice en **mode degrés**. $\\tan^{-1}(0{,}6)$ n’est pas $\\dfrac{1}{\\tan(0{,}6)}$ : c’est l’angle dont la tangente vaut 0,6."}], "pied": "Maths · 3e Prépa-Métiers · chapitre 8 // T. Rougeaud"}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 8, "slug": "pythagore-trigo", "court": "Pythagore"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");

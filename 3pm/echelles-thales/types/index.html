@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZZmzdZV/vUrFDATbLFjV8kKoU0n4NEcoI/URXDycFNU='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-WyJyWyEVy8O/ZHZCNwzD9ookvnemJTdO5eU4Mwap83w='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Questions types · Thalès</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "types": [{"titre": "Calculer une longueur réelle avec l’échelle", "enonce": "Sur un plan à l’échelle 1/200, l’écran d’un cinéma mesure 7 cm. Quelle est sa largeur réelle ?", "pense": "Je multiplie par 200, puis je convertis en mètres.", "modele": "7 × 200 = 1 400 cm, soit 14 m. L’écran mesure 14 m de large.", "mots": ["échelle", "je multiplie par", "je convertis"], "piege": "Penser à convertir : 1 400 cm, ce n’est pas 1 400 m."}, {"titre": "Trouver l’échelle d’un plan", "enonce": "Sur un plan, 2 cm représentent 5 m en vrai. Quelle est l’échelle ?", "pense": "Même unité pour les deux longueurs, puis plan ÷ réel.", "modele": "5 m = 500 cm. L’échelle est 2/500 = 1/250.", "mots": ["même unité", "plan ÷ réel", "l’échelle est"], "piege": "Ne pas écrire 2/5 : les deux longueurs doivent être dans la même unité."}, {"titre": "Calculer la longueur d’une maquette (réduction)", "enonce": "Une statue mesure 19,7 m. Quelle est la hauteur de sa maquette au 1/144 ? (Arrondir au dixième de cm.)", "pense": "L’échelle est une réduction : je convertis en cm, puis je divise par 144.", "modele": "19,7 m = 1 970 cm. 1 970 ÷ 144 ≈ 13,7 cm. La maquette mesure environ 13,7 cm de haut.", "mots": ["réduction", "je divise par", "environ"], "piege": "Ne pas multiplier : une maquette est plus petite que la statue."}, {"titre": "Trouver le coefficient d’agrandissement k", "enonce": "Une affiche mesure 60 cm de haut. La fresque mesure 2,4 m de haut. Calculer le coefficient d’agrandissement k.", "pense": "k = nouvelle longueur ÷ ancienne longueur, dans la même unité.", "modele": "2,4 m = 240 cm. k = 240 ÷ 60 = 4. Le coefficient d’agrandissement est 4.", "mots": ["même unité", "nouvelle longueur ÷ ancienne longueur", "agrandissement"], "piege": "Convertir d’abord : 2,4 ÷ 60 mélange des m et des cm."}, {"titre": "Calculer une aire ou un volume après réduction", "enonce": "Une figurine est au 1/6 d’un personnage. Combien de fois moins de peinture (aire) et de résine (volume) faut-il ?", "pense": "Aire : k². Volume : k³.", "modele": "k = 1/6. L’aire est divisée par 6 × 6 = 36 et le volume par 6 × 6 × 6 = 216. Il faut 36 fois moins de peinture et 216 fois moins de résine.", "mots": ["aire", "volume", "k²", "k³"], "piege": "Ne pas diviser par 6 : une aire dépend de deux longueurs, un volume de trois."}, {"titre": "Expliquer l’effet d’un agrandissement sur l’aire", "enonce": "Une fresque est deux fois plus haute que prévu. Expliquer pourquoi il faut quatre fois plus de peinture.", "pense": "Les longueurs sont doublées : l’aire est multipliée par k².", "modele": "Les longueurs sont multipliées par 2, donc l’aire est multipliée par 2² = 4. Il faut quatre fois plus de peinture.", "mots": ["les longueurs sont multipliées par", "l’aire est multipliée par k²", "donc"], "piege": "Ne pas répondre « deux fois plus » : l’aire ne double pas quand les longueurs doublent."}, {"titre": "Justifier qu’on peut utiliser le théorème de Thalès", "enonce": "Dans le triangle ABC, M est sur [AB], N est sur [AC] et les droites $(MN)$ et $(BC)$ sont parallèles. Peut-on utiliser le théorème de Thalès ? Justifier.", "pense": "Je vérifie : M sur [AB], N sur [AC], $(MN)\\parallel(BC)$.", "modele": "M est sur [AB], N est sur [AC] et $(MN)\\parallel(BC)$. Les conditions sont réunies : on peut utiliser le théorème de Thalès.", "mots": ["M est sur", "droites parallèles", "théorème de Thalès"], "piege": "Sans droites parallèles, on ne peut pas utiliser Thalès : il faut le dire."}, {"titre": "Calculer une longueur avec Thalès", "enonce": "Dans le triangle ABC, $(MN)\\parallel(BC)$ avec $AM = 6\\text{ cm}$, $AB = 15\\text{ cm}$ et $BC = 10\\text{ cm}$. Calculer $MN$.", "pense": "J’écris l’égalité des rapports, je remplace, puis je fais le produit en croix.", "modele": "D’après le théorème de Thalès, $\\dfrac{AM}{AB}=\\dfrac{MN}{BC}$, soit $\\dfrac{6}{15}=\\dfrac{MN}{10}$. Donc $MN=\\dfrac{10\\times 6}{15}=4\\text{ cm}$.", "mots": ["d’après le théorème de Thalès", "je remplace", "produit en croix"], "piege": "Les longueurs partent du sommet A : on ne mélange pas AM et MB. On écrit l’égalité avant de calculer."}], "problemes": [{"titre": "Les maquettes de la statue", "source": "Source : Wikipédia, Unicorn Gundam (2026).", "intro": "La statue géante d’Odaiba mesure ==19,7 m==. Des maquettes existent à plusieurs échelles.", "pouce": "19,7 m = 1 970 cm. Au 1/144, on divise par 144. Échelle : longueur de la maquette ÷ longueur réelle, dans la même unité.", "questions": [["a.", "Calcule la hauteur d’une maquette au 1/144, au millimètre.", "1 970 ÷ 144 ≈ 13,7 cm"], ["b.", "Calcule la hauteur d’une maquette au 1/100.", "1 970 ÷ 100 = 19,7 cm"], ["c.", "Combien de fois la maquette au 1/100 est-elle plus haute que celle au 1/144 ?", "19,7 ÷ 13,68 ≈ 1,44 fois (144 ÷ 100)"], ["d.", "Une maquette mesure 32,8 cm. À quelle échelle est-elle ? Justifie.", "1 970 ÷ 32,8 ≈ 60 : échelle 1/60."]]}, {"titre": "La fresque murale", "source": "", "intro": "Un peintre en décors doit reproduire une affiche de ==40 cm × 60 cm== sur un mur, en fresque de ==2,4 m== de haut (la hauteur de l’affiche est 60 cm). Un litre de peinture couvre ==8 m²==.", "pouce": "k = 240 ÷ 60 = 4 ; largeur 1,6 m ; aire 3,84 m² ; peinture 3,84 ÷ 8.", "questions": [["a.", "Calcule le coefficient d’agrandissement k.", "240 ÷ 60 = 4"], ["b.", "Quelle sera la largeur de la fresque ?", "40 × 4 = 160 cm = 1,6 m"], ["c.", "Calcule l’aire de la fresque. Combien de fois l’aire de l’affiche ?", "2,4 × 1,6 = 3,84 m² ; 0,4 × 0,6 = 0,24 m² ; 3,84 ÷ 0,24 = 16 = 4²"], ["d.", "Quelle quantité de peinture faut-il pour une couche ?", "3,84 ÷ 8 = 0,48 L"], ["e.", "Le client veut une fresque deux fois plus haute. Explique pourquoi il faudra quatre fois plus de peinture.", "Les longueurs sont doublées, donc l’aire est multipliée par 2² = 4."]]}, {"titre": "Le projecteur du ciné-club", "source": "", "intro": "Un ciné-club utilise un vidéoprojecteur. À ==4 m== du mur, l’image mesure ==1,5 m== de large. Les rayons partent du projecteur ; les images à différentes distances sont parallèles.", "pouce": "k = 10 ÷ 4 = 2,5 ; largeur 1,5 × 2,5 ; distance pour 3 m : 3 × 4 ÷ 1,5 ; l’aire est multipliée par 2,5².", "questions": [["1.", "Quel théorème permet de calculer la largeur de l’image à une autre distance ? Justifier.", "Le théorème de Thalès : les images sont parallèles et les rayons partent du même point."], ["2.", "Calculer la largeur de l’image à 10 m du mur.", "1,5 × 10 ÷ 4 = 3,75 m"], ["3.", "À quelle distance du mur faut-il placer le projecteur pour obtenir une image de 3 m de large ?", "d = 3 × 4 ÷ 1,5 = 8 m"], ["4.", "Quand on passe de 4 m à 10 m du mur, par combien l’aire de l’image est-elle multipliée ?", "k = 10/4 = 2,5 ; l’aire est multipliée par 2,5² = 6,25."], ["5.", "À 4 m du mur, l’image est au format 16/9 (la largeur et la hauteur sont dans le rapport 16 : 9). Calculer la hauteur de cette image, au centimètre près, puis écrire une phrase de réponse.", "1,5 × 9 ÷ 16 ≈ 0,84 m : à 4 m, l’image mesure 1,5 m sur environ 84 cm."]]}]}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 9, "slug": "echelles-thales", "court": "Thalès"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");

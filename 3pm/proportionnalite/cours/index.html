@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fS8u+gCwDkwcVgQArO8SyJsLOwejHI4Erhwg9XTKzUk='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-07h5U/84B2HSF+2u0GAL3QkAFgNnd0e6V/cOtwmvirw='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Cours · Proportionnalité</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "chapitre": "Proportionnalité, pourcentages, grandeurs composées", "sous": "Recettes, hausses de prix, débits et ratios.", "objectifs": ["Je sais reconnaître une situation de proportionnalité et calculer une quatrième proportionnelle.", "Je sais calculer un taux d’évolution et appliquer un pourcentage avec un coefficient.", "Je sais calculer avec une vitesse ou un débit.", "Je sais partager une quantité selon un ratio."], "travail": "Le 18 avril 2025, l’abonnement Netflix avec pub est passé de ==5,99 €== à ==7,99 €==. Est-ce une petite hausse ? Et combien de données faut-il pour regarder un film de ==181 minutes== en Ultra HD ? Tu sauras répondre avec les notions 2 et 3.", "notions": [{"n": 1, "titre": "Proportionnalité et quatrième proportionnelle", "figure": "propTableau", "decouvre": "Un fan regarde ==4 épisodes== des Simpson en ==1 h 28 min==. Tous les épisodes ont la même durée. Combien de temps lui faut-il pour une saison de ==22 épisodes== ?", "methode": ["Je convertis la durée en minutes : $1\\,\\mathrm{h}\\ 28\\,\\mathrm{min} = 60 + 28 = 88\\,\\mathrm{min}$.", "Je range les données dans un tableau : 4 épisodes pour 88 min.", "Je reviens à l’unité : 1 épisode dure 88 ÷ 4 = 22 min.", "Je multiplie : 22 épisodes durent 22 × 22 = 484 min, que je convertis en heures."], "solution": ["Une saison de 22 épisodes dure 484 min, car 484 = 8 × 60 + 4 : **8 h 04 min**.", "La durée est proportionnelle au nombre d’épisodes : on multiplie toujours par 22."], "retiens": ["Deux grandeurs sont **proportionnelles** si on passe de l’une à l’autre en multipliant toujours par le même nombre : le **coefficient de proportionnalité**.", "Quatrième proportionnelle : si $a$ correspond à $b$, alors $c$ correspond à $\\dfrac{b \\times c}{a}$ (produit en croix)."], "attention": "1 h 28 min n’est pas 1,28 h : $28\\,\\mathrm{min} = \\dfrac{28}{60}\\,\\mathrm{h} \\approx 0{,}47\\,\\mathrm{h}$. Convertis d’abord en minutes.", "amoi": [["3 places de cinéma coûtent 27 €. Prix de 5 places ?", "27 ÷ 3 = 9 € la place ; 9 × 5 = 45 €."], ["Convertis 2 h 15 min en minutes.", "2 × 60 + 15 = 135 min."]]}, {"n": 2, "titre": "Pourcentages d’évolution", "figure": "propCoefficients", "decouvre": "Le 18 avril 2025, Netflix a augmenté ses prix : le Standard avec pub est passé de ==5,99 €== à ==7,99 €==, le Standard de ==13,49 €== à ==14,99 €==. Quelle formule a le plus augmenté, en pourcentage ?", "methode": ["Je calcule chaque hausse en euros : 7,99 − 5,99 = 2 € et 14,99 − 13,49 = 1,50 €.", "Je divise chaque hausse par le prix de départ : 2 ÷ 5,99 et 1,50 ÷ 13,49.", "Je multiplie par 100 pour avoir un pourcentage.", "Le coefficient multiplicateur fait tout en une fois : 7,99 ÷ 5,99 ≈ 1,334."], "solution": ["Standard avec pub : **2 ÷ 5,99 × 100 ≈ 33,4 %**, une hausse de 33,4 %. Standard : **1,50 ÷ 13,49 × 100 ≈ 11,1 %**, une hausse de 11,1 %.", "La formule avec pub a le plus augmenté en pourcentage, même si la hausse en euros est proche.", "Source : JeChange, tarifs Netflix (2026)."], "retiens": ["Taux d’évolution : $\\dfrac{\\text{arrivée} - \\text{départ}}{\\text{départ}} \\times 100$.", "Augmenter de $t\\,\\%$, c’est multiplier par $\\left(1 + \\dfrac{t}{100}\\right)$. Baisser de $t\\,\\%$, c’est multiplier par $\\left(1 - \\dfrac{t}{100}\\right)$."], "attention": "Une hausse de 10 % puis une baisse de 10 % ne ramènent pas au prix de départ : 1,1 × 0,9 = 0,99.", "amoi": [["Un prix de 40 € augmente de 15 %. Nouveau prix ?", "40 × 1,15 = 46 €."], ["Un jeu passe de 60 € à 45 €. Taux d’évolution ?", "$\\dfrac{45 - 60}{60} = -0{,}25$, soit **− 25 %**."]]}, {"n": 3, "titre": "Grandeurs composées : vitesse et débit", "figure": "propConversions", "decouvre": "Un épisode des Simpson dure environ ==22 minutes==. En Full HD, Netflix recommande un débit de ==5 Mbit/s==. Quelle quantité de données faut-il pour regarder un épisode ?", "methode": ["Je convertis la durée en secondes, l’unité du débit : 22 × 60 = 1 320 s.", "Je calcule les données : $\\text{données} = \\text{débit} \\times \\text{durée}$, soit 5 × 1 320 = 6 600 Mbit.", "Je convertis en mégaoctets : $1\\ \\text{octet} = 8\\ \\text{bits}$, donc 6 600 ÷ 8 = 825 Mo.", "Je donne un ordre de grandeur : environ 0,8 Go par épisode."], "solution": ["Un épisode en Full HD demande environ **825 Mo**, soit un peu moins de 1 Go.", "Source : centre d’aide Netflix (2026)."], "retiens": ["Une **grandeur composée** se calcule avec deux grandeurs. Vitesse moyenne : $v = \\dfrac{d}{t}$ en km/h ou en m/s. Débit : $\\text{débit} = \\dfrac{\\text{données}}{\\text{durée}}$, en Mbit/s.", "On en déduit : $d = v \\times t$ et $\\text{données} = \\text{débit} \\times \\text{durée}$.", "**Conversions utiles** : $1\\,\\mathrm{h} = 60\\,\\mathrm{min} = 3\\,600\\,\\mathrm{s}$ ; $1\\,\\mathrm{km} = 1\\,000\\,\\mathrm{m}$ ; $1\\,\\mathrm{L} = 1\\,000\\,\\mathrm{mL}$ ; $1\\,\\mathrm{Go} = 1\\,000\\,\\mathrm{Mo}$. Pour passer de km/h à m/s, on divise par 3,6 : $36\\,\\mathrm{km/h} = 10\\,\\mathrm{m/s}$."], "attention": "Les unités doivent aller ensemble : des Mbit/s avec des secondes, des km/h avec des heures. Et $1\\ \\text{octet} = 8\\ \\text{bits}$.", "amoi": [["Un TGV parcourt 450 km en 1 h 30. Vitesse moyenne ?", "$450 \\div 1{,}5 = 300\\,\\mathrm{km/h}$."], ["À 50 km/h, quelle distance en 3 h ?", "50 × 3 = 150 km."]]}, {"n": 4, "titre": "Partager selon un ratio", "figure": "propRatio", "decouvre": "Pour un bol de ramen comme dans un animé, une recette mélange bouillon et sauce dans le ==ratio 5 : 1==. Combien faut-il de bouillon et de sauce pour ==1,2 L== de soupe ?", "methode": ["Le ratio 5 : 1 veut dire 5 parts de bouillon pour 1 part de sauce, soit 5 + 1 = 6 parts en tout.", "Je calcule une part : 1,2 ÷ 6 = 0,2 L.", "Bouillon : 5 × 0,2 = 1 L. Sauce : 1 × 0,2 = 0,2 L.", "Je vérifie la somme et le ratio : 1 + 0,2 = 1,2 L et 1 ÷ 0,2 = 5."], "solution": ["Il faut **1 L de bouillon** et **0,2 L de sauce** (20 cL)."], "retiens": ["Deux quantités sont dans le **ratio** $a : b$ si, pour $a$ parts de la première, il y a $b$ parts de la seconde.", "Pour partager une quantité selon $a : b$, on la divise en $a + b$ parts égales."], "attention": "Le ratio 5 : 1 ne veut pas dire 5 L et 1 L : ce sont des parts, à calculer.", "amoi": [["Partage 35 € dans le ratio 3 : 4.", "3 + 4 = 7 parts ; 35 ÷ 7 = 5 € par part : **15 €** et **20 €**."], ["30 élèves, garçons : filles = 2 : 3. Nombre de filles ?", "2 + 3 = 5 parts ; 30 ÷ 5 = 6 ; 3 × 6 = 18 filles."]]}], "mots": [["proportionnelles", "deux grandeurs reliées par un même coefficient multiplicateur", "durée et nombre d’épisodes"], ["quatrième proportionnelle", "la valeur manquante d’un tableau de proportionnalité", "4 → 88, donc 22 → 484"], ["taux d’évolution", "la variation en pourcentage du prix de départ", "5,99 € → 7,99 € : + 33,4 %"], ["coefficient multiplicateur", "le nombre par lequel on multiplie pour appliquer un pourcentage", "+ 15 % : × 1,15"], ["vitesse moyenne", "distance ÷ durée", "450 km en 1,5 h : 300 km/h"], ["débit", "quantité de données ÷ durée", "5 Mbit/s"], ["ratio", "a : b, a parts pour b parts", "bouillon : sauce = 5 : 1"]], "source": "Données des situations : JeChange (tarifs Netflix, 2026), centre d’aide Netflix (2026), CNC (visa n° 150633, 2019). Les recettes, boutiques et exercices sont inventés."}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 4, "slug": "proportionnalite", "court": "Proportionnalité"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
@@ -738,7 +784,7 @@ FIGURES.propRatio = { place: "methode", creer: () => { const f = el("div", "lign
   const app = document.getElementById("app");
   const tete = el("section", "entete-page");
   tete.appendChild(el("span", "pastille", "Cours · 3e Prépa-Métiers · Chapitre " + CHAP.n));
-  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous));
+  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous)); tete.appendChild(boutonManuel(CHAP.n, "📘 Voir ce chapitre dans le manuel"));
   app.appendChild(tete);
 
   /* sommaire */

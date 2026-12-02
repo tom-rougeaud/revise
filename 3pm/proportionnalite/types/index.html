@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gUGoNXFsy0IH0kG+hhGku6F/eK00ciLMF5xIrYLoe5o='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7pgLbv9VmphdK6rkD8s6ueCOekkw1rPhHhhgTFqCKIE='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Questions types · Proportionnalité</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "types": [{"titre": "Reconnaître une situation de proportionnalité", "enonce": "3 places de cinéma coûtent 27 €, 5 places coûtent 45 €. Le prix est-il proportionnel au nombre de places ? Justifie.", "pense": "Je cherche si on multiplie toujours par le même nombre.", "modele": "27 ÷ 3 = 9 et 45 ÷ 5 = 9 : on trouve toujours 9 € par place. Le prix est proportionnel au nombre de places, avec un coefficient de 9.", "mots": ["coefficient", "toujours le même nombre", "proportionnel"], "piege": "Écrire seulement « oui » ne rapporte pas les points : il faut au moins deux calculs."}, {"titre": "Calculer une quatrième proportionnelle", "enonce": "4 bols de ramen demandent 400 g de nouilles. Quelle masse de nouilles pour 26 bols, en kg ?", "pense": "Je cherche par combien multiplier, puis j’applique ce coefficient.", "modele": "26 ÷ 4 = 6,5. 400 × 6,5 = 2 600 g, soit 2,6 kg.", "mots": ["coefficient", "je multiplie", "en kg"], "piege": "Convertir si la question le demande : 1 kg = 1 000 g."}, {"titre": "Convertir une durée", "enonce": "Convertir 1 h 28 min en minutes.", "pense": "1 h vaut 60 min : je ne mets pas de virgule.", "modele": "$1\\,\\mathrm{h}\\ 28\\,\\mathrm{min} = 60 + 28 = 88\\,\\mathrm{min}$.", "mots": ["en minutes", "60 min"], "piege": "1 h 28 min n’est pas 1,28 h."}, {"titre": "Calculer un prix après une hausse ou une baisse", "enonce": "Un jeu à 69,90 € est soldé de 20 %. Calcule le nouveau prix.", "pense": "Baisse de 20 % : j’utilise le coefficient 1 − 0,20 = 0,8.", "modele": "Coefficient : 1 − 0,20 = 0,8. 69,90 × 0,8 = 55,92. Le jeu coûte 55,92 €.", "mots": ["coefficient multiplicateur", "nouveau prix", "unité"], "piege": "Ne pas soustraire 20 € : 20 % de 69,90 € n’est pas 20 €."}, {"titre": "Calculer un taux d’évolution", "enonce": "Le Premium passe de 19,99 € à 21,99 €. Calcule le taux d’évolution, arrondi au dixième.", "pense": "Je divise la hausse par le prix de départ, puis je multiplie par 100.", "modele": "Hausse : 21,99 − 19,99 = 2 €. 2 ÷ 19,99 × 100 ≈ 10,0 %. Le prix a augmenté d’environ 10,0 %.", "mots": ["variation", "prix de départ", "pourcentage"], "piege": "On divise par le prix de départ, pas par le prix d’arrivée."}, {"titre": "Calculer une vitesse moyenne", "enonce": "Un TGV parcourt 450 km en 1 h 30. Quelle est sa vitesse moyenne ?", "pense": "Vitesse = distance ÷ durée, avec la durée en heures.", "modele": "$1\\,\\mathrm{h}\\ 30\\,\\mathrm{min} = 1{,}5\\,\\mathrm{h}$, donc $450 \\div 1{,}5 = 300\\,\\mathrm{km/h}$.", "mots": ["distance ÷ durée", "en heures", "km/h"], "piege": "Les unités vont ensemble : des km avec des heures."}, {"titre": "Calculer une quantité de données", "enonce": "Un film dure 181 minutes. Le débit est de 15 Mbit/s. Combien de mégabits ?", "pense": "Données = débit × durée, avec la durée en secondes.", "modele": "181 × 60 = 10 860 s. 15 × 10 860 = 162 900 Mbit.", "mots": ["durée en secondes", "débit × durée", "Mbit"], "piege": "Ne pas oublier de convertir les minutes en secondes."}, {"titre": "Partager selon un ratio", "enonce": "Partage 1,2 L de soupe dans le ratio 5 : 1 (bouillon : sauce).", "pense": "Je compte les parts, je calcule une part, puis je multiplie.", "modele": "5 + 1 = 6 parts. 1,2 ÷ 6 = 0,2 L par part. Bouillon : 5 × 0,2 = 1 L. Sauce : 1 × 0,2 = 0,2 L.", "mots": ["parts", "une part", "je vérifie"], "piege": "Le ratio 5 : 1 ne veut pas dire 5 L et 1 L."}], "problemes": [{"titre": "Des ramen pour toute la classe", "source": "", "intro": "Une recette de ramen pour ==4 bols== demande ==400 g== de nouilles, ==1,2 L== de bouillon et ==2 œufs==. On veut ==26 bols== pour la classe.", "pouce": "Coefficient 26 ÷ 4 = 6,5. Nouilles : 400 × 6,5 g. Bouillon : 1,2 × 6,5 L. Œufs : 2 × 6,5.", "questions": [["a.", "Par combien faut-il multiplier les quantités ?", "26 ÷ 4 = 6,5"], ["b.", "Quelle masse de nouilles faut-il, en kg ?", "400 × 6,5 = 2 600 g = 2,6 kg"], ["c.", "Quel volume de bouillon faut-il ?", "1,2 × 6,5 = 7,8 L"], ["d.", "Combien d’œufs faut-il ?", "2 × 6,5 = 13 œufs"]]}, {"titre": "La hausse des abonnements", "source": "Source : JeChange, tarifs Netflix (2026).", "intro": "Le 18 avril 2025, Netflix est passé de ==13,49 €== à ==14,99 €== par mois en Standard, et de ==19,99 €== à ==21,99 €== en Premium.", "pouce": "Premium : 2 ÷ 19,99 ≈ 0,100. Standard : 1,50 ÷ 13,49 ≈ 0,111. Année : 1,50 × 12.", "questions": [["a.", "Calcule le taux d’évolution du Premium, arrondi au dixième.", "2 ÷ 19,99 × 100 ≈ 10,0 %, soit **+ 10,0 %**."], ["b.", "Combien un abonné Standard paie-t-il de plus sur une année ?", "(14,99 − 13,49) × 12 = 1,50 × 12 = 18 €"], ["c.", "Si le Standard augmentait encore de 10 %, quel serait son prix, arrondi au centime ?", "14,99 × 1,1 = 16,489 ≈ 16,49 €"], ["d.", "Léo dit : « Le Premium a pris 2 €, le Standard 1,50 € : le Premium a plus augmenté. » Es-tu d’accord ? Explique.", "En euros oui, mais en pourcentage le Standard a plus augmenté : **+ 11,1 %** contre **+ 10,0 %**."]]}, {"titre": "Un film en Ultra HD", "source": "Source : CNC, visa n° 150633 (2019). Source : centre d’aide Netflix (2026).", "intro": "Le film Avengers : Endgame dure ==181 minutes==. En Ultra HD, Netflix recommande un débit de ==15 Mbit/s==.", "pouce": "15 × 10 860 = 162 900 Mbit ; 162 900 ÷ 8 = 20 362,5 Mo ; 20 362,5 ÷ 1 000 ≈ 20,4 Go ; 100 ÷ 20,4 ≈ 4,9.", "questions": [["1.", "Convertir la durée du film en secondes.", "181 × 60 = 10 860 s"], ["2.", "Calculer la quantité de données du film, en mégabits (débit × durée en secondes).", "15 × 10 860 = 162 900 Mbit"], ["3.", "Convertir ces mégabits en mégaoctets ($1\\ \\text{octet} = 8\\ \\text{bits}$, donc on divise par 8).", "162 900 ÷ 8 = 20 362,5 Mo"], ["4.", "Convertir en gigaoctets, arrondi au dixième ($1\\,\\mathrm{Go} = 1\\,000\\,\\mathrm{Mo}$).", "20 362,5 ÷ 1 000 ≈ 20,4 Go"], ["5.", "Avec un forfait mobile de 100 Go, combien de fois peut-on regarder le film en entier ? Rédiger une phrase de réponse.", "100 ÷ 20,4 ≈ 4,9 : avec 100 Go, on peut regarder le film **4 fois** en entier."]]}]}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 4, "slug": "proportionnalite", "court": "Proportionnalité"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");

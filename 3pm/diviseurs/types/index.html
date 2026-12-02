@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MWmt5naL98jgdusMvq0VA4wVNxxw1hsOS8yKZy7SVeg='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vR6vxGVnBxOsnYePRP6CyIvZLCfw0M4elqW4ejSOAAg='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Questions types · Diviseurs</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "types": [{"titre": "Justifier qu’un nombre est (ou n’est pas) divisible par…", "enonce": "800 est-il divisible par 3 ? Justifie avec un critère.", "pense": "Critère de divisibilité : je calcule la somme des chiffres.", "modele": "Je calcule la somme des chiffres : 8 + 0 + 0 = 8. 8 n’est pas dans la table de 3, donc 800 n’est pas divisible par 3.", "mots": ["somme des chiffres", "table de 3 (ou de 9)", "donc"], "piege": "Écrire seulement « non » ne rapporte pas les points : il faut le calcul et la phrase de conclusion."}, {"titre": "Justifier qu’un nombre n’est pas premier", "enonce": "Le nombre 114 est-il premier ? Justifier.", "pense": "Il suffit de trouver UN diviseur autre que 1 et le nombre lui-même.", "modele": "114 est pair, donc divisible par 2 : 114 = 2 × 57. Il a un diviseur autre que 1 et 114, donc il n’est pas premier.", "mots": ["pair", "divisible par", "il n’est pas premier"], "piege": "Ne pas écrire « il n’est pas dans la table de… » : il faut donner une multiplication qui le prouve."}, {"titre": "Justifier qu’un nombre est premier", "enonce": "113 est-il un nombre premier ? Expliquer la méthode.", "pense": "J’essaie les nombres premiers 2, 3, 5, 7… jusqu’à ce que le diviseur fois lui-même dépasse le nombre.", "modele": "Je divise 113 par 2, 3, 5 et 7 : aucune division ne tombe juste. 11 × 11 = 121 dépasse 113 : je m’arrête. 113 n’a que deux diviseurs, 1 et 113 : il est premier.", "mots": ["je divise par 2, 3, 5, 7", "je m’arrête", "deux diviseurs"], "piege": "1 n’est pas premier. Pour un nombre pair plus grand que 2, la réponse est toujours « non »."}, {"titre": "Décomposer en produit de facteurs premiers", "enonce": "Décomposer 114 en produit de facteurs premiers.", "pense": "Je divise par 2, puis 3, 5, 7… tant que c’est possible, jusqu’à 1.", "modele": "114 ÷ 2 = 57 ; 57 ÷ 3 = 19 ; 19 ÷ 19 = 1. Donc 114 = 2 × 3 × 19. Je vérifie : 2 × 3 × 19 = 114.", "mots": ["je divise par", "tant que c’est possible", "exposants"], "piege": "Tous les facteurs doivent être premiers : « 114 = 6 × 19 » est faux, car 6 n’est pas premier."}, {"titre": "Rendre une fraction irréductible", "enonce": "Elle a lu 76 tomes sur 114. Écrire la fraction des tomes lus sous forme irréductible.", "pense": "Je décompose en haut et en bas, puis je barre les facteurs communs.", "modele": "76 = 2 × 2 × 19 et 114 = 2 × 3 × 19. Je divise en haut et en bas par 2 × 19 = 38 : 76 ÷ 38 = 2 et 114 ÷ 38 = 3. La fraction irréductible est 2/3.", "mots": ["je décompose", "facteurs communs", "irréductible"], "piege": "On simplifie en divisant, jamais en soustrayant."}, {"titre": "Combien de lots identiques au maximum ?", "enonce": "Une boutique a 150 cartes promo et 90 badges. Elle veut des pochettes identiques et tout utiliser. Combien de pochettes au maximum ?", "pense": "Nombre maximal de lots = plus grand diviseur commun (PGCD).", "modele": "150 = 2 × 3 × 5² et 90 = 2 × 3² × 5. Les facteurs communs sont 2, 3 et 5 : 2 × 3 × 5 = 30. Elle peut faire au maximum 30 pochettes.", "mots": ["plus grand diviseur commun", "facteurs communs", "au maximum"], "piege": "Pas d’addition : le nombre de lots doit diviser les DEUX quantités."}, {"titre": "Expliquer pourquoi c’est impossible", "enonce": "Le gérant voudrait 20 pochettes. Explique-lui pourquoi c’est impossible.", "pense": "Je teste la division : si elle ne tombe pas juste, le nombre ne divise pas.", "modele": "90 ÷ 20 = 4,5 : on ne peut pas mettre un demi-badge dans une pochette. 20 ne divise pas 90, donc c’est impossible.", "mots": ["ne divise pas", "reste", "impossible"], "piege": "Donner le calcul qui le prouve, pas seulement « parce que ça ne marche pas »."}, {"titre": "Trouver un diviseur entre deux valeurs", "enonce": "Léa veut le même nombre de tomes sur chaque étagère, entre 10 et 20. Combien de tomes par étagère, et combien d’étagères ?", "pense": "Je liste tous les diviseurs du nombre, puis je garde ceux qui sont dans l’intervalle.", "modele": "Les diviseurs de 114 sont 1, 2, 3, 6, 19, 38, 57 et 114. Seul 19 est entre 10 et 20. Donc 19 tomes par étagère, sur 114 ÷ 19 = 6 étagères.", "mots": ["liste des diviseurs", "entre 10 et 20", "donc"], "piege": "Pense à répondre aux DEUX questions : le nombre de tomes ET le nombre d’étagères."}], "problemes": [{"titre": "Le 800e épisode des Simpson", "source": "Source : Wikipédia, liste des épisodes des Simpson (2026).", "intro": "Les Simpson ont diffusé leur ==800e épisode== le ==7 décembre 2025==.", "pouce": "Critère de 3 : somme des chiffres. Décomposition : ÷ 2 cinq fois, puis ÷ 5. Séances : 800 ÷ 25.", "questions": [["a.", "800 est-il divisible par 3 ? Justifie avec un critère.", "Non : 8 + 0 + 0 = 8 n’est pas dans la table de 3."], ["b.", "Décompose 800 en produit de facteurs premiers.", "800 = 2⁵ × 5²"], ["c.", "Un fan regarde les 800 épisodes par séances de 25 épisodes. Combien de séances ?", "800 ÷ 25 = 32 séances"], ["d.", "Peut-il faire des séances de 30 épisodes, toutes complètes ? Justifie.", "Non : 30 = 2 × 3 × 5, et 3 ne divise pas 800."]]}, {"titre": "Les pochettes du tournoi", "source": "", "intro": "Pour un tournoi de jeux de cartes, une boutique dispose de ==150 cartes promo== et de ==90 badges==. Elle veut faire des pochettes identiques et tout utiliser.", "pouce": "Facteurs communs de 150 = 2 × 3 × 5² et 90 = 2 × 3² × 5 : 2 × 3 × 5 = 30.", "questions": [["a.", "Décompose 150 et 90 en produits de facteurs premiers.", "150 = 2 × 3 × 5² ; 90 = 2 × 3² × 5"], ["b.", "Combien de pochettes peut-elle faire au maximum ?", "2 × 3 × 5 = 30 pochettes"], ["c.", "Combien de cartes promo y a-t-il dans chaque pochette ?", "150 ÷ 30 = 5 cartes"], ["d.", "Combien de badges y a-t-il dans chaque pochette ?", "90 ÷ 30 = 3 badges"], ["e.", "Le gérant voudrait 20 pochettes. Explique-lui pourquoi c’est impossible.", "90 ÷ 20 = 4,5 : on ne peut pas mettre un demi-badge. 20 ne divise pas 90."]]}, {"titre": "La collection One Piece", "source": "Source : Shueisha, tome 114 (mars 2026).", "intro": "Le manga One Piece compte ==114 tomes== au Japon depuis le 4 mars 2026, avec plus de 600 millions d’exemplaires dans le monde. Léa veut ranger toute la série chez elle.", "pouce": "114 = 2 × 3 × 19. Étagères : un diviseur de 114 entre 10 et 20. Fraction : 76 = 2² × 19.", "questions": [["1.", "Le nombre 114 est-il premier ? Justifier.", "Non : 114 est pair, donc divisible par 2 (114 = 2 × 57)."], ["2.", "Décomposer 114 en produit de facteurs premiers.", "114 = 2 × 3 × 19"], ["3.", "Léa veut le même nombre de tomes sur chaque étagère, entre 10 et 20. Combien de tomes par étagère, et combien d’étagères ?", "Seul diviseur de 114 entre 10 et 20 : 19. Donc 19 tomes sur 6 étagères."], ["4.", "Elle a lu 76 tomes. Écrire la fraction des tomes lus sous forme irréductible.", "{{76/114}} = {{2 × 2 × 19/2 × 3 × 19}} = {{2/3}}"], ["5.", "Parmi les tomes numérotés de 100 à 114, lesquels ont un numéro qui est un nombre premier ? Expliquer la méthode.", "101, 103, 107, 109 et 113 : ils ne sont divisibles ni par 2, ni par 3, ni par 5, ni par 7."]]}]}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 1, "slug": "diviseurs", "court": "Diviseurs"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");

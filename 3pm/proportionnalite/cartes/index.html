@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-puT2W1BVoRNm84bj6MAhX3hsHW26DwiZY2VtHEfdfdo='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zguaJ5wC+ss/wZUbULLb5ql5Sz02tKUEM8icRv1HOZg='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Cartes flash · Proportionnalité</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,13 +315,26 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
 <main id="app"><noscript><p>Cette page a besoin de JavaScript.</p></noscript></main>
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
-<script type="application/json" id="donnees">{"version": 1, "cartes": [{"id": "c01", "cat": "Vocabulaire", "r": "C’est quoi : grandeurs proportionnelles ?", "v": "On passe de l’une à l’autre en multipliant toujours par le même nombre : le **coefficient de proportionnalité**. Ex. : durée et nombre d’épisodes."}, {"id": "c02", "cat": "Vocabulaire", "r": "C’est quoi : taux d’évolution ?", "v": "La variation en pourcentage du prix de **départ**. Ex. : 5,99 € → 7,99 € : + 33,4 %."}, {"id": "c03", "cat": "Vocabulaire", "r": "C’est quoi : coefficient multiplicateur ?", "v": "Le nombre par lequel on multiplie pour appliquer un pourcentage. Ex. : + 15 % : × 1,15."}, {"id": "c04", "cat": "Vocabulaire", "r": "C’est quoi : vitesse moyenne ?", "v": "La distance divisée par la durée. Ex. : 450 km en 1,5 h : 300 km/h."}, {"id": "c05", "cat": "Vocabulaire", "r": "C’est quoi : débit ?", "v": "La quantité de données divisée par la durée, en Mbit/s. Ex. : 5 Mbit/s."}, {"id": "c06", "cat": "Vocabulaire", "r": "C’est quoi : ratio ?", "v": "Le ratio $a : b$ veut dire $a$ parts pour $b$ parts. Ex. : bouillon : sauce = 5 : 1."}, {"id": "c07", "cat": "Proportionnalité", "r": "Comment calculer une quatrième proportionnelle ?", "v": "Revenir à l’unité (÷ a), puis multiplier (× c). Ou produit en croix : $\\dfrac{b \\times c}{a}$."}, {"id": "c08", "cat": "Proportionnalité", "r": "3 places coûtent 27 €. Prix de 5 places ?", "v": "27 ÷ 3 × 5 = 45 €."}, {"id": "c09", "cat": "Proportionnalité", "r": "1 h 28 min en minutes ?", "v": "$1\\,\\mathrm{h}\\ 28\\,\\mathrm{min} = 60 + 28 = 88\\,\\mathrm{min}$. Attention : ce n’est pas 1,28 h."}, {"id": "c10", "cat": "Pourcentages", "r": "Formule du taux d’évolution ?", "v": "$\\dfrac{\\text{arrivée} - \\text{départ}}{\\text{départ}} \\times 100$. On divise par le **départ**."}, {"id": "c11", "cat": "Pourcentages", "r": "Coefficient d’une hausse de t % ?", "v": "$1 + \\dfrac{t}{100}$. Ex. : + 15 % : × 1,15."}, {"id": "c12", "cat": "Pourcentages", "r": "Coefficient d’une baisse de t % ?", "v": "$1 - \\dfrac{t}{100}$. Ex. : − 20 % : × 0,8."}, {"id": "c13", "cat": "Pourcentages", "r": "40 € augmentent de 15 %. Nouveau prix ?", "v": "40 × 1,15 = 46 €."}, {"id": "c14", "cat": "Pourcentages", "r": "Un jeu passe de 60 € à 45 €. Taux d’évolution ?", "v": "$\\dfrac{45 - 60}{60} = -0{,}25$ : **− 25 %**."}, {"id": "c15", "cat": "Pourcentages", "r": "+ 10 % puis − 10 % : retour au prix de départ ?", "v": "**Non.** 1,1 × 0,9 = 0,99 : le prix final est un peu plus bas."}, {"id": "c16", "cat": "Vitesse et débit", "r": "Formules de la vitesse ?", "v": "$v = \\dfrac{d}{t}$ et $d = v \\times t$. Les unités vont ensemble : km avec h."}, {"id": "c17", "cat": "Vitesse et débit", "r": "Comment passer de km/h à m/s ?", "v": "On divise par 3,6. Ex. : $36\\,\\mathrm{km/h} = 10\\,\\mathrm{m/s}$."}, {"id": "c18", "cat": "Vitesse et débit", "r": "Conversions de temps ?", "v": "$1\\,\\mathrm{h} = 60\\,\\mathrm{min} = 3\\,600\\,\\mathrm{s}$."}, {"id": "c19", "cat": "Vitesse et débit", "r": "Données transmises avec un débit ?", "v": "$\\text{données} = \\text{débit} \\times \\text{durée}$, avec la durée en **secondes** pour des Mbit/s."}, {"id": "c20", "cat": "Vitesse et débit", "r": "Passer des Mbit aux Mo ?", "v": "$1\\ \\text{octet} = 8\\ \\text{bits}$ : on divise par 8. Ex. : 6 600 ÷ 8 = 825 Mo."}, {"id": "c21", "cat": "Ratio", "r": "Comment partager selon le ratio a : b ?", "v": "On divise en $a + b$ parts égales, puis on multiplie une part par $a$ et par $b$."}, {"id": "c22", "cat": "Ratio", "r": "Partage 35 € dans le ratio 3 : 4.", "v": "3 + 4 = 7 parts ; 35 ÷ 7 = 5 € ; **15 €** et **20 €**."}]}</script>
+<script type="application/json" id="donnees">{"version": 1, "cartes": [{"id": "c01", "cat": "Vocabulaire", "r": "C’est quoi : grandeurs proportionnelles ?", "v": "On passe de l’une à l’autre en multipliant toujours par le même nombre : le **coefficient de proportionnalité**. Ex. : durée et nombre d’épisodes."}, {"id": "c02", "cat": "Vocabulaire", "r": "C’est quoi : taux d’évolution ?", "v": "La variation en pourcentage du prix de **départ**. Ex. : 5,99 € → 7,99 € : + 33,4 %."}, {"id": "c03", "cat": "Vocabulaire", "r": "C’est quoi : coefficient multiplicateur ?", "v": "Le nombre par lequel on multiplie pour appliquer un pourcentage. Ex. : + 15 % : × 1,15."}, {"id": "c04", "cat": "Vocabulaire", "r": "C’est quoi : vitesse moyenne ?", "v": "La distance divisée par la durée. Ex. : 450 km en 1,5 h : 300 km/h."}, {"id": "c05", "cat": "Vocabulaire", "r": "C’est quoi : débit ?", "v": "La quantité de données divisée par la durée, en Mbit/s. Ex. : 5 Mbit/s."}, {"id": "c06", "cat": "Vocabulaire", "r": "C’est quoi : ratio ?", "v": "Le ratio $a : b$ veut dire $a$ parts pour $b$ parts. Ex. : bouillon : sauce = 5 : 1."}, {"id": "c07", "cat": "Proportionnalité", "r": "Comment calculer une quatrième proportionnelle ?", "v": "Revenir à l’unité (÷ a), puis multiplier (× c). Ou produit en croix : $\\dfrac{b \\times c}{a}$."}, {"id": "c08", "cat": "Proportionnalité", "r": "3 places coûtent 27 €. Prix de 5 places ?", "v": "27 ÷ 3 × 5 = 45 €."}, {"id": "c09", "cat": "Proportionnalité", "r": "1 h 28 min en minutes ?", "v": "$1\\,\\mathrm{h}\\ 28\\,\\mathrm{min} = 60 + 28 = 88\\,\\mathrm{min}$. Attention : ce n’est pas 1,28 h."}, {"id": "c10", "cat": "Pourcentages", "r": "Formule du taux d’évolution ?", "v": "$\\dfrac{\\text{arrivée} - \\text{départ}}{\\text{départ}} \\times 100$. On divise par le **départ**."}, {"id": "c11", "cat": "Pourcentages", "r": "Coefficient d’une hausse de t % ?", "v": "$1 + \\dfrac{t}{100}$. Ex. : + 15 % : × 1,15."}, {"id": "c12", "cat": "Pourcentages", "r": "Coefficient d’une baisse de t % ?", "v": "$1 - \\dfrac{t}{100}$. Ex. : − 20 % : × 0,8."}, {"id": "c13", "cat": "Pourcentages", "r": "40 € augmentent de 15 %. Nouveau prix ?", "v": "40 × 1,15 = 46 €."}, {"id": "c14", "cat": "Pourcentages", "r": "Un jeu passe de 60 € à 45 €. Taux d’évolution ?", "v": "$\\dfrac{45 - 60}{60} = -0{,}25$ : **− 25 %**."}, {"id": "c15", "cat": "Pourcentages", "r": "+ 10 % puis − 10 % : retour au prix de départ ?", "v": "**Non.** 1,1 × 0,9 = 0,99 : le prix final est un peu plus bas."}, {"id": "c16", "cat": "Vitesse et débit", "r": "Formules de la vitesse ?", "v": "$v = \\dfrac{d}{t}$ et $d = v \\times t$. Les unités vont ensemble : km avec h."}, {"id": "c17", "cat": "Vitesse et débit", "r": "Comment passer de km/h à m/s ?", "v": "On divise par 3,6. Ex. : $36\\,\\mathrm{km/h} = 10\\,\\mathrm{m/s}$."}, {"id": "c18", "cat": "Vitesse et débit", "r": "Conversions de temps ?", "v": "$1\\,\\mathrm{h} = 60\\,\\mathrm{min} = 3\\,600\\,\\mathrm{s}$."}, {"id": "c19", "cat": "Vitesse et débit", "r": "Données transmises avec un débit ?", "v": "$\\text{données} = \\text{débit} \\times \\text{durée}$, avec la durée en **secondes** pour des Mbit/s."}, {"id": "c20", "cat": "Vitesse et débit", "r": "Passer des Mbit aux Mo ?", "v": "$1\\ \\text{octet} = 8\\ \\text{bits}$ : on divise par 8. Ex. : 6 600 ÷ 8 = 825 Mo."}, {"id": "c21", "cat": "Ratio", "r": "Comment partager selon le ratio a : b ?", "v": "On divise en $a + b$ parts égales, puis on multiplie une part par $a$ et par $b$."}, {"id": "c22", "cat": "Ratio", "r": "Partage 35 € dans le ratio 3 : 4.", "v": "3 + 4 = 7 parts ; 35 ÷ 7 = 5 € ; **15 €** et **20 €**."}], "cats": ["Vocabulaire", "Proportionnalité", "Pourcentages", "Vitesse et débit", "Ratio"]}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 4, "slug": "proportionnalite", "court": "Proportionnalité"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
@@ -729,7 +775,7 @@ function ecrireCartes(etat) { ecrire(CLE_CARTES, { v: 1, etat }); }
     zone.textContent = "";
     const etat = lireCartes(), sues = D.cartes.filter(c => etat[c.id] === "ok").length;
     const reg = el("div", "reglage"); reg.setAttribute("role", "group"); reg.setAttribute("aria-label", "Choisir les cartes");
-    [["toutes", "Toutes"], ["rev", "À revoir"]].concat(D.cats.map(c => [c, c])).forEach(f => {
+    [["toutes", "Toutes"], ["rev", "À revoir"]].concat((D.cats || Array.from(new Set(D.cartes.map(c => c.cat).filter(Boolean)))).map(c => [c, c])).forEach(f => {
       const b = el("button", null, f[1]); b.type = "button"; b.setAttribute("aria-pressed", String(filtre === f[0]));
       b.addEventListener("click", () => { filtre = f[0]; preparer(); afficher(); }); reg.appendChild(b);
     });

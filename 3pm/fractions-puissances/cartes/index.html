@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MT79LWtzhFU0/I9r8TJX6geCb5DVZ3UnJW4K2HvZWAc='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3efi/MGACRUK1A+qpQQxZShLdF+IOhcMXAJfOL3SJCg='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Cartes flash · Fractions</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "cartes": [{"id": "c01", "cat": "Vocabulaire", "r": "C’est quoi : une fraction ?", "v": "{{a/b}} : on partage en **b** parts égales (le dénominateur) et on en prend **a** (le numérateur). Ex. : 3/4 des tomes sont lus."}, {"id": "c02", "cat": "Vocabulaire", "r": "C’est quoi : un dénominateur commun ?", "v": "Un même dénominateur pour plusieurs fractions. Ex. : 10 est commun à 1/2 et 1/5."}, {"id": "c03", "cat": "Vocabulaire", "r": "C’est quoi : une puissance de 10 ?", "v": "10 multiplié par lui-même plusieurs fois. Ex. : 10³ = 10 × 10 × 10 = 1 000."}, {"id": "c04", "cat": "Vocabulaire", "r": "C’est quoi : un exposant ?", "v": "Le petit nombre en haut, qui compte les facteurs. Ex. : dans 10⁶, l’exposant est 6."}, {"id": "c05", "cat": "Vocabulaire", "r": "C’est quoi : un préfixe ?", "v": "Un mot devant une unité : kilo, méga, giga… Ex. : 15 Mbit, c’est 15 millions de bits."}, {"id": "c06", "cat": "Vocabulaire", "r": "C’est quoi : l’écriture scientifique ?", "v": "$a\\times10^{n}$ avec un seul chiffre non nul avant la virgule. Ex. : $85\\text{ milliards}=8{,}5\\times10^{10}$."}, {"id": "c07", "cat": "Fractions", "r": "Comment additionner deux fractions ?", "v": "Même **dénominateur**, puis on additionne les **numérateurs**. Le dénominateur ne change pas."}, {"id": "c08", "cat": "Fractions", "r": "Calculer 1/2 + 1/5 ?", "v": "Dénominateur commun 10 : 1/2 + 1/5 = 5/10 + 2/10 = 7/10."}, {"id": "c09", "cat": "Fractions", "r": "Peut-on additionner les dénominateurs ?", "v": "**Jamais.** 1/2 + 1/5 n’est pas égal à 2/7."}, {"id": "c10", "cat": "Fractions", "r": "Calculer 1 − 3/8 ?", "v": "1 = 8/8, donc 8/8 − 3/8 = 5/8."}, {"id": "c11", "cat": "Fractions", "r": "Comment prendre 3/4 de 80 ?", "v": "Diviser par 4, multiplier par 3 : 80 ÷ 4 × 3 = 60."}, {"id": "c12", "cat": "Fractions", "r": "Comment multiplier deux fractions ?", "v": "Numérateurs entre eux, dénominateurs entre eux, puis **simplifier**. Ex. : 3/4 × 2/3 = 6/12 = 1/2."}, {"id": "c13", "cat": "Fractions", "r": "Faut-il un dénominateur commun pour multiplier ?", "v": "**Non.** Il sert seulement pour additionner et soustraire."}, {"id": "c14", "cat": "Puissances", "r": "Que vaut 10³ ?", "v": "10 × 10 × 10 = 1 000 : un 1 suivi de 3 zéros."}, {"id": "c15", "cat": "Puissances", "r": "Que vaut $10^{-3}$ ?", "v": "$10^{-3}=\\dfrac{1}{10^{3}}=0{,}001$"}, {"id": "c16", "cat": "Puissances", "r": "Calculer 10³ × 10⁴ ?", "v": "On **additionne** les exposants : 10³ × 10⁴ = 10⁷."}, {"id": "c17", "cat": "Puissances", "r": "Calculer 10⁹ ÷ 10⁶ ?", "v": "On **soustrait** les exposants : 10⁹ ÷ 10⁶ = 10³."}, {"id": "c18", "cat": "Puissances", "r": "Kilo, méga, giga ?", "v": "Kilo : 10³ (mille). Méga : 10⁶ (million). Giga : 10⁹ (milliard)."}, {"id": "c19", "cat": "Écriture scientifique", "r": "Quelle est la forme de l’écriture scientifique ?", "v": "$a\\times10^{n}$ avec $1\\le a\u003c10$ : un seul chiffre non nul avant la virgule."}, {"id": "c20", "cat": "Écriture scientifique", "r": "Écrire 85 000 000 000 en écriture scientifique ?", "v": "Virgule après le premier chiffre : 8,5. Elle recule de 10 rangs : $8{,}5\\times10^{10}$."}, {"id": "c21", "cat": "Écriture scientifique", "r": "85 × 10⁹ est-elle une écriture scientifique ?", "v": "**Non** : 85 a deux chiffres avant la virgule. C’est 8,5 × 10¹⁰."}, {"id": "c22", "cat": "Écriture scientifique", "r": "Écrire 0,0007 en écriture scientifique ?", "v": "$7\\times10^{-4}$ : un nombre plus petit que 1 a un exposant négatif."}], "cats": ["Vocabulaire", "Fractions", "Puissances", "Écriture scientifique"]}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 2, "slug": "fractions-puissances", "court": "Fractions"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
@@ -729,7 +775,7 @@ function ecrireCartes(etat) { ecrire(CLE_CARTES, { v: 1, etat }); }
     zone.textContent = "";
     const etat = lireCartes(), sues = D.cartes.filter(c => etat[c.id] === "ok").length;
     const reg = el("div", "reglage"); reg.setAttribute("role", "group"); reg.setAttribute("aria-label", "Choisir les cartes");
-    [["toutes", "Toutes"], ["rev", "À revoir"]].concat(D.cats.map(c => [c, c])).forEach(f => {
+    [["toutes", "Toutes"], ["rev", "À revoir"]].concat((D.cats || Array.from(new Set(D.cartes.map(c => c.cat).filter(Boolean)))).map(c => [c, c])).forEach(f => {
       const b = el("button", null, f[1]); b.type = "button"; b.setAttribute("aria-pressed", String(filtre === f[0]));
       b.addEventListener("click", () => { filtre = f[0]; preparer(); afficher(); }); reg.appendChild(b);
     });

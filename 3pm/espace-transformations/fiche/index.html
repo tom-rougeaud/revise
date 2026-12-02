@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6RETb6aqo9zHXJwv/ChDcdr5E+I4lVaDxZoyHVihf8c='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-baOoO0ZPKs4O05Ot+gwD/TElwrdynbOSUwICEuXn+qo='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Fiche · Espace</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "titre": "Espace, transformations, programmes en 8 points", "sous": "Volumes, repérage sur la Terre, transformations et boucles Scratch : l’essentiel.", "legende": [["r, h", "rayon, hauteur"], ["B", "aire de la base"], ["k", "rapport d’une homothétie"]], "sections": [{"lettre": "A", "titre": "Volumes", "formules": "points 1 à 4", "couleur": "bleu", "cartes": [{"n": 1, "titre": "Cylindre et pavé droit", "formule": ["$V = \\pi \\times r^{2} \\times h$", "$V = L \\times \\ell \\times h$"], "note": "Aire de la base × hauteur. On utilise le **rayon** : le diamètre ÷ 2.", "exemples": ["Seau : $V = \\pi \\times 10^{2} \\times 25 \\approx 7\\,854\\,\\mathrm{cm}^{3}$, soit environ **7,9 L**.", "Pavé de 10 cm sur 5 cm sur 4 cm : $10 \\times 5 \\times 4 = 200\\,\\mathrm{cm}^{3}$."]}, {"n": 2, "titre": "Cône et pyramide", "formule": ["$V = \\dfrac{B \\times h}{3}$"], "note": "Le **tiers** du cylindre (ou du prisme) de même base et même hauteur. Pour un cône, $B = \\pi \\times r^{2}$.", "exemples": ["Cornet : $V = \\pi \\times 3^{2} \\times 12 \\div 3 \\approx 113\\,\\mathrm{cm}^{3}$.", "Pyramide à base carrée de 12 cm, hauteur 20 cm : $144 \\times 20 \\div 3 = 960\\,\\mathrm{cm}^{3}$."]}, {"n": 3, "titre": "Boule et sphère", "formule": ["$V = \\dfrac{4}{3} \\times \\pi \\times r^{3}$", "$A = 4 \\times \\pi \\times r^{2}$"], "note": "La **boule** est le solide, la **sphère** est sa surface. Le tour d’un ballon vaut $2 \\times \\pi \\times r$.", "exemples": ["Ballon de 69 cm de tour : $r = 69 \\div (2\\pi ) \\approx 10{,}98\\,\\mathrm{cm}$, $V \\approx 5\\,547\\,\\mathrm{cm}^{3}$, soit **5,5 L**.", "Boule de rayon 3 cm : $V = \\dfrac{4}{3} \\times \\pi \\times 27 \\approx 113\\,\\mathrm{cm}^{3}$."]}, {"n": 4, "titre": "Unités de volume", "formule": ["$1\\,\\mathrm{L} = 1\\,\\mathrm{dm}^{3} = 1\\,000\\,\\mathrm{cm}^{3}$"], "note": "Pour passer de cm³ à L, on divise par 1 000.", "exemples": ["$7\\,854\\,\\mathrm{cm}^{3} = 7{,}854\\,\\mathrm{L} \\approx 7{,}9\\,\\mathrm{L}$.", "$2{,}5\\,\\mathrm{L} = 2\\,500\\,\\mathrm{cm}^{3}$."]}], "astuce": {"titre": "Astuce de prof · quelle formule pour quel solide ?", "entetes": ["Solide", "Cylindre", "Cône", "Pyramide", "Boule"], "lignes": [["Base", "un disque", "un disque", "un polygone", "aucune"], ["Volume", "$\\pi \\times r^{2} \\times h$", "$\\dfrac{\\pi \\times r^{2} \\times h}{3}$", "$\\dfrac{B \\times h}{3}$", "$\\dfrac{4}{3} \\times \\pi \\times r^{3}$"]]}}, {"lettre": "B", "titre": "Se repérer, transformer, programmer", "formules": "points 5 à 8", "couleur": "orange", "cartes": [{"n": 5, "titre": "Latitude et longitude", "formule": ["latitude : de 0° à 90°, Nord ou Sud", "longitude : de 0° à 180°, Est ou Ouest"], "note": "Départ : l’**équateur** (0°) et le méridien de **Greenwich** (0°). On écrit toujours la latitude en premier.", "exemples": ["Paris : 48,9° N ; 2,3° E. Tokyo : 35,7° N ; 139,7° E.", "Paris est **plus au nord** : $48{,}9 > 35{,}7$."]}, {"n": 6, "titre": "Écart de longitude", "formule": ["même côté de Greenwich : on soustrait", "de part et d’autre : on additionne"], "note": "Compare d’abord l’Est et l’Ouest.", "exemples": ["Paris et Tokyo : $139{,}7 - 2{,}3 = 137{,}4^{\\circ}$.", "Paris et New York (74° O) : $2{,}3 + 74 = 76{,}3^{\\circ}$."]}, {"n": 7, "titre": "Transformations", "formule": ["translation, symétrie axiale, rotation : même taille", "homothétie de rapport $k$ : longueurs multipliées par $k$, aires par $k^{2}$"], "note": "Glisser, retourner, tourner. L’homothétie agrandit si $k$ dépasse 1, et réduit si $k$ est entre 0 et 1.", "exemples": ["Rapport 3 : un côté de 2 cm devient $2 \\times 3 = 6\\,\\mathrm{cm}$.", "Rapport 3 : une aire de 1 600 devient $1\\,600 \\times 9 = 14\\,400$."]}, {"n": 8, "titre": "Boucle avec Scratch", "formule": ["répéter n fois : avancer, tourner", "angle de rotation : $360 \\div n$"], "note": "Pour un polygone régulier à $n$ côtés. Seul le nombre de pas change la taille.", "exemples": ["Hexagone : $360 \\div 6 = 60^{\\circ}$, répéter 6 fois.", "Octogone : $360 \\div 8 = 45^{\\circ}$. Triangle : $360 \\div 3 = 120^{\\circ}$."]}], "etapes": [["Compter les côtés", "n côtés égaux"], ["Calculer l’angle", "360 ÷ n"], ["Répéter n fois", "avancer, tourner"], ["Changer la taille", "seul le nombre de pas"]], "verifie": "Je vérifie : n × l’angle = 360° → $6 \\times 60^{\\circ} = 360^{\\circ}$ ✓ (le lutin revient au départ)", "attention": "On prend le rayon, pas le diamètre. 1 L = 1 000 cm³. Les aires sont multipliées par $k^2$, pas par $k$. Le lutin tourne de 60° pour l’hexagone : l’angle intérieur (120°) est autre chose."}], "pied": "Maths · 3e Prépa-Métiers · chapitre 10 // T. Rougeaud"}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 10, "slug": "espace-transformations", "court": "Espace"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");

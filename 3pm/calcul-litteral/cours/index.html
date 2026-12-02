@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HzIS/EnSVYuCa/dtKWrAbGvYrTWs1Fj+BsvS4JPPB3o='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QCWkCTFwPyabu2/Gil9BXswaiMDgeivLAeIjJANjXRg='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Cours · Calcul littéral</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "chapitre": "Calcul littéral et équations", "sous": "Développer, factoriser, prouver, résoudre", "objectifs": ["Je sais développer une expression, avec une ou deux parenthèses.", "Je sais factoriser et prouver un résultat avec une lettre.", "Je sais résoudre une équation du premier degré.", "Je sais résoudre une équation produit nul."], "travail": "Trois formules de streaming : ==7,99 €==, ==14,99 €== et ==21,99 €== par mois. Au bout de combien de mois l’écart atteint-il 42 € ? Et comment être sûr(e) qu’une astuce de calcul marche pour tous les nombres ? Tu sauras répondre avec les notions 2 et 3.", "notions": [{"n": 1, "titre": "Développer une expression", "figure": "rectangle", "decouvre": "Un poster de film mesure ==$(x + 5)\\,\\mathrm{dm}$== de long et ==$(x + 2)\\,\\mathrm{dm}$== de large. Comment écrire son aire sans parenthèses ?", "methode": ["Je découpe le rectangle en quatre rectangles : $x$ sur $x$, $5$ sur $x$, $x$ sur $2$ et $5$ sur $2$.", "Je calcule l’aire de chaque morceau : $x^{2}$, $5x$, $2x$ et $10$.", "J’additionne les quatre aires : $x^{2} + 5x + 2x + 10$.", "Je réduis en regroupant les termes en $x$ : $x^{2} + 7x + 10$."], "solution": ["$(x + 5)(x + 2) = x^{2} + 7x + 10$. **Développer**, c’est transformer le produit en somme.", "Je vérifie avec $x = 6$ : $(6 + 5)(6 + 2) = 11 \\times 8 = 88$ et $6^{2} + 7 \\times 6 + 10 = 88$."], "retiens": ["**Simple distributivité** : $k(a + b) = ka + kb$", "**Double distributivité** : $(a + b)(c + d) = ac + ad + bc + bd$"], "attention": "$(x + 5)^{2}$ n’est pas $x^{2} + 25$ : c’est $x^{2} + 10x + 25$.", "amoi": [["Développe $3(x + 4)$.", "$3x + 12$"], ["Développe $(x + 1)(x + 3)$.", "$x^{2} + 4x + 3$"]]}, {"n": 2, "titre": "Factoriser et prouver avec une lettre", "figure": "programme", "decouvre": "Une carte d’énigme dit : « Choisis un nombre, ==ajoute 3==, ==multiplie par 4==, puis ==enlève 12==. Tu obtiens toujours 4 fois ton nombre. » Est-ce vrai pour tous les nombres ?", "methode": ["J’appelle $x$ le nombre choisi : une lettre représente n’importe quel nombre.", "J’écris le programme avec $x$ : $x + 3$, puis $4(x + 3)$, puis $4(x + 3) - 12$.", "Je développe et je réduis : $4x + 12 - 12 = 4x$.", "Un exemple aide à comprendre, mais seul le calcul avec $x$ prouve que c’est toujours vrai."], "solution": ["$4(x + 3) - 12 = 4x + 12 - 12 = 4x$ : quel que soit le nombre choisi, on obtient 4 fois ce nombre. L’énigme dit vrai.", "Dans l’autre sens, $4x + 12 = 4(x + 3)$ : c’est une **factorisation**."], "retiens": ["**Factoriser**, c’est transformer une somme en produit : $ka + kb = k(a + b)$. Exemple : $4x + 12 = 4(x + 3)$.", "Pour **prouver** qu’une propriété est vraie pour tous les nombres, on fait le calcul avec une lettre."], "attention": "Vérifier sur un exemple ne prouve pas que c’est toujours vrai. Mais un seul contre-exemple prouve que c’est faux.", "amoi": [["Factorise $5x + 15$.", "$5(x + 3)$"], ["Factorise $6x - 18$.", "$6(x - 3)$"]]}, {"n": 3, "titre": "Résoudre une équation du premier degré", "decouvre": "Netflix coûte ==7,99 €== par mois en Standard avec pub et ==14,99 €== en Standard. En Standard, Sacha a payé ==42 € de plus== qu’avec la pub. Depuis combien de mois est-il abonné(e) ?", "methode": ["J’appelle $x$ le nombre de mois.", "Je traduis l’énoncé par une équation : $14{,}99x = 7{,}99x + 42$.", "J’enlève $7{,}99x$ des deux côtés : $7x = 42$.", "Je divise les deux côtés par $7$ : $x = 6$. Je vérifie en remplaçant $x$ par $6$."], "solution": ["$14{,}99x = 7{,}99x + 42 \\iff 7x = 42 \\iff x = 6$", "Sacha est abonné(e) depuis **6 mois** : $14{,}99 \\times 6 = 89{,}94$ et $7{,}99 \\times 6 + 42 = 89{,}94$."], "retiens": ["Une **équation** est une égalité avec une inconnue. La **résoudre**, c’est trouver la valeur de l’inconnue qui la rend vraie.", "On garde l’égalité vraie en faisant la **même opération des deux côtés** : ajouter, soustraire, multiplier ou diviser (par un nombre non nul).", "**Inéquation** (signe $\u003c$, $>$, $\\leq$ ou $\\geq$) : même méthode, mais si on multiplie ou divise par un nombre **négatif**, le sens du signe change. Exemple : $-2x \u003c 6$ donne $x > -3$."], "attention": "On fait toujours la même opération des deux côtés du signe $=$. Pour isoler $x$ dans $7x = 42$, on divise par $7$ : on ne soustrait pas $7$.", "amoi": [["Résous $3x + 5 = 20$.", "$x = 5$"], ["Résous $5x - 4 = 2x + 11$.", "$x = 5$"]]}, {"n": 4, "titre": "Résoudre une équation produit nul", "decouvre": "Dans un escape game, le code du cadenas est un nombre $x$ tel que $(x - 3)(2x + 8) = 0$. Quelles valeurs faut-il essayer ?", "methode": ["Un produit est nul si l’un de ses facteurs est nul : $x - 3 = 0$ ou $2x + 8 = 0$.", "Je résous la première équation : $x - 3 = 0$, donc $x = 3$.", "Je résous la seconde : $2x + 8 = 0$, donc $2x = -8$ et $x = -4$.", "Je vérifie les deux valeurs dans le produit de départ."], "solution": ["L’équation a **deux solutions** : $x = 3$ et $x = -4$.", "Un code de cadenas est positif : il faut essayer $3$."], "retiens": ["Un produit est nul si et seulement si l’un au moins de ses facteurs est nul : $A \\times B = 0 \\iff A = 0 \\text{ ou } B = 0$"], "attention": "On ne développe pas : on résout chaque facteur séparément. Une équation produit nul peut avoir deux solutions.", "amoi": [["Résous $(x - 5)(x + 2) = 0$.", "$x = 5$ ou $x = -2$"], ["Résous $x(3x - 6) = 0$.", "$x = 0$ ou $x = 2$"]]}], "mots": [["expression littérale", "un calcul qui contient une ou plusieurs lettres", "$4(x + 3) - 12$."], ["développer", "transformer un produit en somme", "$3(x + 4) = 3x + 12$."], ["factoriser", "transformer une somme en produit", "$4x + 12 = 4(x + 3)$."], ["réduire", "regrouper les termes de même nature", "$5x + 2x = 7x$."], ["équation", "une égalité avec une inconnue", "$7x = 42$."], ["solution", "la valeur de l’inconnue qui rend l’égalité vraie", "$6$ est la solution de $7x = 42$."]], "source": "Cours copié du manuel de 3e Prépa-Métiers, chapitre 3 (le manuel n’est pas modifié)."}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 3, "slug": "calcul-litteral", "court": "Calcul littéral"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
@@ -753,7 +799,7 @@ FIGURES.programme = { place: "methode", creer: () => { const f = el("div", "lign
   const app = document.getElementById("app");
   const tete = el("section", "entete-page");
   tete.appendChild(el("span", "pastille", "Cours · 3e Prépa-Métiers · Chapitre " + CHAP.n));
-  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous));
+  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous)); tete.appendChild(boutonManuel(CHAP.n, "📘 Voir ce chapitre dans le manuel"));
   app.appendChild(tete);
 
   /* sommaire */

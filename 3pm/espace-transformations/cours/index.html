@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nAT6MI1F2HU+z3mYGx7IdfeYKwEKpt1J7lpzTAks6Qk='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8suElh38uK4YBiOeZRvf/YgZ6wQMrswOx4+WesxbS/M='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Cours · Espace</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "chapitre": "Espace, transformations, programmes", "objectifs": ["Je sais calculer le volume d’un cylindre, d’un cône et d’une pyramide.", "Je sais calculer le volume d’une boule.", "Je sais me repérer sur la Terre avec la latitude et la longitude.", "Je sais reconnaître une translation, une symétrie, une rotation et une homothétie.", "Je sais écrire un programme Scratch avec une boucle."], "travail": "Combien de pop-corn tient dans un ==seau de 20 cm de diamètre== ? Quel volume d’air dans un ==ballon de taille 5== ? Où est Tokyo par rapport à Paris ? Comment programmer un logo ? Tu sauras répondre aux notions 1, 2, 3 et 5.", "notions": [{"n": 1, "titre": "Volume d’un cylindre, d’un cône, d’une pyramide", "figure": "cylindre", "decouvre": "Un seau de pop-corn est un cylindre de ==20 cm de diamètre== et de ==25 cm de haut==. Quel volume de pop-corn peut-il contenir, en litres ?", "methode": ["Je repère le solide, un cylindre, et je calcule son rayon : $20 \\div 2 = 10\\,\\mathrm{cm}$.", "Je calcule l’aire de la base, un disque : $\\pi \\times 10^{2} \\approx 314{,}16\\,\\mathrm{cm}^{2}$.", "Volume = aire de la base × hauteur : $V = \\pi \\times 10^{2} \\times 25 \\approx 7\\,854\\,\\mathrm{cm}^{3}$.", "Je convertis : 1 L = 1 000 cm³, donc environ 7,9 L."], "solution": ["$V = \\pi \\times 10^{2} \\times 25 \\approx 7\\,854\\,\\mathrm{cm}^{3}$, soit environ **7,9 L** de pop-corn.", "Un cornet conique de même base et même hauteur contiendrait 3 fois moins : environ 2,6 L."], "retiens": ["Pavé droit : $V = L \\times \\ell \\times h$. Cylindre : $V = \\pi \\times r^{2} \\times h$.", "Cône et pyramide : $V = \\dfrac{B \\times h}{3}$, avec $B$ l’aire de la base. $1\\,\\mathrm{L} = 1\\,\\mathrm{dm}^{3} = 1\\,000\\,\\mathrm{cm}^{3}$."], "attention": "On utilise le rayon, pas le diamètre : $r = 20 \\div 2 = 10\\,\\mathrm{cm}$.", "amoi": [["Volume d’un pavé de 10 cm sur 5 cm sur 4 cm ?", "$10 \\times 5 \\times 4 = 200\\,\\mathrm{cm}^{3}$"], ["Cône de base 30 cm² et de hauteur 10 cm ?", "$30 \\times 10 \\div 3 = 100\\,\\mathrm{cm}^{3}$"]]}, {"n": 2, "titre": "Volume d’une boule", "figure": "boule", "decouvre": "Un ballon de football de ==taille 5== a un tour (circonférence) compris entre ==68 et 70 cm==. Avec un tour de 69 cm, quel volume d’air contient-il ?", "methode": ["Le tour est le périmètre d’un grand cercle : $69 = 2 \\times \\pi \\times r$.", "Je calcule le rayon : $r = 69 \\div (2\\pi ) \\approx 10{,}98\\,\\mathrm{cm}$.", "Volume d’une boule : $V = \\dfrac{4}{3} \\times \\pi \\times r^{3} \\approx 5\\,547\\,\\mathrm{cm}^{3}$.", "Je convertis en litres : environ 5,5 L."], "solution": ["$V = \\dfrac{4}{3} \\times \\pi \\times 10{,}98^{3} \\approx 5\\,547\\,\\mathrm{cm}^{3}$ : le ballon contient environ **5,5 L** d’air.", "Source : Lois du jeu de l’IFAB, loi 2 (taille 5 : tour entre 68 et 70 cm)."], "retiens": ["**Boule** de rayon $r$ : $V = \\dfrac{4}{3} \\times \\pi \\times r^{3}$. Aire de la **sphère** (sa surface) : $A = 4 \\times \\pi \\times r^{2}$.", "Périmètre d’un grand cercle : $2 \\times \\pi \\times r$."], "attention": "La sphère est la surface (le cuir), la boule est le solide (l’intérieur).", "amoi": [["Volume d’une boule de rayon 3 cm, à l’unité ?", "$V = \\dfrac{4}{3} \\times \\pi \\times 27 \\approx 113\\,\\mathrm{cm}^{3}$"], ["Rayon d’un cercle de 62,8 cm de tour ?", "$62{,}8 \\div (2\\pi ) \\approx 10\\,\\mathrm{cm}$"]]}, {"n": 3, "titre": "Se repérer sur la Terre", "figure": "planisphere", "decouvre": "Paris a pour coordonnées ==48,9° N ; 2,3° E== et Tokyo ==35,7° N ; 139,7° E==. Laquelle des deux villes est la plus au nord ? De combien de degrés de longitude sont-elles écartées ?", "methode": ["Je repère les deux lignes de référence : l’équateur (latitude 0°) et le méridien de Greenwich (longitude 0°).", "Paris : 48,9° au nord de l’équateur et 2,3° à l’est de Greenwich.", "Tokyo : 35,7° au nord et 139,7° à l’est.", "Je compare : $35{,}7 \u003c 48{,}9$, Tokyo est plus au sud. Écart de longitude : $139{,}7 - 2{,}3 = 137{,}4^{\\circ}$."], "solution": ["**Paris est plus au nord** que Tokyo (48,9° contre 35,7°).", "Les deux villes sont à l’est de Greenwich ; Tokyo est **137,4°** plus à l’est."], "retiens": ["Sur la Terre, un point est repéré par sa **latitude** (de 0° à 90°, Nord ou Sud de l’équateur) et sa **longitude** (de 0° à 180°, Est ou Ouest de Greenwich).", "Même côté de Greenwich : on soustrait les longitudes. De part et d’autre : on les additionne."], "attention": "On écrit toujours la latitude en premier. Pour deux villes de part et d’autre de Greenwich, on additionne les longitudes.", "amoi": [["New York : 40,7° N ; 74° O. Est ou ouest de Greenwich ?", "À l’ouest."], ["Écart de longitude entre Paris (2,3° E) et New York (74° O) ?", "$2{,}3 + 74 = 76{,}3^{\\circ}$"]]}, {"n": 4, "titre": "Les transformations", "figure": "transfo", "decouvre": "Dans un jeu en ==pixel art==, on fait avancer un petit vaisseau, puis on le retourne, on le fait tourner et enfin on l’agrandit. Quelle transformation utilise-t-on à chaque fois ?", "methode": ["Le vaisseau glisse de 4 cases vers la droite, sans tourner : c’est une **translation**.", "Il se retourne comme dans un miroir, par rapport à un axe : c’est une **symétrie axiale**.", "Il tourne d’un quart de tour autour d’un point : c’est une **rotation** de 90°.", "Il est agrandi deux fois : c’est une **homothétie** de rapport 2."], "solution": ["Translation, symétrie axiale, rotation : le vaisseau garde la **même taille** et la même forme.", "L’homothétie de rapport 2 **double les longueurs** : l’aire est multipliée par 4 (4 cases pour 1)."], "retiens": ["**Translation** : glisser. **Symétrie axiale** : retourner autour d’un axe. **Rotation** : tourner autour d’un point. Elles conservent les longueurs, les angles et les aires.", "**Homothétie** de rapport $k$ : agrandir (si $k$ dépasse 1) ou réduire (si $k$ est entre 0 et 1). Longueurs multipliées par $k$, aires multipliées par $k^{2}$."], "attention": "Une symétrie retourne la figure ; une rotation la fait seulement tourner.", "amoi": [["Une translation change-t-elle la taille ?", "Non."], ["Homothétie de rapport 3 : un côté de 2 cm devient ?", "$2 \\times 3 = 6\\,\\mathrm{cm}$"]]}, {"n": 5, "titre": "Programmer une boucle avec Scratch", "figure": "hexagone", "decouvre": "On veut que le lutin de Scratch dessine le ==logo à 6 côtés== d’un tournoi, avec des côtés de 50 pas. Quel programme écrire ?", "methode": ["Je reconnais la figure : un hexagone régulier, 6 côtés égaux.", "À chaque coin, le lutin tourne de $360 \\div 6 = 60^{\\circ}$.", "Je répète 6 fois le même couple d’instructions : avancer de 50, tourner de 60°.", "Pour changer la taille, je change seulement le nombre de pas."], "solution": ["Le programme « **répéter 6 fois** : avancer de 50 pas, tourner de 60° » trace l’hexagone. Son périmètre est $6 \\times 50 = 300\\,\\text{pas}$."], "retiens": ["Une **boucle** « répéter $n$ fois » évite d’écrire $n$ fois les mêmes blocs.", "Pour un polygone régulier à $n$ côtés, le lutin tourne de $360 \\div n$ à chaque coin.", "Une **variable** garde une valeur qui change (un score). Une **condition** « si … alors … sinon » choisit entre deux actions."], "attention": "L’angle de rotation n’est pas l’angle intérieur : pour l’hexagone, on tourne de 60°, alors que l’angle intérieur mesure 120°.", "amoi": [["Pour un triangle équilatéral, de combien tourner ?", "$360 \\div 3 = 120^{\\circ}$"], ["Pour un octogone régulier ?", "$360 \\div 8 = 45^{\\circ}$"]]}], "mots": [["cylindre", "solide à deux bases en disques ; $V = \\pi \\times r^{2} \\times h$", "un seau"], ["cône", "solide à base en disque et un sommet ; $V = \\dfrac{\\pi \\times r^{2} \\times h}{3}$", "un cornet"], ["boule, sphère", "boule : le solide ; sphère : sa surface", "un ballon"], ["latitude, longitude", "angles qui repèrent un point de la Terre", "Tokyo : 35,7° N ; 139,7° E"], ["translation, symétrie, rotation", "glisser, retourner, tourner : même taille", "un sprite qui avance"], ["homothétie", "agrandir ou réduire avec un rapport $k$", "un sprite × 2"], ["boucle", "bloc qui répète des instructions", "répéter 6 fois"]], "source": "Données : Lois du jeu de l’IFAB (ballon de taille 5). Les situations (seau, cornet, jeu vidéo) sont inventées."}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 10, "slug": "espace-transformations", "court": "Espace"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
@@ -822,7 +868,7 @@ FIGURES.hexagone = { place: "methode", creer: () => espLigne(polygoneSVG(6)) };
   const app = document.getElementById("app");
   const tete = el("section", "entete-page");
   tete.appendChild(el("span", "pastille", "Cours · 3e Prépa-Métiers · Chapitre " + CHAP.n));
-  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous));
+  tete.appendChild(el("h1", null, D.chapitre)); if (D.sous) tete.appendChild(el("p", null, D.sous)); tete.appendChild(boutonManuel(CHAP.n, "📘 Voir ce chapitre dans le manuel"));
   app.appendChild(tete);
 
   /* sommaire */

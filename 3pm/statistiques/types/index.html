@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pxVwkgs5oYgNpN9FHGaCUAXnrg6tT1dwD4R1bHpXGA4='; style-src 'self' 'sha256-LMtpzY8SlXWFnYbNxs6d4vk1bmwP7zRzLvPog/CJqXE='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jKqGD50RLGVanituv0pW+mYt4U9abB9VtpjoXCPg9kM='; style-src 'self' 'sha256-26ANNUEexoZ8jk5dtzzJXIWXwTI/6fyRUjneY5YbGwg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Questions types · Statistiques</title>
 <!--
-  Projet : Réviser  ·  Version : 1.3.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.4.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -315,6 +315,18 @@ main div, main section, main article, main li, main p, main details { min-width:
 .mf-multi { text-align: left; }
 .mf-ligne { display: block; white-space: nowrap; }
 .mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -322,6 +334,7 @@ main div, main section, main article, main li, main p, main details { min-width:
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
 <script type="application/json" id="donnees">{"version": 1, "types": [{"titre": "Calculer une moyenne", "enonce": "Les 10 premières saisons des Simpson comptent 13, 22, 24, 22, 22, 25, 25, 25, 25 et 23 épisodes. Calculer le nombre moyen d’épisodes par saison.", "pense": "Moyenne : j’additionne toutes les valeurs, puis je divise par leur nombre.", "modele": "Somme : 13 + 22 + 24 + 22 + 22 + 25 + 25 + 25 + 25 + 23 = 226. Je divise par 10 : 226 ÷ 10 = 22,6. Les 10 premières saisons comptent en moyenne 22,6 épisodes.", "mots": ["somme", "divisé par le nombre de valeurs", "en moyenne"], "piege": "On divise par le nombre de valeurs (10), pas par le total. N’oublie pas l’unité."}, {"titre": "Calculer une moyenne pondérée", "enonce": "Un élève a 10 (coefficient 1) et 16 (coefficient 2). Calculer sa moyenne.", "pense": "Chaque note compte selon son coefficient : je multiplie, j’additionne, je divise par la somme des coefficients.", "modele": "(10 × 1 + 16 × 2) ÷ (1 + 2) = 42 ÷ 3 = 14. Sa moyenne est 14.", "mots": ["coefficient", "somme des coefficients", "moyenne pondérée"], "piege": "On divise par la somme des coefficients (3), pas par le nombre de notes (2)."}, {"titre": "Déterminer une médiane et une étendue", "enonce": "Durées, en minutes, de 7 films : 149 ; 134 ; 181 ; 124 ; 143 ; 130 ; 135. Calculer la médiane et l’étendue.", "pense": "Je range d’abord. Effectif impair : la médiane est la valeur du milieu.", "modele": "Je range : 124 ; 130 ; 134 ; 135 ; 143 ; 149 ; 181. Il y a 7 valeurs : la médiane est la 4e, soit 135 min. Étendue : 181 − 124 = 57 min.", "mots": ["je range", "valeur du milieu", "plus grande moins plus petite"], "piege": "Il faut ranger avant de chercher la médiane. Penser à l’unité."}, {"titre": "Médiane d’une série d’effectif pair", "enonce": "Scores de 8 parties : 46 ; 52 ; 38 ; 61 ; 49 ; 55 ; 40 ; 58. Calculer la médiane.", "pense": "Effectif pair : deux valeurs au milieu, je fais leur moyenne.", "modele": "Je range : 38 ; 40 ; 46 ; 49 ; 52 ; 55 ; 58 ; 61. Il y a 8 valeurs : la médiane est entre la 4e et la 5e. (49 + 52) ÷ 2 = 50,5.", "mots": ["je range", "entre la 4e et la 5e", "moyenne des deux valeurs du milieu"], "piege": "La médiane d’un effectif pair n’est pas forcément une valeur de la série."}, {"titre": "Interpréter l’écart entre moyenne et médiane", "enonce": "Top 10 de 2025 : la moyenne est 3,54 millions d’entrées et la médiane 2,96. Pourquoi la moyenne est-elle plus grande ?", "pense": "Je cherche les valeurs extrêmes qui tirent la moyenne.", "modele": "Les films de tête (6,18 ; 5,10 ; 4,58) ont beaucoup plus d’entrées que les autres : ils tirent la moyenne vers le haut. La médiane n’est pas influencée par ces valeurs extrêmes.", "mots": ["tire la moyenne vers le haut", "valeurs extrêmes", "la médiane"], "piege": "Ne pas écrire seulement « parce qu’elle est plus grande » : cite les valeurs qui expliquent l’écart."}, {"titre": "Lire et comparer un diagramme", "enonce": "Le diagramme donne les entrées au cinéma mois par mois, en 2024 et en 2025. Quel est le meilleur mois de 2025 ? Quels mois dépassent 2024 ?", "pense": "Je lis le titre, l’unité et la légende. Puis je compare les barres deux par deux.", "modele": "Décembre 2025 a la barre la plus haute : 20,73 millions d’entrées. Seuls janvier et décembre 2025 dépassent les barres de 2024.", "mots": ["la barre la plus haute", "millions d’entrées", "dépasse"], "piege": "Donner la valeur avec son unité. Regarder si l’axe vertical commence à 0."}, {"titre": "Calculer une fréquence en pourcentage", "enonce": "Sur 36 saisons, 21 comptent 22 épisodes. Calculer la fréquence de ces saisons, en pourcentage.", "pense": "Fréquence : effectif divisé par effectif total, puis × 100.", "modele": "21 ÷ 36 × 100 ≈ 58,3. Environ 58,3 % des saisons comptent 22 épisodes.", "mots": ["effectif", "effectif total", "en pourcentage"], "piege": "On divise par l’effectif total (36), pas par le nombre de valeurs différentes."}, {"titre": "Écrire une formule de tableur", "enonce": "Les 36 valeurs sont dans les cellules B2 à B37. Quelle formule donne le nombre de saisons de 22 épisodes ? Et la moyenne ?", "pense": "Une formule commence par =. Je donne la plage complète B2:B37.", "modele": "=NB.SI(B2:B37;22) donne 21. =MOYENNE(B2:B37) donne la moyenne, environ 21,94.", "mots": ["=NB.SI", "=MOYENNE", "la plage B2:B37"], "piege": "La plage doit contenir toutes les valeurs, et seulement elles. N’oublie pas le signe =."}], "problemes": [{"titre": "36 saisons des Simpson", "source": "Source : Wikipédia, liste des épisodes des Simpson (2026).", "intro": "Les ==36 premières saisons== des Simpson comptent ==790 épisodes== en tout. La plus courte en compte 13, la plus longue 25. 8 saisons comptent 23 épisodes ou plus.", "pouce": "Moyenne : 790 ÷ 36. Étendue : 25 − 13. Fréquence : 8 ÷ 36 × 100. Épisode 800 : 800 − 790.", "questions": [["a.", "Calculer le nombre moyen d’épisodes par saison, au centième.", "790 ÷ 36 ≈ 21,94 épisodes."], ["b.", "Calculer l’étendue de la série.", "25 − 13 = 12 épisodes."], ["c.", "Quelle est la fréquence des saisons de 23 épisodes ou plus, en % au dixième ?", "8 ÷ 36 × 100 ≈ 22,2 %."], ["d.", "Le 800e épisode a été diffusé pendant la saison 37. Quel est son numéro dans cette saison ?", "800 − 790 = 10 : c’est le 10e épisode."]]}, {"titre": "Une année de cinéma", "source": "Source : CNC (2025, estimations).", "intro": "Entrées au cinéma en France en 2025, en millions : janvier 13,83 ; février 14,30 ; mars 12,72 ; avril 11,83 ; mai 11,23 ; juin 11,37 ; juillet 14,29 ; août 9,94 ; septembre 9,46 ; octobre 12,84 ; novembre 14,12 ; décembre 20,73. En 2024, il y avait eu ==181,54 millions== d’entrées en tout.", "pouce": "Total : additionne les 12 mois. Médiane : range, puis 6e et 7e valeurs. Évolution : (2025 − 2024) ÷ 2024 × 100.", "questions": [["a.", "Calculer le total des entrées de 2025.", "156,66 millions."], ["b.", "Calculer la moyenne mensuelle, au centième.", "156,66 ÷ 12 ≈ 13,06 millions."], ["c.", "Calculer la médiane des 12 mois.", "Valeurs rangées : 6e valeur 12,72 et 7e valeur 12,84. (12,72 + 12,84) ÷ 2 = 12,78 millions."], ["d.", "Calculer le taux d’évolution entre 2024 et 2025, au dixième.", "$\\dfrac{156{,}66-181{,}54}{181{,}54}\\times 100\\approx -13{,}7\\,\\%$ : les entrées baissent d’environ 13,7 %."], ["e.", "Pourquoi la moyenne est-elle plus grande que la médiane ?", "Décembre (20,73) est beaucoup plus haut que les autres mois : il tire la moyenne vers le haut."]]}, {"titre": "Le top 10 de l’année", "source": "Source : CNC, données Comscore (2025).", "intro": "Entrées en France, en millions, des 10 films les plus vus de 2025 : Zootopie 2 : 6,18 ; Lilo & Stitch : 5,10 ; Avatar : De feu et de cendres : 4,58 ; F1 le film : 3,31 ; Jurassic World : Renaissance : 2,97 ; God save the Tuche : 2,95 ; Minecraft, le film : 2,66 ; Mufasa : Le roi lion : 2,64 ; Dragons : 2,55 ; Mission : Impossible – The Final Reckoning : 2,46.", "pouce": "Total 35,40 ; moyenne 35,40 ÷ 10 ; médiane : entre la 5e et la 6e valeur ; étendue 6,18 − 2,46 ; part 6,18 ÷ 35,40 × 100.", "questions": [["1.", "Calculer le nombre moyen d’entrées de ces 10 films.", "35,40 ÷ 10 = 3,54 millions."], ["2.", "Déterminer la médiane de la série.", "(2,95 + 2,97) ÷ 2 = 2,96 millions."], ["3.", "Calculer l’étendue de la série.", "6,18 − 2,46 = 3,72 millions."], ["4.", "Quelle part des entrées du top 10 le film n° 1 représente-t-il ? En pourcentage, arrondi au dixième.", "6,18 ÷ 35,40 × 100 ≈ 17,5 %."], ["5.", "Un journaliste écrit : « En moyenne, un film du top 10 fait 3,5 millions d’entrées. » Expliquer pourquoi la médiane décrit mieux un film « typique ».", "La moyenne est tirée vers le haut par les trois films de tête (6,18 ; 5,10 ; 4,58) ; 7 films sur 10 font moins de 3,54 millions. La médiane (2,96) n’est pas influencée par ces valeurs extrêmes."]]}]}</script>
 <script src="../../../katex/katex.min.js"></script>
+
 <script>"use strict";
 const CHAP = {"n": 6, "slug": "statistiques", "court": "Statistiques"};
 /*
@@ -505,7 +518,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
   if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
-  const API = { convertir, rendre, ajuster };
+  const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;
   if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
 })();
@@ -627,6 +640,39 @@ function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille
 
 /* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
 /* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
 function monterBarre(cle, titre, racine) {
   document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
