@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7C307UKZ2uSwCVdpM3dszjpP9Dozl4pIpQkuoePvWJc='; style-src 'self' 'sha256-Fz5+oCTMn57eIei/MdGPGFRopf8OLc1pcSYHQc1l2kY='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3IQ2uy4muI5HON50SGcGrtG1/S/+PBdQwhvlqGWlLcE='; style-src 'self' 'sha256-Fz5+oCTMn57eIei/MdGPGFRopf8OLc1pcSYHQc1l2kY='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="stylesheet" href="../../katex/katex.min.css">
 <link rel="icon" href="../../icon-192.png">
 <link rel="apple-touch-icon" href="../../icon-192.png">
 <title>Réviser · Fractions</title>
 <!--
-  Projet : Réviser  ·  Version : 1.5.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.5.1  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -509,7 +509,7 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
       e.appendChild(d);
     });
   }
-  /* Adapte les formules trop larges : 1) on réduit la taille (jusqu’à 62 %) ; 2) sinon le calcul passe sur plusieurs lignes, coupé seulement aux signes « = » ;
+  /* Adapte les formules trop larges : 1) on réduit la taille (jusqu’à 72 %) ; 2) sinon le calcul passe sur plusieurs lignes, coupé seulement aux signes « = » ;
      3) en dernier recours, la ligne défile dans son bloc. Refait quand la fenêtre change de taille. */
   function ajuster(racine) {
     if (typeof document === "undefined" || !racine) return;
@@ -517,13 +517,18 @@ function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
     l.forEach(e => { e.style.fontSize = ""; if (e._orig != null) { e.textContent = ""; e._orig.forEach(nd => e.appendChild(nd)); e._orig = null; e.classList.remove("mf-multi"); } });
     l.forEach(e => {
       if (!(e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0)) return;
-      e.style.fontSize = Math.max(0.55, (e.clientWidth / e.scrollWidth) * 0.97) * 100 + "%";
-      if (e.scrollWidth > e.clientWidth + 1) { e.style.fontSize = ""; empiler(e); e.querySelectorAll(".mf-ligne").forEach(d => { if (d.scrollWidth > d.clientWidth + 1 && d.clientWidth > 0) d.style.fontSize = Math.max(0.55, (d.clientWidth / d.scrollWidth) * 0.97) * 100 + "%"; }); }
+      e.style.fontSize = Math.max(0.72, (e.clientWidth / e.scrollWidth) * 0.97) * 100 + "%";
+      if (e.scrollWidth > e.clientWidth + 1) { e.style.fontSize = ""; empiler(e); e.querySelectorAll(".mf-ligne").forEach(d => { if (d.scrollWidth > d.clientWidth + 1 && d.clientWidth > 0) d.style.fontSize = Math.max(0.72, (d.clientWidth / d.scrollWidth) * 0.97) * 100 + "%"; }); }
     });
   }
   let minuterie = null;
   /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
-  if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => ajuster(document.body));
+  if (typeof document !== "undefined" && document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => ajuster(document.body));
+    /* Les polices KaTeX se chargent à la demande, parfois après « ready » : on remesure à chaque fin de chargement de police et après le chargement de la page */
+    if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => ajuster(document.body));
+    window.addEventListener("load", () => setTimeout(() => ajuster(document.body), 300));
+  }
   if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
   const API = { convertir, rendre, ajuster, MOTIF };
   if (typeof window !== "undefined") window.MathTex = API;

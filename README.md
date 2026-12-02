@@ -1,4 +1,4 @@
-# Réviser en maths (version 1.5.0)
+# Réviser en maths (version 1.5.1)
 
 Pages de révision pour la voie professionnelle. Aujourd’hui : **3PM · chapitre 1 · Nombres entiers et arithmétique** (diviseurs, nombres premiers, décomposition, fractions irréductibles, lots identiques).
 
@@ -32,3 +32,7 @@ Formules : fractions, puissances et racines sont rendues en LaTeX avec **KaTeX**
 - Couleurs employées avec parcimonie, sans changer le contenu : un même ton relie la lettre et la valeur qui la remplace (calcul littéral, fonctions), chaque produit d’un développement a sa couleur, l’hypoténuse (rouge brique) se distingue des côtés de l’angle droit (violet) dans Pythagore.
 - Calcul littéral : nouvelle figure à flèches colorées dans le cours (développer (x + 5)(x + 2)), arcs emboîtés sans chevauchement.
 - Fiches et cours : quelques formules clés colorées (même code de couleurs que les exemples).
+
+## Version 1.5.1 : pièges mis en avant
+- Fiches : les erreurs fréquentes passent en gras dans les encadrés « Attention » (par exemple « 1 n’est pas premier », « jamais en soustrayant ») ; six sections n’avaient aucun encadré, elles en ont un (signe devant une parenthèse, diviseur ou multiple, échelle, division par 3 des volumes, image et antécédent, calcul d’un pourcentage).
+- Formules : remesurées quand les polices KaTeX ont fini de charger ; un calcul trop large passe sur plusieurs lignes plus tôt, au lieu de rétrécir à l’excès ou d’être coupé.
