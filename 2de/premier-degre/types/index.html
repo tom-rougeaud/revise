@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D2240">
+<!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qx295F6KxDe+y4sSno6cOSGimW1E5VwFCKZtUTBe4/o='; style-src 'self' 'sha256-YKjKl074khn+eWLPYMuwcDlnyJsc16s8HySgt5OkeRg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="stylesheet" href="../../../katex/katex.min.css">
+<link rel="icon" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../icon-192.png">
+<title>Questions types · Équations</title>
+<!--
+  Projet : Réviser  ·  Version : 1.6.0  ·  Date : 01/12/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+-->
+<style>/*
+  Projet : Réviser (feuille de style commune)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Style des manuels : pastilles, cartes arrondies, exemples jaunes en pointillés, astuces vertes. Palette sobre, sans couleur vive.
+*/
+
+/* ===== SECTION : Polices du manuel (fichiers locaux ; « ../../../ » = chemin vers la racine du site, remplacé à la fabrication) ===== */
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../../polices/NunitoSans-400.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../../../polices/NunitoSans-400i.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../../polices/NunitoSans-600.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../../polices/NunitoSans-700.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("../../../polices/NunitoSans-800.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 800; font-display: swap; src: url("../../../polices/Outfit-800.woff2") format("woff2"); }
+
+/* ===== SECTION : Variables ===== */
+:root {
+  --fond: #F5F6FA; --carte: #ffffff; --encre: #1D2240; --doux: #545B7A; --trait: #CDD2E3;
+  --marine: #1D2240; --bleu: #1D5FC2; --bleu-clair: #E0EBFD; --formule: #EEF3FF; --formule-trait: #7d9fe3;
+  --jaune: #fff7e0; --jaune-trait: #d9a93c; --jaune-pastille: #f2c14e; --jaune-encre: #4a3500;
+  --vert: #1E7F45; --vert-clair: #DCF4E4; --orange: #B05200; --orange-clair: #FFE7D1;
+  --rouge: #C2332A; --rouge-clair: #FDE3E0; --accent: #1D5FC2; --accent-clair: #E0EBFD;
+  --rayon: 16px; --taille: 17px;
+}
+.p-fiche { --accent: #1D5FC2; --accent-clair: #E0EBFD; }
+.p-qcm { --accent: #08767C; --accent-clair: #D6F2F2; }
+.p-cours { --accent: #2B2D7C; --accent-clair: #E2E3F6; }
+.p-methodes { --accent: #B05200; --accent-clair: #FFE7D1; }
+.p-exemples { --accent: #1E7F45; --accent-clair: #DCF4E4; }
+.p-types { --accent: #AA2272; --accent-clair: #FBE0EF; }
+.p-glossaire { --accent: #8F5F00; --accent-clair: #FCEFD0; }
+.p-cartes { --accent: #B4234A; --accent-clair: #FCE2E8; }
+.p-auto { --accent: #0B6BA8; --accent-clair: #DDEFFB; }
+/* couleur du chapitre : une teinte par chapitre (ch1 = violet) ; les autres chapitres auront la leur */
+.ch1 { --chap: #5B3FA8; --chap-fonce: #36266F; --chap-clair: #EEE9FA; }
+
+/* ===== SECTION : Mise en page générale ===== */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--encre); font-family: "Nunito Sans", "Segoe UI", system-ui, Arial, sans-serif; font-size: var(--taille); line-height: 1.5; padding-bottom: env(safe-area-inset-bottom); }
+main { max-width: 960px; margin: 0 auto; padding: 14px 14px 40px; }
+h1, h2, h3 { font-family: "Outfit", "Nunito Sans", sans-serif; font-weight: 800; line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: 1.7em; letter-spacing: -.01em; }
+h2 { font-size: 1.25em; } h3 { font-size: 1.05em; }
+p { margin: 0 0 .7em; }
+a { color: var(--bleu); }
+.doux { color: var(--doux); font-size: .92em; }
+:focus-visible { outline: 3px solid #1d2240; outline-offset: 2px; border-radius: 6px; }
+.cache { position: absolute; left: -9999px; }
+
+/* ===== SECTION : Barre du haut et navigation ===== */
+.barre { position: sticky; top: 0; z-index: 20; background: var(--marine); color: #fff; padding: 8px 12px 0; padding-top: calc(8px + env(safe-area-inset-top)); }
+.barre .haut { flex-wrap: wrap; display: flex; align-items: center; gap: 8px; }
+.barre a, .barre button { color: #fff; text-decoration: none; }
+.barre .retour { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 12px; background: rgba(255,255,255,.12); font-weight: 700; }
+.barre .titre-barre { flex: 1; font-weight: 700; font-size: .95em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barre .taille { display: flex; gap: 6px; }
+.barre .taille button { min-width: 44px; min-height: 44px; border-radius: 12px; border: 0; background: rgba(255,255,255,.12); font-size: 1em; font-weight: 700; cursor: pointer; }
+.onglets { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.onglet { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; text-decoration: none; font-weight: 700; font-size: .9em; white-space: nowrap; }
+.onglet svg { width: 20px; height: 20px; }
+.onglet[aria-current="page"] { background: #fff; color: var(--accent); }
+.aller { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.aller .puce { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--trait); color: var(--encre); text-decoration: none; font-weight: 700; font-size: .92em; }
+.aller .puce svg { width: 20px; height: 20px; }
+.aller .puce[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ===== SECTION : Composants ===== */
+.carte { background: var(--carte); border: 1.5px solid var(--trait); border-radius: var(--rayon); padding: 16px; margin: 0 0 14px; }
+.pastille { display: inline-block; background: var(--bleu); color: #fff; border-radius: 999px; padding: 3px 12px; font-size: .78em; font-weight: 700; font-style: italic; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn.clair { background: #fff; color: var(--encre); border: 1.5px solid var(--trait); }
+.btn[disabled] { opacity: .45; cursor: default; }
+.ligne { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+.entete-page { background: var(--chap, var(--accent)); border-radius: 24px; padding: 18px 18px 8px; margin: 0 0 16px; color: #fff; box-shadow: 0 6px 0 var(--chap-fonce, rgba(0,0,0,.2)); }
+.entete-page h1 { color: #fff; margin: 8px 0 4px; }
+.entete-page p { color: #fff; opacity: .95; }
+.entete-page .pastille { background: #fff; color: var(--chap-fonce, var(--accent)); }
+mark.hl { background: #ffe9a8; color: inherit; padding: 0 3px; border-radius: 4px; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .15em; line-height: 1.15; font-size: .95em; }
+.frac > span:first-child { border-bottom: 1.6px solid currentColor; padding: 0 .3em; }
+.frac > span:last-child { padding: 0 .3em; }
+.formule { background: var(--formule); border: 1.5px solid var(--formule-trait); border-radius: 12px; padding: 10px 14px; font-size: 1.12em; font-weight: 600; display: inline-block; max-width: 100%; }
+.numero { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: .85em; flex: none; }
+
+/* exemples jaunes en pointillés */
+.exemples { background: var(--jaune); border: 2px dashed var(--jaune-trait); border-radius: 14px; padding: 10px 14px 6px; }
+.exemples .etiquette { display: inline-block; background: var(--jaune-pastille); color: var(--jaune-encre); border-radius: 999px; padding: 1px 10px; font-size: .7em; font-weight: 800; letter-spacing: .06em; margin-bottom: 6px; }
+.exemples .ex { display: flex; gap: 10px; margin: 0 0 8px; }
+.exemples .ex > div { flex: 1; min-width: 0; }
+.exemples .numero { background: var(--jaune-pastille); color: var(--jaune-encre); width: 24px; height: 24px; font-size: .78em; }
+
+/* astuce verte et attention orange */
+.astuce { background: var(--vert-clair); border: 1.5px solid var(--vert); border-radius: 14px; padding: 12px 14px; }
+.astuce h3 { color: #1b5a40; }
+.attention { background: var(--orange-clair); border: 1.5px solid var(--orange); border-radius: 14px; padding: 10px 14px; margin: 0 0 12px; }
+.attention b:first-child { color: var(--orange); }
+.retiens { background: var(--accent-clair); border-left: 6px solid var(--accent); border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; }
+
+/* tableaux */
+.tableau-defile { overflow-x: auto; margin: 0 0 12px; }
+table.tab { border-collapse: collapse; width: 100%; background: #fff; }
+table.tab th, table.tab td { border: 1.5px solid #9bc9b0; padding: 8px 10px; text-align: center; }
+table.tab th { background: var(--vert); color: #fff; font-weight: 700; }
+table.tab td.g, table.tab th.g { text-align: left; }
+
+/* étapes numérotées */
+.etapes { list-style: none; margin: 0 0 12px; padding: 0; counter-reset: e; }
+.etapes li { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 8px; background: #fff; border: 1.5px solid var(--trait); border-radius: 12px; padding: 10px 12px; }
+.etapes li > div { flex: 1; min-width: 0; }
+.etapes .t { font-weight: 700; margin: 0; }
+.etapes .c { margin: 2px 0 0; color: var(--encre); overflow-wrap: anywhere; }
+
+/* tuiles de l’accueil */
+.tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.tuile { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 150px; padding: 14px; border-radius: 22px; background: var(--accent); border: 0; color: #fff; text-decoration: none; overflow: hidden; box-shadow: 0 5px 0 rgba(0,0,0,.22); transition: transform .15s, box-shadow .15s; }
+.tuile::after { content: ""; position: absolute; right: -26px; top: -26px; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.14); }
+.tuile:hover, .tuile:focus-visible { transform: translateY(-3px) rotate(-.6deg); box-shadow: 0 8px 0 rgba(0,0,0,.22); }
+.tuile .icone { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 15px; background: rgba(255,255,255,.22); color: #fff; display: flex; align-items: center; justify-content: center; }
+.tuile .icone svg { width: 28px; height: 28px; }
+.tuile h2 { margin: 6px 0 0; font-size: 1.1em; color: #fff; }
+.tuile p { margin: 0; color: #fff; font-size: .86em; line-height: 1.3; }
+.tuile .pied { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: .82em; font-weight: 800; color: #fff; }
+.tuile .etat { background: #fff; color: var(--accent); border-radius: 999px; padding: 2px 9px; }
+.bientot { opacity: .6; pointer-events: none; }
+
+/* QCM */
+.progression { height: 10px; background: #dfe4f3; border-radius: 999px; overflow: hidden; margin: 0 0 12px; }
+.progression > div { height: 100%; background: var(--accent); transition: width .25s; }
+.choix { display: grid; gap: 10px; margin: 12px 0; }
+.choix button { text-align: left; min-height: 52px; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--trait); background: #fff; font: inherit; color: var(--encre); cursor: pointer; display: flex; gap: 10px; align-items: center; }
+.choix button .lettre { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-clair); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+.choix button.juste { border-color: var(--vert); background: var(--vert-clair); }
+.choix button.faux { border-color: var(--rouge); background: var(--rouge-clair); }
+.choix button[disabled] { cursor: default; }
+.retour-qcm { border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; font-weight: 600; }
+.retour-qcm.juste { background: var(--vert-clair); border: 1.5px solid var(--vert); }
+.retour-qcm.faux { background: var(--rouge-clair); border: 1.5px solid var(--rouge); }
+.gros { font-size: 2.4em; font-weight: 800; color: var(--accent); margin: 0; }
+.barre-theme { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.barre-theme button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--trait); background: #fff; font: inherit; font-weight: 700; color: var(--encre); cursor: pointer; }
+.barre-theme button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* champs */
+input[type="number"], input[type="text"] { min-height: 48px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--trait); font: inherit; max-width: 100%; }
+.mini { width: 7.5em; max-width: 100%; min-width: 0; }
+
+/* arbre de décomposition (SVG) */
+.arbre { max-width: 100%; height: auto; }
+.arbre .noeud { fill: var(--accent-clair); stroke: var(--accent); stroke-width: 1.5; }
+.arbre .premier { fill: var(--accent); }
+.arbre text { font-family: inherit; font-weight: 700; font-size: 15px; text-anchor: middle; fill: var(--encre); }
+.arbre .premier-t { fill: #fff; }
+.arbre line { stroke: var(--accent); stroke-width: 1.8; }
+
+/* flèches de développement (SVG) : une couleur par produit, le texte reprend le ton de sa flèche */
+.fl { max-width: 100%; height: auto; }
+.fl text { font-family: inherit; font-weight: 800; font-size: 20px; text-anchor: middle; fill: var(--encre); }
+.fl path { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.fl .pA { stroke: #7438C0; } .fl .pB { stroke: #B05200; } .fl .pC { stroke: #0E7C86; } .fl .pR { stroke: #B4332A; }
+.fl .tA { fill: #7438C0; } .fl .tB { fill: #B05200; } .fl .tC { fill: #0E7C86; } .fl .tR { fill: #B4332A; }
+
+/* sommaire du cours */
+.sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.sommaire a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: #fff; border: 1.5px solid var(--trait); color: var(--encre); text-decoration: none; font-weight: 700; font-size: .9em; }
+
+/* détails pliables */
+details.solution { margin: 0 0 12px; }
+details.solution > summary { cursor: pointer; list-style: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 14px; background: #fff; border: 1.5px solid var(--trait); font-weight: 700; }
+details.solution[open] > summary { background: var(--accent); color: #fff; border-color: var(--accent); }
+details.solution > .contenu { margin-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 520px) { h1 { font-size: 1.45em; } .barre .titre-barre { display: none; } .barre .haut { justify-content: space-between; } }
+
+/* ===== SECTION : Impression (fiche A4) ===== */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; font-size: 11pt; }
+  .barre, .aller, .sans-impression { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .carte, .exemples, .astuce, .attention { break-inside: avoid; }
+  .saut { break-before: page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ===== SECTION : Fiche de révision (modèle « pourcentages ») ===== */
+.fiche-tete { display: flex; flex-wrap: wrap; gap: 14px; background: var(--bleu-clair); border-radius: 24px; padding: 18px; margin: 0 0 16px; align-items: flex-start; }
+.fiche-tete > div:first-child { flex: 1 1 320px; }
+.fiche-tete h1 { margin: 8px 0 4px; }
+.legende { background: #fff; border: 1.5px solid var(--formule-trait); border-radius: 14px; padding: 8px 12px; font-size: .85em; }
+.legende b { color: var(--bleu); text-transform: uppercase; font-size: .78em; letter-spacing: .06em; display: block; }
+.fiche-section { background: #fff; border: 1.5px solid var(--trait); border-left: 10px solid var(--bleu); border-radius: 20px; padding: 14px; margin: 0 0 18px; }
+.fiche-section.orange { border-left-color: var(--orange); }
+.fiche-titre { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
+.fiche-titre .lettre { width: 32px; height: 32px; border-radius: 50%; background: var(--bleu); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+.orange .fiche-titre .lettre { background: var(--orange); }
+.fiche-titre h2 { margin: 0; font-style: italic; }
+.fiche-titre .doux { margin-left: 4px; }
+.fiche-carte { background: #f4f6fc; border-radius: 16px; padding: 12px; margin: 0 0 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.fiche-carte h3 { grid-column: 1 / -1; margin: 0; font-style: italic; display: flex; align-items: center; gap: 8px; }
+.fiche-carte .formules { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.orange .fiche-carte .numero { background: var(--orange); }
+.fiche-section .numero { background: var(--bleu); }
+.etapes-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.etapes-4 > div { display: flex; gap: 8px; background: #fff; border: 1.5px solid #e6b98a; border-radius: 12px; padding: 8px; font-size: .88em; }
+.etapes-4 .numero { background: var(--orange); width: 24px; height: 24px; font-size: .78em; }
+.verifie { background: var(--orange-clair); border: 1.5px solid #e6b98a; border-radius: 12px; padding: 8px 12px; margin: 0 0 12px; }
+.pied-fiche { display: flex; justify-content: space-between; color: var(--doux); font-size: .82em; margin-top: 8px; }
+@media (max-width: 640px) { .fiche-carte { grid-template-columns: 1fr; } .etapes-4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media print { .fiche-carte { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .etapes-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .fiche-section { border-width: 1.5px; border-left-width: 8px; } }
+
+/* ===== SECTION : Cours (grille des nombres premiers, mots) ===== */
+.crible { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 460px; margin: 0 0 6px; }
+.crible span { text-align: center; padding: 6px 0; border-radius: 8px; background: #fff; border: 1.5px solid var(--trait); font-weight: 600; font-size: .9em; }
+.crible .pr { background: var(--accent); border-color: var(--accent); color: #fff; }
+.crible .un { text-decoration: line-through; color: var(--doux); background: #eee; }
+dl.mots { grid-template-columns: minmax(0, 1fr); }
+dl.mots dt, dl.mots dd { min-width: 0; overflow-wrap: anywhere; }
+dl.mots dt { font-weight: 800; margin-top: 10px; color: var(--accent); }
+dl.mots dd { margin: 2px 0 0; }
+
+/* ===== SECTION : Accueil du site, fenêtres et niveaux ===== */
+dialog { border: 3px solid var(--encre); border-radius: 18px; max-width: 92vw; width: 460px; padding: 18px; color: var(--encre); }
+dialog::backdrop { background: rgba(29, 34, 64, .6); }
+svg.schema { max-width: 100%; height: auto; }
+.niveau { border-left: 8px solid var(--nv, var(--accent)); }
+.niveau h2 { color: var(--nv, var(--accent)); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.niveau .etiquette-n { font-size: .75em; font-weight: 800; padding: 1px 10px; border: 2px solid currentColor; border-radius: 999px; }
+.niveau { --nv: #9A5B00; }
+.niveau.bientot-n { --nv: var(--doux); }
+.visionneuse { margin: 12px 0 0; }
+.essai { background: var(--accent-clair); border-radius: 16px; padding: 12px 14px; margin: 12px 0 0; }
+.essai label { max-width: 100%; flex-wrap: wrap; display: inline-flex; align-items: center; gap: 8px; margin: 0 8px 8px 0; font-weight: 700; }
+.recette li { margin: 0 0 6px; }
+.redaction li { margin: 0 0 8px; }
+
+/* ===== SECTION : Thème du chapitre (fond ludique, barre) ===== */
+/* Fond : petits signes de maths très pâles, teintés par la couleur du chapitre (image intégrée, aucune ressource distante) */
+body.ch1 { background-color: var(--chap-clair);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='%235B3FA8' fill-opacity='.10' font-family='Arial' font-weight='700' font-size='30'%3E%3Ctext x='14' y='42'%3E%C3%97%3C/text%3E%3Ctext x='110' y='34'%3E%C3%B7%3C/text%3E%3Ctext x='60' y='100'%3E7%3C/text%3E%3Ctext x='140' y='110'%3E=%3C/text%3E%3Ctext x='18' y='150'%3E2%3C/text%3E%3Ctext x='96' y='164'%3E%2B%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+.ch1 .barre { background: var(--chap-fonce); }
+
+/* ===== SECTION : Glossaire ===== */
+.mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; margin: 0 0 16px; }
+.mot { background: #fff; border: 2px solid var(--accent); border-radius: 20px; padding: 0 0 12px; overflow: hidden; box-shadow: 0 4px 0 rgba(0,0,0,.12); }
+.mot h2 { margin: 0 0 8px; padding: 10px 14px; background: var(--accent); color: #fff; font-size: 1.05em; }
+.mot p { margin: 0 14px 8px; }
+.mot .visuel { margin: 0 14px 8px; padding: 8px 10px; border-radius: 12px; background: var(--accent-clair); color: var(--encre); font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.mot .exemple { margin: 0 14px; color: var(--doux); font-size: .95em; }
+
+/* ===== SECTION : Cartes flash ===== */
+.reglage { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.reglage button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--accent); background: #fff; color: var(--accent); font: inherit; font-weight: 800; cursor: pointer; }
+.reglage button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.carte-flash { display: block; width: 100%; min-height: 220px; padding: 20px; border-radius: 24px; border: 0; background: var(--accent); color: #fff; font: inherit; text-align: center; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.22); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.carte-flash.verso { background: #fff; color: var(--encre); border: 3px solid var(--accent); }
+.carte-flash .cat { font-size: .8em; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+.carte-flash .texte { font-family: "Outfit", "Nunito Sans", sans-serif; font-weight: 800; font-size: 1.35em; line-height: 1.3; overflow-wrap: anywhere; }
+.carte-flash .astuce-flip { font-size: .85em; opacity: .85; }
+.carte-flash.verso .texte { font-family: "Nunito Sans", sans-serif; font-weight: 700; font-size: 1.15em; }
+.reponses { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 14px 0; }
+.btn.vert { background: var(--vert); } .btn.orange { background: var(--orange); }
+.jauge { height: 12px; background: #fff; border: 2px solid var(--accent); border-radius: 999px; overflow: hidden; margin: 0 0 6px; }
+.jauge > div { height: 100%; background: var(--accent); transition: width .25s; }
+
+/* ===== SECTION : Automatismes chronométrés ===== */
+.chrono { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 800; margin: 0 0 10px; }
+.chrono .temps { font-family: "Outfit", sans-serif; font-size: 1.8em; color: var(--accent); min-width: 3.2em; }
+.chrono .temps.urgent { color: var(--rouge); }
+.question-auto { font-size: 1.3em; font-weight: 700; margin: 0 0 12px; }
+.saisie { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+.saisie input { font-size: 1.3em; width: 8em; text-align: center; }
+.duree { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.duree button { min-height: 48px; padding: 0 18px; border-radius: 14px; border: 2px solid var(--accent); background: #fff; color: var(--accent); font: inherit; font-weight: 800; cursor: pointer; }
+.duree button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .tuile, .jauge > div, .progression > div { transition: none; } .tuile:hover { transform: none; } }
+
+/* ===== SECTION : Choix du chapitre (accueil) ===== */
+.chapitres { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; margin: 10px 0 4px; }
+.chap { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 112px; padding: 12px; border-radius: 20px; background: var(--c); color: #fff; text-decoration: none; overflow: hidden; box-shadow: 0 5px 0 rgba(0,0,0,.24); transition: transform .15s; }
+.chap::after { content: ""; position: absolute; right: -22px; top: -22px; width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,.14); }
+a.chap:hover, a.chap:focus-visible { transform: translateY(-3px) rotate(-.6deg); }
+.chap-n { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--c); font-family: "Outfit", sans-serif; font-weight: 800; }
+.chap-nom { position: relative; z-index: 1; font-weight: 800; line-height: 1.25; font-size: .95em; overflow-wrap: anywhere; }
+.bientot-ch { opacity: .8; box-shadow: none; cursor: default; }
+.chap-bientot { position: relative; z-index: 1; font-size: .75em; font-weight: 700; opacity: .95; }
+/* une teinte par chapitre (fond, barre, bandeau) : ch1 est défini plus haut ; les chapitres suivants prennent leur classe ici */
+.ch2 { --chap: #1D5FC2; --chap-fonce: #10397A; --chap-clair: #E6EEFB; }
+.ch3 { --chap: #0E7C86; --chap-fonce: #08494F; --chap-clair: #E1F3F4; }
+.ch4 { --chap: #1E7F45; --chap-fonce: #115028; --chap-clair: #E3F4E9; }
+.ch5 { --chap: #8F6B00; --chap-fonce: #574000; --chap-clair: #F8F0D8; }
+.ch6 { --chap: #B05200; --chap-fonce: #6B3200; --chap-clair: #FBEBDC; }
+.ch7 { --chap: #B4332A; --chap-fonce: #72201A; --chap-clair: #FBE6E4; }
+.ch8 { --chap: #A8286E; --chap-fonce: #691845; --chap-clair: #F9E3EF; }
+.ch9 { --chap: #3F4BA8; --chap-fonce: #262E6B; --chap-clair: #E6E8F8; }
+.ch10 { --chap: #44607A; --chap-fonce: #283A4A; --chap-clair: #E5EBF1; }
+@media (prefers-reduced-motion: reduce) { .chap { transition: none; } a.chap:hover { transform: none; } }
+
+/* ===== SECTION : Formules et calculs : jamais coupés en fin de ligne ===== */
+/* Un calcul reste d’un seul bloc ; s’il est plus large que l’écran, il défile dans son cadre (la page ne déborde pas) */
+.mf { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; white-space: nowrap; padding: .12em 0; }
+/* Les blocs peuvent rétrécir : un long calcul défile dans son cadre au lieu d’élargir la page */
+main div, main section, main article, main li, main p, main details { min-width: 0; }
+/* Calcul trop large : plusieurs lignes, coupées seulement avant « = » ou « ≈ » (jamais à l’intérieur d’une étape) */
+.mf-multi { text-align: left; }
+.mf-ligne { display: block; white-space: nowrap; }
+.mf-suite { padding-left: 1.4em; }
+
+/* Bouton vers le manuel de 3e */
+.btn-manuel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 999px; background: var(--chap, var(--marine)); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-manuel:focus-visible { outline: 3px solid var(--encre, #1D2240); outline-offset: 2px; }
+
+/* QR code en plein écran (projection au tableau) */
+.btn-qr { margin-left: 8px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.qr-plein { position: fixed; inset: 0; z-index: 300; background: rgba(29,34,64,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qr-carte { background: #fff; color: #1D2240; border-radius: 24px; padding: 18px; text-align: center; max-width: 96vw; max-height: 96vh; overflow: auto; }
+.qr-carte h2 { margin: 0 0 10px; font-size: 1.05em; }
+.qr-svg svg { display: block; margin: 0 auto; width: min(80vmin, 640px); height: min(80vmin, 640px); }
+.qr-url { margin: 10px 0; font-weight: 800; word-break: break-all; }
+
+/* très petits écrans (moins de 300 px) : rien ne doit déborder */
+main, .carte, .essai, li, td, th { min-width: 0; }
+.carte b, .carte strong, .carte li, .carte p { overflow-wrap: anywhere; }
+.legende, .legende * { overflow-wrap: anywhere; }
+@media (max-width: 300px) { .crible span { font-size: .68em; padding: 6px 0; } .barre .titre-barre { flex-basis: 100%; order: 3; } }
+.etapes-4 > *, .etapes-4 div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 300px) { .etapes-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ===== SECTION : Thème des chapitres de 2de (classes ch11 à ch18 ; fond et barre teintés comme le chapitre 1 de 3PM) ===== */
+.ch11 { --chap: #2F6F9F; --chap-fonce: #1D4563; --chap-clair: #E6EEF3; }
+.ch12 { --chap: #B05200; --chap-fonce: #6D3300; --chap-clair: #F6EAE0; }
+.ch13 { --chap: #0E7C86; --chap-fonce: #094D53; --chap-clair: #E2EFF0; }
+.ch14 { --chap: #1E7F45; --chap-fonce: #134F2B; --chap-clair: #E4F0E9; }
+.ch15 { --chap: #8F6B00; --chap-fonce: #594200; --chap-clair: #F2EDE0; }
+.ch16 { --chap: #B4332A; --chap-fonce: #70201A; --chap-clair: #F6E7E5; }
+.ch17 { --chap: #A8286E; --chap-fonce: #681944; --chap-clair: #F5E5EE; }
+.ch18 { --chap: #5B3FA8; --chap-fonce: #382768; --chap-clair: #EBE8F5; }
+body.nv-2de { background-color: var(--chap-clair); }
+.nv-2de .barre { background: var(--chap-fonce); }
+.btn-manuel { margin-right: 8px; }
+article.mot p.formule { max-width: calc(100% - 28px); box-sizing: border-box; }
+</style>
+</head>
+<body>
+<main id="app"><noscript><p>Cette page a besoin de JavaScript.</p></noscript></main>
+<!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
+<script type="application/json" id="donnees">{"version": 1, "types": [{"titre": "Résoudre une équation $ax + b = c$", "enonce": "Résoudre $6x + 14 = 74$.", "pense": "Je retire $b$, puis je divise par $a$.", "modele": "$6x + 14 = 74$ ; je retire 14 des deux côtés : $6x = 74 - 14 = 60$ ; je divise par 6 : $x = 60 \\div 6 = 10$. Je vérifie : $6 \\times 10 + 14 = 74$ ✓", "mots": ["je retire", "je divise", "je vérifie"], "piege": "Retirer 14 **avant** de diviser. Diviser 74 par 6 directement est faux."}, {"titre": "Résoudre une équation $ax - b = c$", "enonce": "Résoudre $5x - 12 = 33$.", "pense": "Avec « − b », j’**ajoute** $b$ des deux côtés.", "modele": "$5x - 12 = 33$ ; j’ajoute 12 des deux côtés : $5x = 33 + 12 = 45$ ; je divise par 5 : $x = 45 \\div 5 = 9$.", "mots": ["j’ajoute", "je divise", "des deux côtés"], "piege": "Avec un signe moins, on **ajoute** : retirer 12 donnerait $5x = 21$, ce qui est faux."}, {"titre": "Mettre une situation en équation", "enonce": "Une salle de sport demande une carte de 15 € puis 4 € la séance. Une cliente a payé 63 €. Combien de séances a-t-elle faites ?", "pense": "J’écris d’abord ce que représente $x$, puis j’écris l’équation.", "modele": "Soit $x$ le nombre de séances. Le prix payé est $4x + 15$, donc $4x + 15 = 63$. Je retire 15 : $4x = 48$. Je divise par 4 : $x = 12$. La cliente a fait **12 séances**.", "mots": ["soit $x$", "le prix payé est", "donc", "elle a fait"], "piege": "La carte (15 €) se paie **une seule fois** : elle ne se multiplie pas par $x$."}, {"titre": "Trouver quand deux tarifs sont égaux", "enonce": "Le tarif A coûte $6x + 12$ euros et le tarif B coûte $9x$ euros pour $x$ articles. Pour quel nombre d’articles les prix sont-ils égaux ?", "pense": "J’écris l’égalité des deux prix, puis je regroupe les $x$.", "modele": "Les prix sont égaux si $6x + 12 = 9x$. Je regroupe les $x$ : $12 = 9x - 6x = 3x$. Je divise par 3 : $x = 4$. Pour **4 articles**, les deux tarifs coûtent $9 \\times 4 = 36\\,\\text{€}$.", "mots": ["les prix sont égaux si", "je regroupe", "pour 4 articles"], "piege": "Regrouper en **soustrayant** : $9x - 6x = 3x$, et non $9x + 6x$."}, {"titre": "Choisir le tarif le moins cher", "enonce": "Avec les tarifs $6x + 12$ (A) et $9x$ (B), quel tarif choisir pour 6 articles ?", "pense": "Je calcule les deux prix pour 6 articles et je compare.", "modele": "Tarif A : $6 \\times 6 + 12 = 48\\,\\text{€}$. Tarif B : $9 \\times 6 = 54\\,\\text{€}$. $48 \u003c 54$ : je choisis le **tarif A**, le moins cher.", "mots": ["je calcule", "je compare", "je choisis"], "piege": "Calculer **les deux** prix : le plus petit nombre donne le tarif le moins cher."}, {"titre": "Écrire un intervalle", "enonce": "Une remise vaut pour les prix de 20 € (compris) à 80 € (exclu). Écrire l’intervalle. Un article à 80 € est-il concerné ?", "pense": "Je repère les bornes, puis je choisis le sens de chaque crochet.", "modele": "Les bornes sont 20 et 80. 20 est comprise : crochet vers l’intérieur. 80 est exclue : crochet vers l’extérieur. L’intervalle est $[\\,20\\,;\\,80\\,[$. Un article à 80 € n’est **pas** concerné.", "mots": ["les bornes sont", "comprise", "exclue", "l’intervalle est"], "piege": "Une borne **exclue** n’appartient pas à l’intervalle."}, {"titre": "Résoudre une inéquation", "enonce": "Résoudre $3x + 8 \\leq 50$.", "pense": "Je résous comme une équation, avec le même sens.", "modele": "$3x + 8 \\leq 50$ ; je retire 8 : $3x \\leq 42$ ; je divise par 3 : $x \\leq 14$. Les solutions sont $]\\,-\\infty\\,;\\,14\\,]$.", "mots": ["je retire", "je divise", "les solutions sont"], "piege": "Le sens ne change pas, sauf si on divise par un nombre **négatif**."}, {"titre": "Chercher le nombre maximal d’articles", "enonce": "Un magasin a 100 € pour acheter des articles à 8 € pièce, avec 14 € de livraison. Combien d’articles peut-il commander au maximum ?", "pense": "J’écris l’inéquation, je la résous, puis je garde un nombre entier.", "modele": "Pour $x$ articles, la dépense est $8x + 14$, donc $8x + 14 \\leq 100$. Je retire 14 : $8x \\leq 86$. Je divise par 8 : $x \\leq 10{,}75$. Le nombre est entier : au maximum **10 articles**. Contrôle : $8 \\times 10 + 14 = 94\\,\\text{€}$ ; $8 \\times 11 + 14 = 102\\,\\text{€}$.", "mots": ["la dépense est", "au maximum", "entier"], "piege": "Arrondir **vers le bas** : 11 articles dépassent le budget."}], "problemes": [{"titre": "Le pack soins de la boutique", "source": "", "intro": "Une boutique de cosmétiques (inventée) propose une carte à ==15 €==, puis ==9 € par soin==. Soit $x$ le nombre de soins.", "pouce": "Le prix total est $9x + 15$. Retire 15 des deux côtés, puis divise par 9.", "questions": [["a.", "Écris l’équation qui traduit : « une cliente a payé 96 € en tout ».", "$9x + 15 = 96$"], ["b.", "Résous cette équation.", "$9x = 96 - 15 = 81$ ; $x = 81 \\div 9 = 9$"], ["c.", "Un autre client a payé 105 € en tout. Combien de soins a-t-il pris ?", "$9x + 15 = 105$ ; $9x = 90$ ; $x = 10$"], ["d.", "Combien paie-t-on en tout pour 6 soins avec la carte ?", "$9 \\times 6 + 15 = 54 + 15 = 69\\,\\text{€}$"]]}, {"titre": "Quelle formule de location ?", "source": "", "intro": "Une boutique de location de trottinettes (inventée) propose deux formules. ==Formule A== : 18 € par jour. ==Formule B== : 10 € par jour plus 40 € de frais de dossier. Soit $x$ le nombre de jours : A coûte $18x$ et B coûte $10x + 40$.", "pouce": "Pour comparer, résous $18x = 10x + 40$, puis calcule les deux prix pour 7 jours.", "questions": [["a.", "Calcule le prix de la formule A pour 4 jours.", "$18 \\times 4 = 72\\,\\text{€}$"], ["b.", "Calcule le prix de la formule B pour 4 jours.", "$10 \\times 4 + 40 = 80\\,\\text{€}$"], ["c.", "Résous $18x = 10x + 40$. Que représente la solution ?", "$18x - 10x = 40$ ; $8x = 40$ ; $x = 5$. Pour 5 jours, les deux formules coûtent le même prix."], ["d.", "Calcule les prix des formules A puis B pour 7 jours.", "A : $18 \\times 7 = 126\\,\\text{€}$ ; B : $10 \\times 7 + 40 = 110\\,\\text{€}$"], ["e.", "Un client veut louer une trottinette 7 jours. Quelle formule lui conseilles-tu ? Justifie.", "Pour 7 jours, A coûte 126 € et B coûte 110 € : la formule B est la moins chère, donc je conseille B."]]}, {"titre": "Combien de cadeaux clients commander ?", "source": "", "intro": "Une enseigne (inventée) dispose de ==600 €== pour commander des cadeaux clients. Chaque cadeau coûte ==4 €== et la livraison coûte ==75 €== en tout. Pour $x$ cadeaux, la dépense est $4x + 75$ et doit vérifier $4x + 75 \\leq 600$.", "pouce": "Résous l’inéquation, puis garde seulement les nombres entiers.", "questions": [["1.", "Résous $4x + 75 \\leq 600$ : donne la valeur limite de $x$.", "$4x \\leq 600 - 75 = 525$ ; $x \\leq 525 \\div 4 = 131{,}25$"], ["2.", "Quel est le plus grand nombre entier de cadeaux que l’enseigne peut commander ?", "Le nombre est entier et inférieur ou égal à 131,25 : **131 cadeaux**."], ["3.", "Calcule la dépense totale pour ce nombre de cadeaux.", "$4 \\times 131 + 75 = 524 + 75 = 599\\,\\text{€}$"], ["4.", "Calcule la somme qui reste sur le budget de 600 €.", "$600 - 599 = 1\\,\\text{€}$"], ["5.", "Le responsable voudrait commander 140 cadeaux. Est-ce possible ? Justifie par un calcul.", "$4 \\times 140 + 75 = 635\\,\\text{€}$ : c’est plus que 600 € (35 € de trop). Ce n’est pas possible."]]}]}</script>
+<script src="../../../katex/katex.min.js"></script>
+
+<script>"use strict";
+const CHAP = {"n": 3, "slug": "premier-degre", "court": "Équations", "niveau": "2de", "niveauLib": "2de Bac Pro", "k": 13, "manuel": "https://tom-rougeaud.github.io/mcv/2de/"};
+/*
+  Projet : Réviser (moteur de calcul et de rédaction pas à pas)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Rôle : fonctions de calcul (diviseurs, nombres premiers, décomposition, PGCD) et rédaction des étapes
+  d’une méthode. Les mêmes fonctions servent aux méthodes, aux exemples et au QCM : rien n’est écrit « en dur ».
+  Mini-balisage des textes : **gras**, ==surligné==, {{a/b}} pour une fraction.
+*/
+
+/* ===== SECTION : Calculs de base ===== */
+/* Plus grand diviseur commun de deux entiers positifs (algorithme d’Euclide) */
+function pgcd(a, b) { while (b) { const t = a % b; a = b; b = t; } return a; }
+
+/* Liste croissante des diviseurs de n */
+function diviseurs(n) {
+  const d = [];
+  for (let i = 1; i * i <= n; i++) if (n % i === 0) { d.push(i); if (i * i !== n) d.push(n / i); }
+  return d.sort((a, b) => a - b);
+}
+
+/* Vrai si n est un nombre premier (exactement deux diviseurs) */
+function estPremier(n) {
+  if (n < 2) return false;
+  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+  return true;
+}
+
+/* Décomposition en facteurs premiers : [[2,3],[3,2],[5,1]] pour 360 */
+function decomp(n) {
+  const f = []; let m = n;
+  for (let p = 2; p * p <= m; p++) { let e = 0; while (m % p === 0) { m /= p; e++; } if (e) f.push([p, e]); }
+  if (m > 1) f.push([m, 1]);
+  return f;
+}
+
+/* Suite des nombres premiers jusqu’à max */
+function premiersJusqua(max) { const l = []; for (let i = 2; i <= max; i++) if (estPremier(i)) l.push(i); return l; }
+
+/* ===== SECTION : Écriture des nombres ===== */
+const EXPOSANTS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+/* Exposant en caractères hauts : 5 → ⁵ */
+function sup(e) { return String(e).split("").map(c => EXPOSANTS[+c]).join(""); }
+/* Nombre entier écrit à la française (espace insécable fine à partir de 5 chiffres) */
+function fm(n) { const s = String(Math.abs(n)); const g = s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : s; return (n < 0 ? "−" : "") + g; }
+/* Décomposition compacte : 2³ × 3² × 5 */
+function decTxt(n) { return decomp(n).map(([p, e]) => e > 1 ? p + sup(e) : String(p)).join(" × "); }
+/* Décomposition développée : 2 × 2 × 2 × 3 × 3 × 5 */
+function decDev(n) { const l = []; decomp(n).forEach(([p, e]) => { for (let i = 0; i < e; i++) l.push(p); }); return l.join(" × "); }
+/* Liste « 1, 2, 3 et 6 » */
+function liste(l) { return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " et " + l[l.length - 1]; }
+/* Pluriel simple */
+function pl(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+
+/* ============================================================
+   Projet : Maths en LaTeX (KaTeX embarqué)  ·  Version : 1.2.0  ·  Date : 02/12/2026
+   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+   Rôle : dans les éléments de classe « mt », transforme le texte en formules LaTeX affichées par KaTeX (fichiers locaux, aucun CDN) :
+     - $…$                : LaTeX écrit à la main, ex. $\dfrac{3}{4}$, $\sqrt{49}$, $2^{5}\times 5^{2}$ ;
+     - a/b (entiers)      : fraction ;
+     - 2³ × 3² , m² , x²  : puissances ;
+     - √49                : racine carrée.
+   Si KaTeX ne se charge pas, le texte reste affiché tel quel. Aucun innerHTML : KaTeX construit des éléments.
+   ============================================================ */
+"use strict";
+(function () {
+  const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺";   /* chiffres en exposant, plus « ⁻ » (exposant négatif : 10⁻²) */
+  /* Une puissance ou un produit de puissances : « 2³ × 3² », « m² », « x² » */
+  const PUIS = "(?<![\\wÀ-ÿ])[A-Za-zÀ-ÿ0-9]+[" + SUP + "]+(?: [×·] [A-Za-zÀ-ÿ0-9]+[" + SUP + "]*)*";
+  /* Un nombre : 1 350 (milliers), 3,5 (décimal), 12 */
+  const NB = "\\d{1,3}(?:[\\s\\u00a0\\u202f]\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?";
+  /* Unité facultative collée au nombre (cm², kg, %, €…) */
+  const UN = "(?:[\\s\\u00a0]?(?:mm|cm|dm|km|m|kg|g|cL|mL|L|min|h|s|€|%|°)[" + SUP + "]*(?![A-Za-zÀ-ÿ’']))?";
+  /* Un terme de calcul : fraction a/b, puissance 3², nombre (avec unité), ou lettre seule (a, b, k, x…) ; parenthèses autorisées */
+  const TERME = "\\(*(?:\\d+/\\d+|(?:" + NB + ")[" + SUP + "]*" + UN + "|\\d+[A-Za-z][" + SUP + "]*|[A-Za-zÀ-ÿ]{2,}[" + SUP + "]+|[A-Za-z][" + SUP + "]*|…)\\)*[" + SUP + "]*";
+  /* Un opérateur entouré d’espaces */
+  const OPER = "[\\s\\u00a0]+(?:×|÷|\\+|−|=|≤|≥|≈|·)[\\s\\u00a0]+";
+  /* Un calcul entier : au moins deux termes reliés par des opérateurs (« 360 = 2³ × 3² × 5 », « a = b × k ») */
+  const UN_CALCUL = TERME + "(?:" + OPER + TERME + ")+";
+  /* Une liste de calculs séparés par des virgules (« 1 × 36, 2 × 18, 3 × 12 ») reste une seule formule */
+  const CALCUL = UN_CALCUL + "(?:,[\\s\\u00a0]+" + UN_CALCUL + ")*";
+  /* Motif général : 1 = LaTeX libre ; 2-3 = {{a/b}} ; 4 = calcul entier ; 5-6 = a/b ; 7 = puissances ; 8 = racine */
+  const MOTIF = new RegExp("\\$([^$]+)\\$|\\{\\{([^}/]+)/([^}]+)\\}\\}|(?<![\\wÀ-ÿ])(" + CALCUL + ")(?![\\wÀ-ÿ])|(?<![\\d/])(\\d+)/(\\d+)(?![\\d/])|(" + PUIS + ")|√\\(([^()]+)\\)|√(\\d+)", "g");
+  const UNITES = /^(mm|cm|dm|m|km|ha)$/;
+  /* Exposant en chiffres Unicode → entier ASCII */
+  const exposant = s => s.replace(new RegExp("[" + SUP + "]", "g"), c => c === "⁻" ? "-" : c === "⁺" ? "+" : String(SUP.indexOf(c)));
+  /* Un terme « base + exposant » → LaTeX ; les unités (m², cm³…) restent droites */
+  function terme(t) {
+    const m = t.match(new RegExp("^([A-Za-zÀ-ÿ0-9]+?)([" + SUP + "]*)$")); if (!m) return t;
+    const b = (UNITES.test(m[1]) || /^[A-Za-zÀ-ÿ]{2,}$/.test(m[1])) ? "\\mathrm{" + m[1] + "}" : m[1];
+    return m[2] ? b + "^{" + exposant(m[2]) + "}" : b;
+  }
+  /* × et ÷ du texte → commandes LaTeX (dans les fractions écrites {{a ÷ d/b ÷ d}}) */
+  const symboles = t => t.replace(/×/g, "\\times ").replace(/÷/g, "\\div ").replace(/−/g, "-");
+  /* Un calcul entier du texte → une seule expression LaTeX (rien ne reste en texte ordinaire dans le calcul) */
+  function calcul(t) {
+    let x = t.replace(/(\d+)\/(\d+)/g, "\\dfrac{$1}{$2}");
+    x = x.replace(new RegExp("([\\d" + SUP + "])[\\s\\u00a0]?(mm|cm|dm|km|m|kg|g|cL|mL|L|min|h|s)([" + SUP + "]*)(?![A-Za-zÀ-ÿ’'])", "g"), (_, d, u, e) => d + "\\,\\mathrm{" + u + "}" + (e ? "^{" + exposant(e) + "}" : ""));
+    x = x.replace(/(\d)[\s\u00a0]?%/g, "$1\\,\\%").replace(/(\d)[\s\u00a0]?€/g, "$1\\,\\text{€}").replace(/(\d)[\s\u00a0]?°/g, "$1^{\\circ}");
+    x = x.replace(new RegExp("([A-Za-zÀ-ÿ]{2,})([" + SUP + "]+)", "g"), (_, w, e) => "\\mathrm{" + w + "}^{" + exposant(e) + "}");   /* côté² → \mathrm{côté}^{2} */
+    x = x.replace(new RegExp("([A-Za-z0-9)])([" + SUP + "]+)", "g"), (_, b, e) => b + "^{" + exposant(e) + "}");
+    x = x.replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g, "$1\\,").replace(/(\d),(\d)/g, "$1{,}$2").replace(/,[\s\u00a0]+/g, ",\\;").replace(/…/g, "\\ldots ");
+    return symboles(x).replace(/·/g, "\\cdot ").replace(/≤/g, "\\leq ").replace(/≥/g, "\\geq ").replace(/≈/g, "\\approx ").replace(/[\s\u00a0]+/g, " ");
+  }
+  /* Contenu d’une racine « √(a² + b²) » → LaTeX (mots en droit, exposants, signes) */
+  function groupe(t) { return calcul(t.replace(new RegExp("([A-Za-zÀ-ÿ]{2,})([" + SUP + "]*)", "g"), (_, w, e) => "\\mathrm{" + w + "}" + (e ? "^{" + exposant(e) + "}" : ""))); }
+  /* Découpe un texte en morceaux : { txt } ou { tex } */
+  function convertir(texte) {
+    const out = []; let dernier = 0, m; MOTIF.lastIndex = 0;
+    while ((m = MOTIF.exec(texte))) {
+      let tex;
+      if (m[1] != null) tex = m[1];
+      else if (m[4] != null) tex = calcul(m[4]);
+      else if (m[2] != null) tex = "\\dfrac{" + symboles(m[2]) + "}{" + symboles(m[3]) + "}";
+      else if (m[5] != null) tex = "\\dfrac{" + m[5] + "}{" + m[6] + "}";
+      else if (m[7] != null) tex = m[7].split(/ ([×·]) /).map(x => x === "×" ? "\\times" : x === "·" ? "\\cdot" : terme(x)).join(" ");
+      else if (m[8] != null) tex = "\\sqrt{" + groupe(m[8]) + "}";
+      else tex = "\\sqrt{" + m[9] + "}";
+      if (m.index > dernier) out.push({ txt: texte.slice(dernier, m.index) });
+      out.push({ tex }); dernier = MOTIF.lastIndex;
+    }
+    if (dernier < texte.length) out.push({ txt: texte.slice(dernier) });
+    return out;
+  }
+  /* Affiche les formules dans les éléments « .mt » de la racine ; avec tout = true, dans tout le texte de la racine
+     (sauf champs, figures SVG et éléments « .nomath »). Sans effet si déjà fait ou si KaTeX est absent. */
+  function rendre(racine, tout) {
+    if (typeof window === "undefined" || !window.katex || !racine) return;
+    (tout ? [racine] : racine.querySelectorAll(".mt")).forEach(zone => {
+      const noeuds = [], tw = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) { const n = tw.currentNode; if (!n.parentNode.closest(".katex, svg, .nomath, input, textarea, script, style")) noeuds.push(n); }
+      noeuds.forEach(n => {
+        const parts = convertir(n.nodeValue); if (!parts.some(p => p.tex != null)) return;
+        const frag = document.createDocumentFragment();
+        parts.forEach(p => {
+          if (p.tex == null) { frag.appendChild(document.createTextNode(p.txt)); return; }
+          const s = document.createElement("span"); s.className = "mf"; s.dataset.tex = p.tex;
+          try { window.katex.render(p.tex.replace(/\\text\{€\}/g, "\\text{@}"), s, { throwOnError: false, strict: "ignore", displayMode: false }); /* KaTeX n’a pas de glyphe « € » : on rend « @ » puis on remplace le caractère dans l’affichage (évite un avertissement console) */
+            if (p.tex.indexOf("€") >= 0) { const t2 = document.createTreeWalker(s.querySelector(".katex-html") || s, NodeFilter.SHOW_TEXT); while (t2.nextNode()) t2.currentNode.nodeValue = t2.currentNode.nodeValue.replace(/@/g, "€"); }
+          } catch (e) { s.textContent = p.tex; }
+          frag.appendChild(s);
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    });
+    ajuster(racine);
+  }
+  /* Coupe un calcul LaTeX aux signes « = » et « ≈ » du premier niveau (jamais à l’intérieur d’une étape) : renvoie la liste des lignes */
+  function lignesCalcul(tex) {
+    const out = []; let prof = 0, deb = 0, i = 0;
+    while (i < tex.length) {
+      const c = tex[i];
+      if (c === "{") prof++; else if (c === "}") prof--;
+      else if (prof === 0 && (c === "=" || tex.startsWith("\\approx", i)) && i > deb) { out.push(tex.slice(deb, i)); deb = i; if (c !== "=") i += 6; }
+      i++;
+    }
+    out.push(tex.slice(deb)); return out;
+  }
+  /* Met un calcul trop large sur plusieurs lignes, coupées uniquement avant « = » ou « ≈ » (une étape n’est jamais coupée) */
+  function empiler(e) {
+    const l = lignesCalcul(e.dataset.tex || ""); if (l.length < 2) return;
+    e._orig = Array.from(e.childNodes); e.textContent = ""; /* on garde les nœuds (pas de innerHTML : la politique de sécurité refuse les styles recopiés en texte) */ e.classList.add("mf-multi");
+    l.forEach((t, k) => {
+      const d = document.createElement("span"); d.className = "mf-ligne" + (k ? " mf-suite" : "");
+      try { window.katex.render(t.replace(/\\text\{€\}/g, "\\text{@}"), d, { throwOnError: false, strict: "ignore", displayMode: false }); } catch (x) { d.textContent = t; }
+      if (t.indexOf("€") >= 0) { const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); while (w.nextNode()) w.currentNode.nodeValue = w.currentNode.nodeValue.replace(/@/g, "€"); }
+      e.appendChild(d);
+    });
+  }
+  /* Adapte les formules trop larges : 1) on réduit la taille (jusqu’à 72 %) ; 2) sinon le calcul passe sur plusieurs lignes, coupé seulement aux signes « = » ;
+     3) en dernier recours, la ligne défile dans son bloc. Refait quand la fenêtre change de taille. */
+  function ajuster(racine) {
+    if (typeof document === "undefined" || !racine) return;
+    const l = racine.querySelectorAll(".mf");
+    l.forEach(e => { e.style.fontSize = ""; if (e._orig != null) { e.textContent = ""; e._orig.forEach(nd => e.appendChild(nd)); e._orig = null; e.classList.remove("mf-multi"); } });
+    l.forEach(e => {
+      if (!(e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0)) return;
+      e.style.fontSize = Math.max(0.72, (e.clientWidth / e.scrollWidth) * 0.97) * 100 + "%";
+      if (e.scrollWidth > e.clientWidth + 1) { e.style.fontSize = ""; empiler(e); e.querySelectorAll(".mf-ligne").forEach(d => { if (d.scrollWidth > d.clientWidth + 1 && d.clientWidth > 0) d.style.fontSize = Math.max(0.72, (d.clientWidth / d.scrollWidth) * 0.97) * 100 + "%"; }); }
+    });
+  }
+  let minuterie = null;
+  /* Les polices KaTeX arrivent après le premier affichage : on remesure quand elles sont prêtes */
+  if (typeof document !== "undefined" && document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => ajuster(document.body));
+    /* Les polices KaTeX se chargent à la demande, parfois après « ready » : on remesure à chaque fin de chargement de police et après le chargement de la page */
+    if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => ajuster(document.body));
+    window.addEventListener("load", () => setTimeout(() => ajuster(document.body), 300));
+  }
+  if (typeof window !== "undefined") window.addEventListener("resize", () => { clearTimeout(minuterie); minuterie = setTimeout(() => ajuster(document.body), 150); });
+  const API = { convertir, rendre, ajuster, MOTIF };
+  if (typeof window !== "undefined") window.MathTex = API;
+  if (typeof module !== "undefined") module.exports = API;  /* pour les tests en Node */
+})();
+
+/*
+  Projet : Réviser (outils communs aux pages)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Rôle : stockage protégé, création d’éléments sans innerHTML, texte enrichi, icônes, barre du haut et navigation.
+*/
+"use strict";
+
+/* ===== SECTION : Registres remplis par les fichiers de chaque chapitre ===== */
+/* CHAP (numéro, dossier, nom court) est défini en tête de chaque page par build.py */
+const FIGURES = {};            /* figures du cours : clé → { place: "methode" | "retiens", creer: () => élément } */
+const FONCTIONS_METHODES = {}; /* méthodes interactives : clé → v => { titre, etapes: [{t, c}], figure?: () => élément } */
+const GENERATEURS_EX = {};     /* exemples : clé → r => { enonce, res: { etapes: [{p}] } } */
+const EXEMPLES = [];           /* exemples : [{ cle, titre, methode? }] */
+
+/* ===== SECTION : Constantes ===== */
+const PREFIXE = "revise-v1:";            /* préfixe de toutes les clés : application + version du schéma */
+const CLE_PREFS = PREFIXE + "prefs";     /* réglages (taille du texte) */
+/* Chaque chapitre a ses propres scores : le chapitre 1 garde les clés d’origine, les autres ajoutent « c2: », « c3: »… (CHAP vient de build.py) */
+/* Les chapitres de 2de ajoutent « d », pour ne jamais mélanger leurs scores avec ceux de 3PM (CHAP.niveau vaut « 2de » ou « 3pm ») */
+const SUF_CHAP = (typeof CHAP !== "undefined") ? (CHAP.niveau === "2de" ? "d" + CHAP.n + ":" : (CHAP.n > 1 ? "c" + CHAP.n + ":" : "")) : "";
+const CLE_QCM = PREFIXE + SUF_CHAP + "qcm";         /* résultats du QCM */
+const CLE_SUIVI = PREFIXE + SUF_CHAP + "suivi";     /* pages ouvertes, réponses cochées */
+const CLE_CARTES = PREFIXE + SUF_CHAP + "cartes";   /* cartes flash : je savais / à revoir */
+const CLE_AUTO = PREFIXE + SUF_CHAP + "auto";       /* automatismes : meilleurs scores */
+/* Les 9 pages du chapitre : clé, titre, texte court (une idée), dossier relatif au chapitre */
+const PAGES = [
+  { cle: "fiche", titre: "Fiche", court: "Fiche", dossier: "fiche/", icone: "fiche", texte: "Les formules à imprimer." },
+  { cle: "glossaire", titre: "Glossaire", court: "Glossaire", dossier: "glossaire/", icone: "glossaire", texte: "Les mots du chapitre, chacun avec un exemple." },
+  { cle: "cartes", titre: "Cartes flash", court: "Cartes", dossier: "cartes/", icone: "cartes", texte: "Retourne, vérifie, recommence." },
+  { cle: "cours", titre: "Cours", court: "Cours", dossier: "cours/", icone: "cours", texte: "Le cours complet." },
+  { cle: "methodes", titre: "Méthodes", court: "Méthodes", dossier: "methodes/", icone: "methodes", texte: "Une recette par calcul." },
+  { cle: "exemples", titre: "Exemples", court: "Exemples", dossier: "exemples/", icone: "exemples", texte: "Rédigés en entier." },
+  { cle: "qcm", titre: "QCM", court: "QCM", dossier: "qcm/", icone: "qcm", texte: "10 questions, erreurs expliquées." },
+  { cle: "auto", titre: "Automatismes", court: "Auto", dossier: "automatismes/", icone: "auto", texte: "Sans calculatrice, chrono !" },
+  { cle: "types", titre: "Questions types", court: "Types", dossier: "types/", icone: "types", texte: "Comme au brevet." }
+];
+
+/* ===== SECTION : Stockage protégé (try/catch + repli en mémoire) ===== */
+const memoire = {};
+/* Lit une valeur JSON ; renvoie null si absente ou si le stockage est indisponible */
+function lire(cle) {
+  try { const v = localStorage.getItem(cle); return v == null ? null : JSON.parse(v); }
+  catch (e) { return memoire[cle] === undefined ? null : memoire[cle]; }
+}
+/* Écrit une valeur JSON ; en cas d’échec (navigation privée, quota), la valeur reste en mémoire */
+function ecrire(cle, valeur) {
+  memoire[cle] = valeur;
+  try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) { /* stockage indisponible : on garde la mémoire */ }
+}
+
+/* ===== SECTION : Création d’éléments (jamais d’innerHTML) ===== */
+const NS = "http://www.w3.org/2000/svg";
+/* Crée un élément avec une classe et un texte facultatifs */
+function el(tag, classe, texte) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texte != null) e.textContent = texte;
+  return e;
+}
+/* Bloque toute suggestion du navigateur (nom, carte bancaire, adresse…) sur un champ de saisie */
+function antiAuto(champ, nom) {
+  champ.setAttribute("autocomplete", "off"); champ.name = nom;
+  champ.setAttribute("data-lpignore", "true"); champ.setAttribute("data-1p-ignore", "true"); champ.setAttribute("data-form-type", "other");
+  return champ;
+}
+/* Crée un élément SVG avec ses attributs */
+function sv(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k]));
+  return e;
+}
+/* Texte enrichi → fragment : **gras**, ==surligné== ; les fractions {{a/b}} restent dans le texte (rendues en LaTeX après coup) */
+function riche(texte) {
+  const f = document.createDocumentFragment();
+  String(texte).split(/(\*\*[^*]+\*\*|==[^=]+==|\{\{[^}]+\}\})/).forEach(part => {
+    if (!part) return;
+    if (part.startsWith("**")) f.appendChild(el("b", null, part.slice(2, -2)));
+    else if (part.startsWith("==")) f.appendChild(el("mark", "hl", part.slice(2, -2)));
+    else f.appendChild(document.createTextNode(part));   /* texte et fractions {{a/b}} : mathtex.js les convertit en LaTeX (KaTeX) */
+  });
+  return f;
+}
+/* Élément de type tag contenant un texte enrichi */
+function rt(tag, classe, texte) { const e = el(tag, classe); e.appendChild(riche(texte)); return e; }
+
+/* ===== SECTION : Icônes (traits simples, couleur héritée) ===== */
+const ICONES = {
+  fiche: "M6 3h9l4 4v14H6z M15 3v4h4 M9 12h6 M9 16h6",
+  qcm: "M4 6l2 2 3-3 M12 7h8 M4 14l2 2 3-3 M12 15h8",
+  cours: "M5 4h13v16H7a2 2 0 0 1-2-2z M9 4v16 M12 8h4",
+  methodes: "M4 20h5v-5h5v-5h6 M16 5l4 0 0 4",
+  exemples: "M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z",
+  types: "M4 5h16v11H9l-5 4z M10 9.5a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5 M12 14.6h.01",
+  glossaire: "M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z M9 9h6 M9 13h4",
+  cartes: "M7 6h11v13H7z M4 9v12h11 M10 11h5 M10 15h3",
+  auto: "M12 7v5l3 2 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M9 1h6",
+  accueil: "M4 11l8-7 8 7 M6 10v10h12V10"
+};
+/* Icône SVG 24 × 24 */
+function icone(nom) {
+  const s = sv("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+  s.appendChild(sv("path", { d: ICONES[nom] || ICONES.fiche }));
+  return s;
+}
+
+/* ===== SECTION : Réglages (taille du texte) ===== */
+/* Applique une taille de texte entre 14 et 26 px et la mémorise */
+function appliquerTaille(px) {
+  const t = Math.min(26, Math.max(14, px));
+  document.documentElement.style.setProperty("--taille", t + "px");
+  ecrire(CLE_PREFS, { v: 1, taille: t });
+  return t;
+}
+function tailleSauvee() { const p = lire(CLE_PREFS); return p && typeof p.taille === "number" ? p.taille : 17; }
+
+/* ===== SECTION : En-tête fixe avec les tuiles (retour, titre, taille du texte, onglets) ===== */
+/* Construit l’en-tête collé en haut : cle = « hub » ou la clé d’une page ; racine = chemin vers l’accueil du site */
+/* ===== SECTION : QR code de la page (pour le projeter au tableau) ===== */
+/* Bouton « QR code » : ouvre un plein écran avec le QR code de l’adresse donnée (bibliothèque qrcode-generator, MIT, embarquée : qrcode/qrcode.js).
+   Fermeture : bouton « Fermer », touche Échap ou clic hors du carré. Rien n’est envoyé nulle part : le QR est dessiné dans la page. */
+function boutonQR(url, titre) {
+  const b = el("button", "btn-manuel btn-qr", "📱 QR code"); b.type = "button";
+  b.addEventListener("click", () => {
+    let svgTxt = "";
+    try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+    const fond = el("div", "qr-plein"); fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true"); fond.setAttribute("aria-label", "QR code de la page");
+    const carte = el("div", "qr-carte");
+    const zone = el("div", "qr-svg");
+    if (svgTxt) { const doc = new DOMParser().parseFromString(svgTxt, "image/svg+xml"); zone.appendChild(document.importNode(doc.documentElement, true)); }
+    else zone.appendChild(el("p", null, "Le QR code n’a pas pu être dessiné."));
+    const fermer = el("button", "btn-manuel", "Fermer"); fermer.type = "button";
+    const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+    const cle = ev => { if (ev.key === "Escape") sortir(); };
+    fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+    carte.appendChild(el("h2", null, titre)); carte.appendChild(zone); carte.appendChild(el("p", "qr-url", url.replace(/^https?:\/\//, ""))); carte.appendChild(fermer);
+    fond.appendChild(carte); document.body.appendChild(fond); fermer.focus();
+  });
+  return b;
+}
+
+/* ===== SECTION : Lien vers le manuel de 3e ===== */
+/* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
+/* Nom court du niveau, pour les libellés (« 3e » ou « 2de ») */
+const NIVEAU_COURT = (typeof CHAP !== "undefined" && CHAP.niveau === "2de") ? "2de" : "3e";
+const URL_MANUEL = (typeof CHAP !== "undefined" && CHAP.manuel) || "https://tom-rougeaud.github.io/3eme/";
+/* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
+function boutonManuel(n, libelle) {
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de " + NIVEAU_COURT : "📘 Manuel de " + NIVEAU_COURT));
+  a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
+function monterBarre(cle, titre, racine) {
+  document.body.classList.add("ch" + (CHAP.k || CHAP.n)); if (CHAP.niveau === "2de") document.body.classList.add("nv-2de");   /* couleur du chapitre (fond, barre, bandeau) */
+  const b = el("header", "barre");
+  const haut = el("div", "haut");
+  const retour = el("a", "retour", cle === "hub" ? "‹ Accueil" : "‹ " + CHAP.court);
+  retour.href = cle === "hub" ? racine : "../";
+  const t = el("div", "titre-barre", titre);
+  const tai = el("div", "taille");
+  [["A−", -1, "Réduire le texte"], ["A+", 1, "Agrandir le texte"]].forEach(([lib, sens, nom]) => {
+    const bt = el("button", null, lib); bt.type = "button"; bt.setAttribute("aria-label", nom);
+    bt.addEventListener("click", () => { appliquerTaille(tailleSauvee() + sens); });
+    tai.appendChild(bt);
+  });
+  haut.appendChild(retour); haut.appendChild(t); haut.appendChild(tai);
+  b.appendChild(haut);
+  /* rangée des tuiles : mêmes pages que sur l’accueil du chapitre, la page ouverte est marquée */
+  const nav = el("nav", "onglets"); nav.setAttribute("aria-label", "Pages du chapitre");
+  PAGES.forEach(p => {
+    const a = el("a", "onglet p-" + p.cle); a.href = (cle === "hub" ? "" : "../") + p.dossier;
+    a.appendChild(icone(p.icone)); a.appendChild(el("span", null, p.court));
+    if (p.cle === cle) a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  });
+  b.appendChild(nav);
+  document.body.insertBefore(b, document.body.firstChild);
+}
+/* Plus de navigation en bas : tout est dans l’en-tête fixe (fonction gardée vide pour les pages) */
+function monterNavigation() { /* rien */ }
+/* Lit le bloc JSON de la page */
+function donneesPage() { return JSON.parse(document.getElementById("donnees").textContent); }
+
+/* ===== SECTION : Suivi léger (pages ouvertes) ===== */
+function suivi() { const s = lire(CLE_SUIVI); return s && s.v === 1 && typeof s.pages === "object" ? s : { v: 1, pages: {}, cochees: {} }; }
+function noterPage(cle) { const s = suivi(); s.pages[cle] = Date.now(); ecrire(CLE_SUIVI, s); }
+
+/* ===== SECTION : Erreur imprévue : message clair, jamais d’écran figé ===== */
+window.addEventListener("error", () => {
+  const app = document.getElementById("app");
+  if (app && !document.getElementById("msg-erreur")) { const m = el("p", "attention", "Un problème est survenu. Recharge la page."); m.id = "msg-erreur"; app.insertBefore(m, app.firstChild); }
+});
+
+/* ===== SECTION : Service worker (mode hors ligne) ===== */
+function enregistrerHorsLigne(chemin) {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register(chemin).catch(() => { /* hors ligne indisponible : sans gravité */ });
+}
+
+/* ===== SECTION : Formules LaTeX (KaTeX) : conversion de tout le texte de la page, y compris ce qui s’affiche plus tard ===== */
+(function () {
+  const app = document.getElementById("app");
+  if (!app || !window.MathTex || typeof MutationObserver === "undefined") return;
+  let prevu = false;
+  /* Regroupe les changements de la page en un seul passage de conversion */
+  const passer = () => { prevu = false; window.MathTex.rendre(app, true); };
+  new MutationObserver(() => { if (!prevu) { prevu = true; requestAnimationFrame(passer); } }).observe(app, { childList: true, subtree: true, characterData: true });
+})();
+
+/* ===== SECTION : Export pour les tests (ignoré dans le navigateur) ===== */
+if (typeof module !== "undefined") module.exports = { PAGES };
+
+
+/*
+  Projet : Réviser (questions types)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Contenu : 8 types de questions du brevet (comment lire, comment répondre) et 3 problèmes complets avec auto-évaluation.
+*/
+
+/* ===== SECTION : Auto-évaluation mémorisée (« j’ai réussi ») ===== */
+/* Lit l’état coché d’une question dans le suivi */
+function estCoche(cle) { return !!suivi().cochees[cle]; }
+/* Coche ou décoche une question et mémorise */
+function cocher(cle, valeur) { const s = suivi(); if (valeur) s.cochees[cle] = 1; else delete s.cochees[cle]; ecrire(CLE_SUIVI, s); }
+
+/* ===== SECTION : Construction de la page ===== */
+(function () {
+  const D = donneesPage();
+  document.body.classList.add("p-types");
+  monterBarre("types", "Questions types · " + CHAP.court, "../../../");
+  const app = document.getElementById("app");
+  const tete = el("section", "entete-page");
+  tete.appendChild(el("span", "pastille", "Questions types · " + CHAP.niveauLib + " · Chapitre " + CHAP.n));
+  tete.appendChild(el("h1", null, "Les questions types")); tete.appendChild(el("p", null, "Pour chaque type de question : ce que je pense, comment je réponds, le piège à éviter. Puis 3 problèmes complets."));
+  app.appendChild(tete);
+
+  /* les 8 types */
+  D.types.forEach((t, i) => {
+    const c = el("section", "carte");
+    const h = el("h2"); h.appendChild(el("span", "numero", String(i + 1))); h.appendChild(document.createTextNode(" " + t.titre)); c.appendChild(h);
+    const ex = el("div", "exemples"); ex.appendChild(el("span", "etiquette", "EXEMPLE DE QUESTION")); ex.appendChild(rt("p", null, t.enonce)); c.appendChild(ex);
+    c.appendChild(rt("p", null, "💭 **Je pense :** " + t.pense));
+    const det = el("details", "solution"); det.appendChild(el("summary", null, "Voir la réponse modèle"));
+    const ct = el("div", "contenu"); ct.appendChild(rt("p", "retiens", t.modele));
+    const mots = el("p"); mots.appendChild(el("b", null, "Mots à utiliser : ")); mots.appendChild(document.createTextNode(t.mots.join(" · "))); ct.appendChild(mots);
+    det.appendChild(ct); c.appendChild(det);
+    c.appendChild(rt("p", "attention", "⚠️ **Piège :** " + t.piege));
+    app.appendChild(c);
+  });
+
+  /* les 3 problèmes complets, avec « j’ai réussi » */
+  const tp = el("section", "entete-page"); tp.appendChild(el("h2", null, "3 problèmes complets")); tp.appendChild(el("p", null, "Réponds sur ton cahier, puis ouvre la correction de chaque question et coche « j’ai réussi »."));
+  const compteur = el("p", "gros", ""); compteur.setAttribute("aria-live", "polite"); tp.appendChild(compteur); app.appendChild(tp);
+  let total = 0; D.problemes.forEach(p => { total += p.questions.length; });
+  function majCompteur() { let n = 0; D.problemes.forEach((p, i) => p.questions.forEach((q, j) => { if (estCoche("p" + i + "q" + j)) n++; })); compteur.textContent = n + " / " + total + " réussies"; }
+
+  D.problemes.forEach((p, i) => {
+    const c = el("section", "carte"); const h = el("h2"); h.appendChild(el("span", "numero", String(i + 1))); h.appendChild(document.createTextNode(" " + p.titre)); c.appendChild(h);
+    c.appendChild(rt("p", null, p.intro));
+    p.questions.forEach((q, j) => {
+      const cle = "p" + i + "q" + j, bloc = el("div", "exemples"); bloc.appendChild(rt("p", null, "**" + q[0] + "** " + q[1]));
+      const det = el("details", "solution"); det.appendChild(el("summary", null, "Voir la correction"));
+      const ct = el("div", "contenu"); ct.appendChild(rt("p", "retiens", q[2]));
+      const lab = el("label", "ligne"), cb = el("input"); cb.type = "checkbox"; cb.checked = estCoche(cle);
+      cb.addEventListener("change", () => { cocher(cle, cb.checked); majCompteur(); });
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(" J’ai réussi cette question")); ct.appendChild(lab);
+      det.appendChild(ct); bloc.appendChild(det); c.appendChild(bloc);
+    });
+    c.appendChild(rt("p", "astuce", "👍 **Coup de pouce :** " + p.pouce));
+    c.appendChild(rt("p", "doux", p.source));
+    app.appendChild(c);
+  });
+  majCompteur(); noterPage("types");
+  enregistrerHorsLigne("../../../sw.js");
+})();
+</script>
+</body>
+</html>

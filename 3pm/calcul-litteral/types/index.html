@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MHna+JR+nhKrE9TcUnGobELtJdozPlKekU4GahBdCxs='; style-src 'self' 'sha256-dECn4Z37Fkz4SS9LIQ2idWaunbH/QrDjM0H+6Hbex5E='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-t0JaYibw3w/mCyPngQABgNNeqyyGRMoPNwgx5S28DRo='; style-src 'self' 'sha256-YKjKl074khn+eWLPYMuwcDlnyJsc16s8HySgt5OkeRg='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <link rel="stylesheet" href="../../../katex/katex.min.css">
 <link rel="icon" href="../../../icon-192.png">
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <title>Questions types · Calcul littéral</title>
 <!--
-  Projet : Réviser  ·  Version : 1.5.2  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.6.0  ·  Date : 01/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -344,6 +344,20 @@ main, .carte, .essai, li, td, th { min-width: 0; }
 @media (max-width: 300px) { .crible span { font-size: .68em; padding: 6px 0; } .barre .titre-barre { flex-basis: 100%; order: 3; } }
 .etapes-4 > *, .etapes-4 div { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 300px) { .etapes-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ===== SECTION : Thème des chapitres de 2de (classes ch11 à ch18 ; fond et barre teintés comme le chapitre 1 de 3PM) ===== */
+.ch11 { --chap: #2F6F9F; --chap-fonce: #1D4563; --chap-clair: #E6EEF3; }
+.ch12 { --chap: #B05200; --chap-fonce: #6D3300; --chap-clair: #F6EAE0; }
+.ch13 { --chap: #0E7C86; --chap-fonce: #094D53; --chap-clair: #E2EFF0; }
+.ch14 { --chap: #1E7F45; --chap-fonce: #134F2B; --chap-clair: #E4F0E9; }
+.ch15 { --chap: #8F6B00; --chap-fonce: #594200; --chap-clair: #F2EDE0; }
+.ch16 { --chap: #B4332A; --chap-fonce: #70201A; --chap-clair: #F6E7E5; }
+.ch17 { --chap: #A8286E; --chap-fonce: #681944; --chap-clair: #F5E5EE; }
+.ch18 { --chap: #5B3FA8; --chap-fonce: #382768; --chap-clair: #EBE8F5; }
+body.nv-2de { background-color: var(--chap-clair); }
+.nv-2de .barre { background: var(--chap-fonce); }
+.btn-manuel { margin-right: 8px; }
+article.mot p.formule { max-width: calc(100% - 28px); box-sizing: border-box; }
 </style>
 </head>
 <body>
@@ -353,7 +367,7 @@ main, .carte, .essai, li, td, th { min-width: 0; }
 <script src="../../../katex/katex.min.js"></script>
 
 <script>"use strict";
-const CHAP = {"n": 3, "slug": "calcul-litteral", "court": "Calcul littéral"};
+const CHAP = {"n": 3, "slug": "calcul-litteral", "court": "Calcul littéral", "niveau": "3pm", "niveauLib": "3e Prépa-Métiers", "k": 3, "manuel": "https://tom-rougeaud.github.io/3eme/"};
 /*
   Projet : Réviser (moteur de calcul et de rédaction pas à pas)  ·  Version : 1.0.0  ·  Date : 29/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
@@ -568,7 +582,8 @@ const EXEMPLES = [];           /* exemples : [{ cle, titre, methode? }] */
 const PREFIXE = "revise-v1:";            /* préfixe de toutes les clés : application + version du schéma */
 const CLE_PREFS = PREFIXE + "prefs";     /* réglages (taille du texte) */
 /* Chaque chapitre a ses propres scores : le chapitre 1 garde les clés d’origine, les autres ajoutent « c2: », « c3: »… (CHAP vient de build.py) */
-const SUF_CHAP = (typeof CHAP !== "undefined" && CHAP.n > 1) ? "c" + CHAP.n + ":" : "";
+/* Les chapitres de 2de ajoutent « d », pour ne jamais mélanger leurs scores avec ceux de 3PM (CHAP.niveau vaut « 2de » ou « 3pm ») */
+const SUF_CHAP = (typeof CHAP !== "undefined") ? (CHAP.niveau === "2de" ? "d" + CHAP.n + ":" : (CHAP.n > 1 ? "c" + CHAP.n + ":" : "")) : "";
 const CLE_QCM = PREFIXE + SUF_CHAP + "qcm";         /* résultats du QCM */
 const CLE_SUIVI = PREFIXE + SUF_CHAP + "suivi";     /* pages ouvertes, réponses cochées */
 const CLE_CARTES = PREFIXE + SUF_CHAP + "cartes";   /* cartes flash : je savais / à revoir */
@@ -691,16 +706,18 @@ function boutonQR(url, titre) {
 
 /* ===== SECTION : Lien vers le manuel de 3e ===== */
 /* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
-const URL_MANUEL = "https://tom-rougeaud.github.io/3eme/";
+/* Nom court du niveau, pour les libellés (« 3e » ou « 2de ») */
+const NIVEAU_COURT = (typeof CHAP !== "undefined" && CHAP.niveau === "2de") ? "2de" : "3e";
+const URL_MANUEL = (typeof CHAP !== "undefined" && CHAP.manuel) || "https://tom-rougeaud.github.io/3eme/";
 /* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
 function boutonManuel(n, libelle) {
-  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de 3e" : "📘 Manuel de 3e"));
+  const a = el("a", "btn-manuel", libelle || (n ? "📘 Ce chapitre dans le manuel de " + NIVEAU_COURT : "📘 Manuel de " + NIVEAU_COURT));
   a.href = URL_MANUEL + (n ? "#/c" + n : ""); a.target = "_blank"; a.rel = "noopener";
   return a;
 }
 
 function monterBarre(cle, titre, racine) {
-  document.body.classList.add("ch" + CHAP.n);   /* couleur du chapitre (fond, barre, bandeau) */
+  document.body.classList.add("ch" + (CHAP.k || CHAP.n)); if (CHAP.niveau === "2de") document.body.classList.add("nv-2de");   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
   const haut = el("div", "haut");
   const retour = el("a", "retour", cle === "hub" ? "‹ Accueil" : "‹ " + CHAP.court);
@@ -779,7 +796,7 @@ function cocher(cle, valeur) { const s = suivi(); if (valeur) s.cochees[cle] = 1
   monterBarre("types", "Questions types · " + CHAP.court, "../../../");
   const app = document.getElementById("app");
   const tete = el("section", "entete-page");
-  tete.appendChild(el("span", "pastille", "Questions types · 3e Prépa-Métiers · Chapitre " + CHAP.n));
+  tete.appendChild(el("span", "pastille", "Questions types · " + CHAP.niveauLib + " · Chapitre " + CHAP.n));
   tete.appendChild(el("h1", null, "Les questions types")); tete.appendChild(el("p", null, "Pour chaque type de question : ce que je pense, comment je réponds, le piège à éviter. Puis 3 problèmes complets."));
   app.appendChild(tete);
 

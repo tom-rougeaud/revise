@@ -1,6 +1,6 @@
-# Réviser en maths (version 1.5.2)
+# Réviser en maths (version 1.6.0)
 
-Pages de révision pour la voie professionnelle : **3e Prépa-Métiers, les 10 chapitres** (nombres entiers, fractions et puissances, calcul littéral, proportionnalité, fonctions, statistiques, probabilités, Pythagore et trigonométrie, échelles et Thalès, espace et transformations). Chaque chapitre a sa couleur et ses neuf pages.
+Pages de révision pour la voie professionnelle : **2de Bac Pro, les 8 chapitres** (prix et TVA, statistique, équations, factures, fonctions, probabilités, géométrie, tableaux à double entrée), puis **3e Prépa-Métiers, les 10 chapitres** (nombres entiers, fractions et puissances, calcul littéral, proportionnalité, fonctions, statistiques, probabilités, Pythagore et trigonométrie, échelles et Thalès, espace et transformations). Chaque chapitre a sa couleur et ses neuf pages.
 
 👉 En ligne : https://tom-rougeaud.github.io/revise/
 
@@ -42,3 +42,11 @@ Formules : fractions, puissances et racines sont rendues en LaTeX avec **KaTeX**
 - Corrigé : débordement horizontal sous 300 px (glossaire, cours, méthodes, crible, étapes en colonnes, barre de taille du texte).
 - Convertisseur de formules : exposants négatifs (10⁻²), mots accentués (côté²), racines de sommes (√(a² + b²)), puissances de parenthèses ((2 × 3)²), polynômes écrits d’un bloc (x² + 4x + 3).
 - Limite connue : sous 250 px, une seule page (fiche des statistiques) garde un défilement horizontal pour une formule très longue.
+
+## Version 1.6.0 : les 8 chapitres de 2de Bac Pro
+- Nouveau niveau « 2de Bac Pro » : 8 chapitres tirés du manuel « Maths et MCV · 2de » (pages en `2de/<chapitre>/`), construits comme ceux de 3PM : fiche, glossaire, cartes flash, cours, méthodes, exemples, QCM, automatismes, questions types.
+- L’accueil propose deux niveaux (3e Prépa-Métiers, 2de Bac Pro) et deux boutons vers les manuels (3e, 2de). Chaque chapitre a sa propre adresse (utile pour un tag NFC).
+- Scores gardés à part de ceux de 3PM (clés `d1:` à `d8:`) ; couleurs propres à chaque chapitre de 2de.
+- Contrôle de chaque chapitre : plus de 80 000 questions de QCM, 30 000 automatismes et 2 000 exemples recalculés par un script indépendant, 0 erreur. Testé de 240 à 1920 px (80 pages, plus de 2 000 formules) : aucune formule coupée, aucun LaTeX brut, aucune erreur.
+- Corrigé aussi : une formule du glossaire (3PM et 2de) qui dépassait de 4 px sur les très petits écrans.
+- Limite connue : les automatismes n’acceptent que des réponses entières ; les probabilités et pourcentages y sont donc demandés en entiers.
