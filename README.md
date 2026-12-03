@@ -1,6 +1,6 @@
-# Réviser en maths (version 1.6.0)
+# Réviser en maths (version 1.7.0)
 
-Pages de révision pour la voie professionnelle : **2de Bac Pro, les 8 chapitres** (prix et TVA, statistique, équations, factures, fonctions, probabilités, géométrie, tableaux à double entrée), puis **3e Prépa-Métiers, les 10 chapitres** (nombres entiers, fractions et puissances, calcul littéral, proportionnalité, fonctions, statistiques, probabilités, Pythagore et trigonométrie, échelles et Thalès, espace et transformations). Chaque chapitre a sa couleur et ses neuf pages.
+Pages de révision pour la voie professionnelle : **CAP, les 9 chapitres** (statistique, probabilités, proportionnalité, pourcentages et échelles, équations et formules, fonctions et graphiques, fonctions linéaires et affines, calculs commerciaux, périmètres, aires et volumes), **2de Bac Pro, les 8 chapitres** (prix et TVA, statistique, équations, factures, fonctions, probabilités, géométrie, tableaux à double entrée), puis **3e Prépa-Métiers, les 10 chapitres** (nombres entiers, fractions et puissances, calcul littéral, proportionnalité, fonctions, statistiques, probabilités, Pythagore et trigonométrie, échelles et Thalès, espace et transformations). Chaque chapitre a sa couleur et ses neuf pages.
 
 👉 En ligne : https://tom-rougeaud.github.io/revise/
 
@@ -42,6 +42,13 @@ Formules : fractions, puissances et racines sont rendues en LaTeX avec **KaTeX**
 - Corrigé : débordement horizontal sous 300 px (glossaire, cours, méthodes, crible, étapes en colonnes, barre de taille du texte).
 - Convertisseur de formules : exposants négatifs (10⁻²), mots accentués (côté²), racines de sommes (√(a² + b²)), puissances de parenthèses ((2 × 3)²), polynômes écrits d’un bloc (x² + 4x + 3).
 - Limite connue : sous 250 px, une seule page (fiche des statistiques) garde un défilement horizontal pour une formule très longue.
+
+## Version 1.7.0 : les 9 chapitres de CAP
+- Nouveau niveau « CAP » : 9 chapitres, dix pages chacun, adresses `cap/<chapitre>/` (une adresse par chapitre, pratique pour un tag NFC).
+- Contenu repris du manuel « Maths · CAP » (original non modifié) ; couleurs de chapitre `ch21` à `ch29` ; bouton « 📘 Manuel de CAP » sur l’accueil.
+- Réponses des automatismes entières (la page n’accepte que des chiffres) ; contrôle automatique de plus de 80 000 questions par chapitre, 0 erreur ; formules KaTeX 0 erreur.
+- Progression CAP enregistrée à part (clés `p<n>:`), sans mélange avec 3PM et 2de.
+- Cache hors ligne : revise-v1.7.0.
 
 ## Version 1.6.0 : les 8 chapitres de 2de Bac Pro
 - Nouveau niveau « 2de Bac Pro » : 8 chapitres tirés du manuel « Maths et MCV · 2de » (pages en `2de/<chapitre>/`), construits comme ceux de 3PM : fiche, glossaire, cartes flash, cours, méthodes, exemples, QCM, automatismes, questions types.

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2240">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de cette page sont autorisés (empreintes calculées par build.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d03aVcNIxG7jZqYCIJQMFeUbjTj/mKSqSRgw7iuyC08='; style-src 'self' 'sha256-LPcjCNTFH40kCi2JjJjG7gXilT3C/FMEYJ6BS+FiK1A='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JY8lVWohSCoFQWJbHoIe/pABoUvRroo26FOZ/gdD5hs='; style-src 'self' 'sha256-NAScXCgldxhZWYUyrLLqn2VqQGr4a7g2/tVRlgpkmME='; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="katex/katex.min.css">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Réviser en maths</title>
 <!--
-  Projet : Réviser  ·  Version : 1.6.0  ·  Date : 01/12/2026
+  Projet : Réviser  ·  Version : 1.7.0  ·  Date : 03/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
@@ -358,12 +358,25 @@ body.nv-2de { background-color: var(--chap-clair); }
 .nv-2de .barre { background: var(--chap-fonce); }
 .btn-manuel { margin-right: 8px; }
 article.mot p.formule { max-width: calc(100% - 28px); box-sizing: border-box; }
+
+/* ===== SECTION : Thème des chapitres de CAP (classes ch21 à ch29) ===== */
+.ch21 { --chap: #B05200; --chap-fonce: #6A3100; --chap-clair: #F7EEE6; }
+.ch22 { --chap: #B4332A; --chap-fonce: #6C1F19; --chap-clair: #F8EBEA; }
+.ch23 { --chap: #2F6F9F; --chap-fonce: #1C435F; --chap-clair: #EAF1F5; }
+.ch24 { --chap: #1E7F45; --chap-fonce: #124C29; --chap-clair: #E8F2EC; }
+.ch25 { --chap: #0E7C86; --chap-fonce: #084A50; --chap-clair: #E7F2F3; }
+.ch26 { --chap: #8F6B00; --chap-fonce: #564000; --chap-clair: #F4F0E6; }
+.ch27 { --chap: #5B3FA8; --chap-fonce: #372665; --chap-clair: #EFECF6; }
+.ch28 { --chap: #A8286E; --chap-fonce: #651842; --chap-clair: #F6EAF0; }
+.ch29 { --chap: #44607A; --chap-fonce: #293A49; --chap-clair: #ECEFF2; }
+body.nv-cap { background-color: var(--chap-clair); }
+.nv-cap .barre { background: var(--chap-fonce); }
 </style>
 </head>
 <body>
 <main id="app"><noscript><p>Cette page a besoin de JavaScript.</p></noscript></main>
 <!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
-<script type="application/json" id="donnees">{"niveaux": [{"id": "3pm", "dossier": "3pm", "lib": "3e Prépa-Métiers", "chapitres": [["Nombres entiers et arithmétique", "#5B3FA8", "diviseurs", true], ["Fractions, puissances, écriture scientifique", "#1D5FC2", "fractions-puissances", true], ["Calcul littéral et équations", "#0E7C86", "calcul-litteral", true], ["Proportionnalité, pourcentages, grandeurs composées", "#1E7F45", "proportionnalite", true], ["Fonctions linéaires et affines", "#8F6B00", "fonctions", true], ["Statistiques", "#B05200", "statistiques", true], ["Probabilités", "#B4332A", "probabilites", true], ["Pythagore et trigonométrie", "#A8286E", "pythagore-trigo", true], ["Échelles, agrandissements et Thalès", "#3F4BA8", "echelles-thales", true], ["Espace, transformations, programmes", "#44607A", "espace-transformations", true]]}, {"id": "2de", "dossier": "2de", "lib": "2de Bac Pro", "chapitres": [["Prix, marges et TVA", "#2F6F9F", "prix-marges-tva", true], ["Statistique à une variable", "#B05200", "statistique", true], ["Problèmes du premier degré", "#0E7C86", "premier-degre", true], ["Réductions, factures et intérêts", "#1E7F45", "reductions-factures", true], ["Fonctions", "#8F6B00", "fonctions-courbes", true], ["Fluctuation et probabilités", "#B4332A", "fluctuation-probabilites", true], ["Géométrie", "#A8286E", "geometrie", true], ["Tableaux à double entrée", "#5B3FA8", "tableaux-double-entree", true]]}]}</script>
+<script type="application/json" id="donnees">{"niveaux": [{"id": "3pm", "dossier": "3pm", "lib": "3e Prépa-Métiers", "chapitres": [["Nombres entiers et arithmétique", "#5B3FA8", "diviseurs", true], ["Fractions, puissances, écriture scientifique", "#1D5FC2", "fractions-puissances", true], ["Calcul littéral et équations", "#0E7C86", "calcul-litteral", true], ["Proportionnalité, pourcentages, grandeurs composées", "#1E7F45", "proportionnalite", true], ["Fonctions linéaires et affines", "#8F6B00", "fonctions", true], ["Statistiques", "#B05200", "statistiques", true], ["Probabilités", "#B4332A", "probabilites", true], ["Pythagore et trigonométrie", "#A8286E", "pythagore-trigo", true], ["Échelles, agrandissements et Thalès", "#3F4BA8", "echelles-thales", true], ["Espace, transformations, programmes", "#44607A", "espace-transformations", true]]}, {"id": "2de", "dossier": "2de", "lib": "2de Bac Pro", "chapitres": [["Prix, marges et TVA", "#2F6F9F", "prix-marges-tva", true], ["Statistique à une variable", "#B05200", "statistique", true], ["Problèmes du premier degré", "#0E7C86", "premier-degre", true], ["Réductions, factures et intérêts", "#1E7F45", "reductions-factures", true], ["Fonctions", "#8F6B00", "fonctions-courbes", true], ["Fluctuation et probabilités", "#B4332A", "fluctuation-probabilites", true], ["Géométrie", "#A8286E", "geometrie", true], ["Tableaux à double entrée", "#5B3FA8", "tableaux-double-entree", true]]}, {"id": "cap", "dossier": "cap", "lib": "CAP", "chapitres": [["Statistique à une variable", "#B05200", "statistique", true], ["Probabilités", "#B4332A", "probabilites", true], ["Proportionnalité", "#2F6F9F", "proportionnalite", true], ["Pourcentages et échelles", "#1E7F45", "pourcentages-echelles", true], ["Équations et formules", "#0E7C86", "equations-formules", true], ["Fonctions et graphiques", "#8F6B00", "fonctions-graphiques", true], ["Fonctions linéaires et affines", "#5B3FA8", "lineaires-affines", true], ["Calculs commerciaux", "#A8286E", "calculs-commerciaux", true], ["Périmètres, aires et volumes", "#44607A", "perimetres-aires-volumes", true]]}]}</script>
 <script src="katex/katex.min.js"></script>
 
 <script>"use strict";
@@ -529,7 +542,7 @@ const PREFIXE = "revise-v1:";            /* préfixe de toutes les clés : appli
 const CLE_PREFS = PREFIXE + "prefs";     /* réglages (taille du texte) */
 /* Chaque chapitre a ses propres scores : le chapitre 1 garde les clés d’origine, les autres ajoutent « c2: », « c3: »… (CHAP vient de build.py) */
 /* Les chapitres de 2de ajoutent « d », pour ne jamais mélanger leurs scores avec ceux de 3PM (CHAP.niveau vaut « 2de » ou « 3pm ») */
-const SUF_CHAP = (typeof CHAP !== "undefined") ? (CHAP.niveau === "2de" ? "d" + CHAP.n + ":" : (CHAP.n > 1 ? "c" + CHAP.n + ":" : "")) : "";
+const SUF_CHAP = (typeof CHAP !== "undefined") ? (CHAP.niveau === "2de" ? "d" + CHAP.n + ":" : CHAP.niveau === "cap" ? "p" + CHAP.n + ":" : (CHAP.n > 1 ? "c" + CHAP.n + ":" : "")) : "";
 const CLE_QCM = PREFIXE + SUF_CHAP + "qcm";         /* résultats du QCM */
 const CLE_SUIVI = PREFIXE + SUF_CHAP + "suivi";     /* pages ouvertes, réponses cochées */
 const CLE_CARTES = PREFIXE + SUF_CHAP + "cartes";   /* cartes flash : je savais / à revoir */
@@ -653,7 +666,7 @@ function boutonQR(url, titre) {
 /* ===== SECTION : Lien vers le manuel de 3e ===== */
 /* Adresse de l’appli du manuel ; chaque chapitre a sa page « #/cN » (n = numéro du chapitre, 0 ou absent = accueil du manuel) */
 /* Nom court du niveau, pour les libellés (« 3e » ou « 2de ») */
-const NIVEAU_COURT = (typeof CHAP !== "undefined" && CHAP.niveau === "2de") ? "2de" : "3e";
+const NIVEAU_COURT = (typeof CHAP !== "undefined" && CHAP.niveau === "2de") ? "2de" : (typeof CHAP !== "undefined" && CHAP.niveau === "cap") ? "CAP" : "3e";
 const URL_MANUEL = (typeof CHAP !== "undefined" && CHAP.manuel) || "https://tom-rougeaud.github.io/3eme/";
 /* Bouton-lien « 📘 Manuel de 3e » : ouvre le manuel (au chapitre n si n est donné) dans un nouvel onglet */
 function boutonManuel(n, libelle) {
@@ -663,7 +676,7 @@ function boutonManuel(n, libelle) {
 }
 
 function monterBarre(cle, titre, racine) {
-  document.body.classList.add("ch" + (CHAP.k || CHAP.n)); if (CHAP.niveau === "2de") document.body.classList.add("nv-2de");   /* couleur du chapitre (fond, barre, bandeau) */
+  document.body.classList.add("ch" + (CHAP.k || CHAP.n)); if (CHAP.niveau === "2de" || CHAP.niveau === "cap") document.body.classList.add("nv-" + CHAP.niveau);   /* couleur du chapitre (fond, barre, bandeau) */
   const b = el("header", "barre");
   const haut = el("div", "haut");
   const retour = el("a", "retour", cle === "hub" ? "‹ Accueil" : "‹ " + CHAP.court);
@@ -839,8 +852,9 @@ window.addEventListener("appinstalled", () => { invite = null; if (dlg && dlg.op
   tete.appendChild(el("p", null, "Choisis ton chapitre."));
   tete.appendChild(boutonManuel(0, "📘 Manuel de 3e"));
   { const m2 = el("a", "btn-manuel", "📘 Manuel de 2de"); m2.href = "https://tom-rougeaud.github.io/mcv/2de/"; m2.target = "_blank"; m2.rel = "noopener"; tete.appendChild(m2); }
+  { const m3 = el("a", "btn-manuel", "📘 Manuel de CAP"); m3.href = "https://tom-rougeaud.github.io/cap/"; m3.target = "_blank"; m3.rel = "noopener"; tete.appendChild(m3); }
   /* Niveaux : 3PM et 2de Bac Pro sont en ligne ; les autres arrivent. Chaque chapitre a sa propre adresse (pratique pour un tag NFC). */
-  const niveaux = D.niveaux.map(n => [n.lib, n]).concat([["CAP", null], ["1re pro", null], ["Tle pro", null]]);
+  const niveaux = D.niveaux.map(n => [n.lib, n]).concat([["1re pro", null], ["Tle pro", null]]);
   const cartes = niveaux.map(([nom, n]) => {
     const c = el("div", "carte niveau" + (n ? "" : " bientot-n")); const h = el("h2", null, nom + " ");
     h.appendChild(el("span", "etiquette-n", n ? n.chapitres.length + " chapitres" : "bientôt")); c.appendChild(h);
@@ -864,8 +878,8 @@ window.addEventListener("appinstalled", () => { invite = null; if (dlg && dlg.op
 
   /* --- à propos --- */
   vue("apropos", el("h1", null, "À propos"), carte(
-    el("p", null, "Pages de révision de mathématiques pour la voie professionnelle. Aujourd’hui : 3e Prépa-Métiers et 2de Bac Pro (les autres niveaux arrivent). Le contenu reprend les manuels de 3e et de 2de ; les questions du QCM s’inspirent de Flash Maths."),
-    rt("p", null, "**Version :** 1.6.0 (02/12/2026)."), rt("p", null, "**Conçu par :** Tom Rougeaud. **Réalisé avec l’aide de l’IA :** Claude Sonnet 5.5 (Anthropic)."), rt("p", null, "**Licence :** CC BY-NC 4.0."),
+    el("p", null, "Pages de révision de mathématiques pour la voie professionnelle. Aujourd’hui : 3e Prépa-Métiers, 2de Bac Pro et CAP (les autres niveaux arrivent). Le contenu reprend les manuels de 3e, de 2de et de CAP ; les questions du QCM s’inspirent de Flash Maths."),
+    rt("p", null, "**Version :** 1.7.0 (03/12/2026)."), rt("p", null, "**Conçu par :** Tom Rougeaud. **Réalisé avec l’aide de l’IA :** Claude Sonnet 5.5 (Anthropic)."), rt("p", null, "**Licence :** CC BY-NC 4.0."),
     rt("p", null, "**Limites connues :** les nombres du QCM sont tirés au hasard par ton appareil ; le suivi (scores, pages vues) reste sur cet appareil et disparaît si tu vides les données du navigateur."),
     bouton("Installer l’appli", ouvrirInstallation, "clair")), lien("← Retour", "#"));
 
